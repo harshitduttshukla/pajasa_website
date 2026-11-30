@@ -1,130 +1,101 @@
 'use client';
 
 import React from 'react';
-import { RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
-import { CITIES_DATA } from '@/data/mockData';
+import { Filter } from 'lucide-react';
 
 interface PropertyFiltersProps {
-  selectedCity: string;
-  setSelectedCity: (city: string) => void;
-  searchTerm: string;
-  setSearchTerm: (term: string) => void;
-  maxPrice: number;
-  priceCeiling?: number;
-  setMaxPrice: (price: number) => void;
-  selectedBedrooms: number | null;
-  setSelectedBedrooms: (beds: number | null) => void;
+  /** "Search by Area" on a city page, "Search by City" elsewhere */
+  areaLabel: string;
+  allAreasLabel: string;
+  areas: string[];
+  selectedArea: string;
+  setSelectedArea: (area: string) => void;
+  types: string[];
+  selectedTypes: string[];
+  setSelectedTypes: (types: string[]) => void;
   onReset: () => void;
-  cities?: { id: string | number; name: string }[];
+  /** Bulk / team stay callout: link target, or a click handler */
+  tariffHref?: string;
+  onRequestTariff?: () => void;
 }
+
+const sectionLabel = 'block text-xs font-bold uppercase tracking-wider text-slate-500';
+const checkbox = 'filter-check';
 
 export function PropertyFilters({
-  selectedCity,
-  setSelectedCity,
-  searchTerm,
-  setSearchTerm,
-  maxPrice,
-  priceCeiling = 10000,
-  setMaxPrice,
-  selectedBedrooms,
-  setSelectedBedrooms,
+  areaLabel,
+  allAreasLabel,
+  areas,
+  selectedArea,
+  setSelectedArea,
+  types,
+  selectedTypes,
+  setSelectedTypes,
   onReset,
-  cities,
+  tariffHref,
+  onRequestTariff,
 }: PropertyFiltersProps) {
+  const toggleType = (t: string) =>
+    setSelectedTypes(selectedTypes.includes(t) ? selectedTypes.filter((x) => x !== t) : [...selectedTypes, t]);
+  const tariffClass =
+    'mt-4 block w-full py-2.5 px-4 rounded-xl bg-[#F59A16] hover:bg-[#E08905] text-[#3F3F3F] font-bold text-xs text-center transition-colors cursor-pointer';
 
   return (
-    <div className="bg-white border border-[#E8E8E8] rounded-2xl p-6 space-y-6 text-[#3F3F3F] shadow-xs">
-      
-      {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#E8E8E8]">
-        <div className="flex items-center gap-2">
-          <SlidersHorizontal className="w-4 h-4 text-[#F59A16]" />
-          <h2 className="font-extrabold text-sm text-[#3F3F3F]">Filter Residences</h2>
+    <aside className="space-y-6">
+      <div className="bg-white rounded-2xl border border-[#E8E8E8] p-6 shadow-xs text-[#3F3F3F]">
+        {/* Header */}
+        <div className="flex items-center justify-between pb-4 border-b border-[#F0F0F0]">
+          <h2 className="font-bold text-base text-[#1f2937] flex items-center gap-2">
+            <Filter className="w-4 h-4 text-[#F59A16]" strokeWidth={2.25} />
+            <span>Filter Properties</span>
+          </h2>
+          <button type="button" onClick={onReset} className="text-xs font-semibold text-[#E08905] hover:text-[#F59A16] cursor-pointer">
+            Reset All
+          </button>
         </div>
 
-        <button
-          onClick={onReset}
-          className="text-xs font-semibold text-slate-500 hover:text-[#F59A16] flex items-center gap-1 transition-colors cursor-pointer"
-          title="Reset Filters"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          <span>Reset</span>
-        </button>
-      </div>
-
-      {/* Search Query Input */}
-      <div className="space-y-1.5">
-        <label className="block text-xs font-extrabold text-slate-500 uppercase tracking-wider">Keyword Search</label>
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
-          <input
-            type="text"
-            placeholder="e.g. BKC, Cyber City, Duplex..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full py-2 pl-9 pr-3 rounded-xl bg-slate-50 border border-[#E8E8E8] text-xs text-[#3F3F3F] placeholder:text-slate-400 focus:outline-none focus:border-[#F59A16]"
-          />
+        {/* Area */}
+        <div className="mt-5">
+          <label htmlFor="areaFilter" className={`${sectionLabel} mb-2`}>{areaLabel}</label>
+          <select
+            id="areaFilter"
+            value={selectedArea}
+            onChange={(e) => setSelectedArea(e.target.value)}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-[#1f2937] focus:outline-none focus:ring-2 focus:ring-[#F59A16] cursor-pointer"
+          >
+            <option value="">{allAreasLabel}</option>
+            {areas.map((a) => (
+              <option key={a} value={a}>{a}</option>
+            ))}
+          </select>
         </div>
+
+        {/* Apartment type */}
+        {types.length > 0 && (
+          <fieldset className="mt-6">
+            <legend className={`${sectionLabel} mb-3`}>Apartment Type</legend>
+            <div className="space-y-2.5 text-sm text-slate-700">
+              {types.map((t) => (
+                <label key={t} className="flex items-center gap-2.5 cursor-pointer hover:text-[#1f2937]">
+                  <input type="checkbox" checked={selectedTypes.includes(t)} onChange={() => toggleType(t)} className={checkbox} />
+                  <span>{t}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
       </div>
 
-      {/* City Selector */}
-      <div className="space-y-1.5">
-        <label className="block text-xs font-extrabold text-slate-500 uppercase tracking-wider">Destination City</label>
-        <select
-          aria-label="Filter by city"
-          value={selectedCity}
-          onChange={(e) => setSelectedCity(e.target.value)}
-          className="w-full py-2.5 px-3 rounded-xl bg-slate-50 border border-[#E8E8E8] text-xs font-bold text-[#3F3F3F] focus:outline-none focus:border-[#F59A16] cursor-pointer"
-        >
-          <option value="">All Cities</option>
-          {(cities && cities.length > 0 ? cities : CITIES_DATA).map((c) => (
-            <option key={c.id} value={c.name}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-
+      {/* Bulk / team stay callout */}
+      <div className="bg-[#3F3F3F] rounded-2xl p-6 text-white shadow-sm">
+        <span className="text-[11px] font-bold uppercase tracking-widest text-[#F59A16] block">Bulk / Team Stay?</span>
+        <p className="mt-2 text-sm text-white/80 leading-relaxed">Get special monthly corporate rates with GST invoice.</p>
+        {tariffHref ? (
+          <a href={tariffHref} className={tariffClass}>Request Corporate Tariff</a>
+        ) : (
+          <button type="button" onClick={onRequestTariff} className={tariffClass}>Request Corporate Tariff</button>
+        )}
       </div>
-
-      {/* Price Range Slider */}
-      <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs">
-          <span className="font-extrabold text-slate-500 uppercase tracking-wider">Max Nightly Rate</span>
-          <span className="font-extrabold text-[#F59A16]">₹{maxPrice.toLocaleString('en-IN')}</span>
-        </div>
-        <input
-          type="range"
-          aria-label="Maximum nightly rate"
-          min="2500"
-          max={priceCeiling}
-          step="500"
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-[#F59A16]"
-        />
-      </div>
-
-      {/* Bedrooms Selector */}
-      <div className="space-y-2">
-        <label className="block text-xs font-extrabold text-slate-500 uppercase tracking-wider">Bedrooms</label>
-        <div className="grid grid-cols-4 gap-2">
-          {[null, 1, 2, 3].map((beds) => (
-            <button
-              key={beds === null ? 'any' : beds}
-              onClick={() => setSelectedBedrooms(beds)}
-              className={`py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
-                selectedBedrooms === beds
-                  ? 'bg-[#F59A16] text-[#3F3F3F] border-[#F59A16] shadow-xs'
-                  : 'bg-slate-50 text-[#3F3F3F] border-[#E8E8E8] hover:bg-orange-50 hover:text-[#F59A16]'
-              }`}
-            >
-              {beds === null ? 'Any' : `${beds} BHK`}
-            </button>
-          ))}
-        </div>
-      </div>
-
-    </div>
+    </aside>
   );
 }
-

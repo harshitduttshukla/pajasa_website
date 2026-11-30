@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { PropertyCard } from '@/components/property/PropertyCard';
 import { PropertyFilters } from '@/components/property/PropertyFilters';
@@ -8,6 +8,8 @@ import { Property } from '@/types';
 import { BookingModal } from '@/components/ui/BookingModal';
 import { Building2, MapPin, Search } from 'lucide-react';
 import { fetchProperties, fetchCities, transformBackendProperty, BackendCity } from '@/lib/api';
+import { APARTMENT_TYPES, apartmentTypeBucket } from '@/lib/utils';
+import { CITIES_DATA } from '@/data/mockData';
 import { CityContent, PER_PAGE, Pagination } from '@/components/property/CityContent';
 
 interface LocationListingProps {
@@ -26,10 +28,6 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
   const [properties, setProperties] = useState<Property[]>(initialProperties || []);
   const [cities, setCities] = useState<BackendCity[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const priceCeiling = useMemo(
-    () => Math.max(10000, Math.ceil(Math.max(0, ...properties.map((p) => p.pricePerNight)) / 500) * 500),
-    [properties]
-  );
 
   // Determine location query name based on slug or countryCode
   const locationName = useMemo(() => {
@@ -53,10 +51,10 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
     }
   }, [city, countryCode, slugArray]);
 
-  const [selectedCity, setSelectedCity] = useState(locationName);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [maxPrice, setMaxPrice] = useState(priceCeiling);
-  const [selectedBedrooms, setSelectedBedrooms] = useState<number | null>(null);
+  // City pages filter by area (locality) within the city; other pages by city.
+  const defaultArea = city ? '' : locationName;
+  const [selectedArea, setSelectedArea] = useState(defaultArea);
+  const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
@@ -87,11 +85,45 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
     };
   }, [initialProperties]);
 
+  // Area of a listing within the city. Listings without a neighbourhood fall back to
+  // their address ("Behind SM Shetty school, Powai, Mumbai"): use its last part before the city.
+  const areaOf = useCallback((p: Property) => {
+    const skip = new Set([city?.name.toLowerCase(), 'india', 'maharashtra']);
+    const parts = (p.locality || '').split(',').map((x) => x.trim()).filter((x) => x && !skip.has(x.toLowerCase()) && !/^\d+$/.test(x));
+    const area = parts[parts.length - 1] ?? '';
+    return area.length <= 30 ? area : '';
+  }, [city]);
+
+  // Area dropdown: areas within the city (case variants merged), or the city list.
+  const areaOptions = useMemo(() => {
+    if (!city) return (cities.length > 0 ? cities : CITIES_DATA).map((c) => c.name);
+    const byKey = new Map<string, Map<string, number>>();
+    for (const p of properties) {
+      const name = areaOf(p);
+      if (!name) continue;
+      const spellings = byKey.get(name.toLowerCase()) ?? new Map<string, number>();
+      spellings.set(name, (spellings.get(name) ?? 0) + 1);
+      byKey.set(name.toLowerCase(), spellings);
+    }
+    const capitalised = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z0-9]/.test(w)).length;
+    return [...byKey.values()]
+      .map((spellings) => [...spellings.entries()].sort((a, b) => b[1] - a[1] || capitalised(b[0]) - capitalised(a[0]))[0][0])
+      .map((name) => name.replace(/\b[a-z]/g, (c) => c.toUpperCase()))
+      .sort((a, b) => a.localeCompare(b));
+  }, [city, cities, properties, areaOf]);
+
+  const typeOptions = useMemo(() => {
+    const present = new Set(properties.map(apartmentTypeBucket));
+    return APARTMENT_TYPES.filter((t) => present.has(t));
+  }, [properties]);
+
   const filteredProperties = useMemo(() => {
     return properties.filter((property) => {
-      // Match city or locality (migrated cities are already scoped server-side, incl. child cities)
-      if (selectedCity && !(initialProperties && selectedCity === locationName)) {
-        const query = selectedCity.toLowerCase();
+      if (city) {
+        // Migrated city: listings are already scoped server-side; narrow to one area
+        if (selectedArea && areaOf(property).toLowerCase() !== selectedArea.toLowerCase()) return false;
+      } else if (selectedArea) {
+        const query = selectedArea.toLowerCase();
         const matchesCity = property.city.toLowerCase().includes(query);
         const matchesLocality = property.locality.toLowerCase().includes(query);
         const matchesDesc = property.description.toLowerCase().includes(query);
@@ -101,25 +133,13 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
           }
         }
       }
-      // Keyword search
-      if (searchTerm) {
-        const query = searchTerm.toLowerCase();
-        const matchesTitle = property.title.toLowerCase().includes(query);
-        const matchesLocality = property.locality.toLowerCase().includes(query);
-        const matchesDesc = property.description.toLowerCase().includes(query);
-        if (!matchesTitle && !matchesLocality && !matchesDesc) return false;
-      }
-      // Max price
-      if (property.pricePerNight > maxPrice) return false;
-      // Bedrooms
-      if (selectedBedrooms !== null && property.bedrooms !== selectedBedrooms) return false;
-
+      if (selectedTypes.length > 0 && !selectedTypes.includes(apartmentTypeBucket(property))) return false;
       return true;
     });
-  }, [properties, selectedCity, searchTerm, maxPrice, selectedBedrooms]);
+  }, [properties, city, selectedArea, selectedTypes, areaOf]);
 
   // Pagination applies to server-loaded (migrated) listings only (WP Rentals: 9 listings per page)
-  const isFiltered = Boolean(searchTerm) || selectedBedrooms !== null || maxPrice < priceCeiling || selectedCity !== locationName;
+  const isFiltered = selectedArea !== defaultArea || selectedTypes.length > 0;
   const currentPage = isFiltered ? 1 : page;
   const paginated = Boolean(initialProperties);
   const visibleProperties = paginated
@@ -127,10 +147,8 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
     : filteredProperties;
 
   const handleReset = () => {
-    setSelectedCity('');
-    setSearchTerm('');
-    setMaxPrice(priceCeiling);
-    setSelectedBedrooms(null);
+    setSelectedArea('');
+    setSelectedTypes([]);
   };
 
   const handleBookNow = (prop: Property) => {
@@ -139,7 +157,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
   };
 
   return (
-    <div className="pt-36 pb-20 bg-[#FAFAF8] text-[#3F3F3F] min-h-screen">
+    <div className={`pt-36 ${city ? '' : 'pb-20'} bg-[#FAFAF8] text-[#3F3F3F] min-h-screen`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Banner */}
         {city ? (
@@ -164,25 +182,27 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
         {/* Layout: Sidebar + Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Sidebar Filters */}
-          <div className="lg:col-span-4 sticky top-36">
+          <div className="lg:col-span-3 lg:sticky lg:top-36">
             <PropertyFilters
-              selectedCity={selectedCity}
-              setSelectedCity={setSelectedCity}
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              maxPrice={maxPrice}
-              setMaxPrice={setMaxPrice}
-              priceCeiling={priceCeiling}
-              selectedBedrooms={selectedBedrooms}
-              setSelectedBedrooms={setSelectedBedrooms}
+              areaLabel={city ? 'Search by Area' : 'Search by City'}
+              allAreasLabel={city ? `All Areas in ${city.name}` : 'All Cities'}
+              areas={areaOptions}
+              selectedArea={selectedArea}
+              setSelectedArea={setSelectedArea}
+              types={typeOptions}
+              selectedTypes={selectedTypes}
+              setSelectedTypes={setSelectedTypes}
               onReset={handleReset}
-              cities={cities}
+              tariffHref={city ? '#enquire' : undefined}
+              onRequestTariff={() => {
+                setSelectedProperty(null);
+                setBookingModalOpen(true);
+              }}
             />
           </div>
 
-
           {/* Properties Grid */}
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-9 space-y-6">
             {/* Top Bar info */}
             <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-[#E8E8E8] text-xs font-semibold text-[#3F3F3F] shadow-xs">
               <span>

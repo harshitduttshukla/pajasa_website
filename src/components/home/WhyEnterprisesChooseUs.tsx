@@ -1,64 +1,64 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Coffee, DollarSign, Hand, Home, PlusCircle, ShieldCheck, Utensils, Wifi } from 'lucide-react';
-import { PAJASA_WHY_CHOOSE } from '@/data/mockData';
+import { ArrowRight } from 'lucide-react';
 
 export function WhyEnterprisesChooseUs() {
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'PlusCircle': return <PlusCircle className="w-6 h-6 text-[#F59A16]" strokeWidth={1.5} />;
-      case 'Hand': return <Hand className="w-6 h-6 text-[#F59A16]" strokeWidth={1.5} />;
-      case 'Utensils': return <Utensils className="w-6 h-6 text-[#F59A16]" strokeWidth={1.5} />;
-      case 'DollarSign': return <DollarSign className="w-6 h-6 text-[#F59A16]" strokeWidth={1.5} />;
-      case 'ShieldCheck': return <ShieldCheck className="w-6 h-6 text-[#F59A16]" strokeWidth={1.5} />;
-      default: return <Home className="w-6 h-6 text-[#F59A16]" strokeWidth={1.5} />;
-    }
-  };
-
   return (
-    <section className="py-20 bg-[#FAFAF8] text-[#3F3F3F] border-t border-[#E8E8E8]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#3F3F3F]">
-            Why Companies Choose PAJASA
+    <section className="py-16 sm:py-20 bg-[#FAFAF8] text-[#3F3F3F] border-t border-[#E8E8E8]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        {/* Text */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#3F3F3F]">
+            Fully furnished serviced apartments for corporate stays across India
           </h2>
-          <p className="text-xs sm:text-sm text-[#666666] font-normal leading-relaxed">
-            World-class hygiene, single caretaker security, and corporate travel desk SLAs tailored for Fortune 500 enterprises.
-          </p>
-        </div>
+          <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-[#666666]">
+            <p>
+              <strong className="font-bold text-[#3F3F3F]">PAJASA Apartments</strong>{' '}
+              provides fully furnished serviced apartments for business travellers, employee relocations, extended stays, monthly or long-term lease agreements, Medical tourists, expats, and more. Our
+              corporate serviced apartments provide essential amenities, spacious living areas and flexible accommodation options. We have a
+              presence across 10+ business cities in India, including Mumbai, Pune, Delhi, Bangalore, Chennai, Hyderabad &amp; more.
+            </p>
+            <p>
+              Whether you need accommodation for several months or a longer corporate assignment, PAJASA helps you find suitable serviced
+              apartments.
+            </p>
+          </div>
+          <Link
+            href="/properties"
+            className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md transition-all hover:-translate-y-0.5"
+          >
+            <span>Explore Properties</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </motion.div>
 
-        {/* 6 Feature Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PAJASA_WHY_CHOOSE.slice(0, 6).map((feature, idx) => (
-            <motion.div
-              key={feature.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="bg-white border border-[#E8E8E8] rounded-2xl p-6 space-y-3 shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center">
-                {getIcon(feature.icon)}
-              </div>
-
-              <h3 className="text-base font-extrabold text-[#3F3F3F]">
-                {feature.title}
-              </h3>
-
-              <p className="text-xs text-[#666666] leading-relaxed">
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
+        {/* Image */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="rounded-2xl overflow-hidden shadow-lg border border-[#E8E8E8]"
+        >
+          <img
+            src="/images/furnished-serviced-apartment.jpg"
+            alt="Fully furnished PAJASA serviced apartment with living room, dining area and kitchen"
+            width={1400}
+            height={788}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-auto aspect-[16/9] object-cover"
+          />
+        </motion.div>
       </div>
     </section>
   );
 }
-

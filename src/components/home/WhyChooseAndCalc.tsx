@@ -2,11 +2,17 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calculator, Coffee, DollarSign, Hand, Home, PlusCircle, ShieldCheck, Smile, Utensils, Wifi } from 'lucide-react';
-import { PAJASA_WHY_CHOOSE } from '@/data/mockData';
+import { Briefcase, Building2, Calculator, CalendarDays, HeartPulse, Home, Users } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 
-const ICONS: Record<string, React.ElementType> = { PlusCircle, Hand, Utensils, DollarSign, ShieldCheck, Smile, Wifi, Coffee };
+const WHY_CHOOSE: { icon: React.ElementType; title: string; description: string }[] = [
+  { icon: Briefcase, title: 'Business Travel', description: 'Premium furnished apartments for business executives, consultants and corporate travellers.' },
+  { icon: Home, title: 'Employee Relocation', description: 'Ready-to-move-in accommodation for employees relocating to new cities.' },
+  { icon: CalendarDays, title: 'Monthly Stays', description: 'Flexible monthly accommodation with home-like comfort and essential amenities.' },
+  { icon: Users, title: 'Corporate Teams', description: 'Spacious serviced apartments for project teams, corporate groups and workforce accommodation.' },
+  { icon: HeartPulse, title: 'Medical Tourists', description: 'Comfortable accommodation for patients and families travelling for medical treatment.' },
+  { icon: Building2, title: 'Long-Term Stays (1–3 Years)', description: 'Furnished residential solutions for long-term corporate assignments and extended accommodation needs.' },
+];
 
 export function WhyChooseAndCalc() {
   const [employees, setEmployees] = useState(5);
@@ -28,14 +34,17 @@ export function WhyChooseAndCalc() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-6 bg-white border border-[#E8E8E8] rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col"
           >
-            <h2 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-[#3F3F3F] mb-6">
-              Why Choose <span className="text-[#F59A16]">PAJASA?</span>
+            <h2 className="text-2xl lg:text-[1.375rem] xl:text-[1.8rem] font-extrabold tracking-tight text-[#3F3F3F]">
+              Corporate Accommodation <span className="text-[#F59A16]">Solutions</span>
             </h2>
+            <p className="mt-2 mb-6 text-sm text-[#666666] leading-relaxed">
+              Flexible furnished accommodation solutions for business, relocation, medical and long-term residential requirements.
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 flex-1 content-between">
-              {PAJASA_WHY_CHOOSE.slice(0, 6).map((f) => {
-                const Icon = ICONS[f.icon] ?? Home;
+              {WHY_CHOOSE.map((f) => {
+                const Icon = f.icon;
                 return (
-                  <div key={f.id} className="flex flex-col gap-2">
+                  <div key={f.title} className="flex flex-col gap-2">
                     <div className="inline-flex p-2.5 rounded-xl bg-orange-50 w-fit">
                       <Icon className="w-6 h-6 text-[#F59A16]" strokeWidth={1.75} />
                     </div>
@@ -61,7 +70,7 @@ export function WhyChooseAndCalc() {
               <div className="inline-flex p-2.5 rounded-xl bg-orange-50">
                 <Calculator className="w-5 h-5 text-[#F59A16]" strokeWidth={1.75} />
               </div>
-              <h2 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-[#3F3F3F]">Corporate Savings Calculator</h2>
+              <h2 className="text-2xl lg:text-[1.375rem] xl:text-[1.8rem] font-extrabold tracking-tight text-[#3F3F3F]">Corporate Savings Calculator</h2>
             </div>
 
             <div className="space-y-2">

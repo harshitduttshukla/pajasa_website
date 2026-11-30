@@ -32,7 +32,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-base sm:text-lg text-white/90 font-medium leading-relaxed">
-              Corporate accommodation for business travel, employee relocation and long-term stays.
+              Fully Furnished Service Apartments for Business Travel, Employee Relocation and Extended Stays.
             </p>
 
             <div className="pt-2">

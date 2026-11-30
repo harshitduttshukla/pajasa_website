@@ -4,7 +4,6 @@ import React from 'react';
 import { HeroSection } from '@/components/home/HeroSection';
 import { AmenitiesStrip } from '@/components/home/AmenitiesStrip';
 import { FeaturedProperties } from '@/components/home/FeaturedProperties';
-import { TopBusinessLocations } from '@/components/home/TopBusinessLocations';
 import { WhyChooseAndCalc } from '@/components/home/WhyChooseAndCalc';
 import { TrendingDestinations } from '@/components/home/TrendingDestinations';
 import { ExploreTopCities } from '@/components/home/ExploreTopCities';
@@ -21,7 +20,6 @@ export default function HomePage() {
       <HeroSection />
       <WhyEnterprisesChooseUs />
       <TrendingDestinations />
-      <TopBusinessLocations />
       <ExploreTopCities />
       <FeaturedProperties />
       <WhyChooseAndCalc />

@@ -30,28 +30,29 @@ export function TrendingDestinations() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="group relative h-80 rounded-2xl overflow-hidden shadow-xs border border-[#E8E8E8] hover:shadow-md transition-all"
+              className="group relative rounded-2xl overflow-hidden bg-white shadow-xs border border-[#E8E8E8] hover:shadow-md transition-all"
             >
-              <img loading="lazy" decoding="async"
-                src={city.image}
-                alt={city.name}
-                className="w-full h-full object-cover img-zoom filter brightness-90"
-              />
               <Link href={`/in/${city.slug}/`} aria-label={`Service apartments in ${city.name}`} className="absolute inset-0 z-20" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-              <div className="absolute top-4 left-4 z-10">
-                <span className="px-3 py-1 rounded-md bg-[#F59A16] text-[#3F3F3F] text-[10px] font-extrabold flex items-center gap-1">
-                  <Building className="w-3.5 h-3.5" />
-                  {city.propertyCount} Properties
-                </span>
+              <div className="relative h-56 overflow-hidden">
+                <img loading="lazy" decoding="async"
+                  src={city.image}
+                  alt={city.name}
+                  className="w-full h-full object-cover img-zoom"
+                />
+                <div className="absolute top-4 left-4 z-10">
+                  <span className="px-3 py-1 rounded-md bg-[#F59A16] text-[#3F3F3F] text-[10px] font-extrabold flex items-center gap-1">
+                    <Building className="w-3.5 h-3.5" />
+                    {city.propertyCount} Properties
+                  </span>
+                </div>
               </div>
 
-              <div className="absolute bottom-0 left-0 right-0 p-5 z-10 space-y-1">
-                <h3 className="text-xl font-extrabold text-[#F59A16]! drop-shadow-md group-hover:text-white! transition-colors">
+              <div className="p-5 space-y-1">
+                <h3 className="text-xl font-extrabold text-[#3F3F3F] group-hover:text-[#F59A16] transition-colors">
                   {city.name}
                 </h3>
-                <p className="text-xs text-slate-200 line-clamp-1">{city.description}</p>
+                <p className="text-sm text-[#666666]">Service Apartments in {city.name}</p>
               </div>
             </motion.div>
           ))}
