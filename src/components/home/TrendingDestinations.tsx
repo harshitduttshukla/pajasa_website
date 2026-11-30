@@ -30,7 +30,7 @@ export function TrendingDestinations() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="group relative rounded-2xl overflow-hidden bg-white shadow-xs border border-[#E8E8E8] hover:shadow-md transition-all"
+              className="group relative rounded-2xl overflow-hidden bg-white border border-[#E8E8E8] shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300"
             >
               <Link href={`/in/${city.slug}/`} aria-label={`Service apartments in ${city.name}`} className="absolute inset-0 z-20" />
 
