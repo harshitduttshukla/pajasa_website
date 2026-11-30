@@ -133,7 +133,7 @@ export function ExploreTopCities() {
               >
                 <div
                   ref={carouselRef}
-                  className="flex items-center gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-3 px-1 no-scrollbar select-none"
+                  className="flex items-stretch gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pt-3 pb-6 px-2 no-scrollbar select-none"
                   style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                 >
                   {selectedCountry.cities.map((city) => (

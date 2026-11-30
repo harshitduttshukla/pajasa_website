@@ -40,7 +40,7 @@ export function WhyChooseAndCalc() {
             <p className="mt-2 mb-6 text-sm text-[#666666] leading-relaxed">
               Flexible furnished accommodation solutions for business, relocation, medical and long-term residential requirements.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6 flex-1 content-between">
+            <div className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-6 flex-1 content-between">
               {WHY_CHOOSE.map((f) => {
                 const Icon = f.icon;
                 return (

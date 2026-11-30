@@ -32,7 +32,7 @@ export function AmenitiesStrip() {
           <p className="text-xs sm:text-sm text-[#666666] max-w-3xl mx-auto">PAJASA serviced apartments offer a comfortable living experience for business travellers, relocating professionals, medical tourists and long-term guests.</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {AMENITIES.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -42,9 +42,9 @@ export function AmenitiesStrip() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: (idx % 4) * 0.06 }}
-                className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] shadow-xs hover:shadow-md hover:border-[#F59A16]/40 transition-all"
+                className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E8E8] shadow-xs hover:shadow-md hover:border-[#F59A16]/40 transition-all"
               >
-                <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5 text-[#F59A16]" strokeWidth={1.75} />
                 </div>
                 <div>
