@@ -73,9 +73,10 @@ export function CityLanding({ html }: { html: string }) {
 
     const w = window as unknown as W;
     const globals: Record<string, unknown> = {
-      quickFilterArea: (a: string) => {
+      quickFilterArea: (a: string, scroll = false) => {
         areaFilter.value = a;
         applyFilters();
+        if (scroll) document.getElementById('properties-section')?.scrollIntoView({ behavior: 'smooth' });
       },
       resetAllFilters,
       toggleFaq: (i: number) => {

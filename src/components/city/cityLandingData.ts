@@ -102,7 +102,7 @@ export function buildCityLandingHtml(
       '<!--CITY_CARDS-->',
       cards.join('\n') + `\n          </div>\n          <div id="cityPagination" data-base="${esc(basePath)}" data-page="${page}" class="mt-8">${cityPagerHtml(basePath, page, totalPages)}`,
     )
-    .replace('<!--CITY_AREAS-->', areas.map((a) => `\n                <option value="${esc(a)}">${esc(a)}</option>`).join(''))
+    .replaceAll('<!--CITY_AREAS-->', areas.map((a) => `\n                <option value="${esc(a)}">${esc(a)}</option>`).join(''))
     .replace('<!--CITY_TYPES-->', typeBoxes.join('') + '\n              ')
     .replace('<!--CITY_COUNT-->', `Showing ${n} ${n === 1 ? 'Property' : 'Properties'}`);
 }
