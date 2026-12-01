@@ -5,6 +5,19 @@ import { PropertyDetail } from '@/components/property/PropertyDetail';
 import { PER_PAGE } from '@/components/property/CityContent';
 import { fetchCityByUri, fetchProperties, fetchPropertyByUri, transformBackendProperty } from '@/lib/api';
 import { SourceCanonical, sourceMetadata } from '@/lib/seo';
+import { CityLanding } from '@/components/city/CityLanding';
+import { buildCityLandingHtml } from '@/components/city/cityLandingData';
+import { MUMBAI_LANDING_HTML } from '@/components/city/mumbaiLandingHtml';
+import { PUNE_LANDING_HTML } from '@/components/city/puneLandingHtml';
+
+// City pages that show a hand-designed landing instead of the database listing.
+// The old listing (LocationListing + the city's database content) is untouched:
+// remove a city from this list to switch it back.
+// Page text comes from the design; property cards come from the backend.
+const CUSTOM_CITY_LANDINGS: Record<string, { name: string; html: string }> = {
+  'in/mumbai': { name: 'Mumbai', html: MUMBAI_LANDING_HTML },
+  'in/pune': { name: 'Pune', html: PUNE_LANDING_HTML },
+};
 
 interface LocationPageProps {
   params: Promise<{
@@ -56,7 +69,16 @@ export default async function LocationPropertiesPage({ params }: LocationPagePro
   }
 
   if (r.kind === 'city') {
+    const landing = r.page === 1 ? CUSTOM_CITY_LANDINGS[[r.countryCode, ...r.slug].join('/').toLowerCase()] : undefined;
     const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true });
+    if (landing) {
+      return (
+        <>
+          <SourceCanonical seo={r.city.seo} />
+          <CityLanding html={buildCityLandingHtml(landing.html, landing.name, res.items)} />
+        </>
+      );
+    }
     const properties = res.items.map(transformBackendProperty);
     if (r.page > Math.max(1, Math.ceil(properties.length / PER_PAGE))) notFound();
     // Yoast: paginated archives canonicalise to themselves
