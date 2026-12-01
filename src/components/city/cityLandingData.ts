@@ -3,6 +3,8 @@
 // and the "Showing N Properties" count. Card markup follows the approved design.
 import type { BackendProperty } from '@/lib/api';
 import { getImageUrl, transformBackendProperty } from '@/lib/api';
+import { PER_PAGE } from '@/components/property/CityContent';
+import { cityPagerHtml } from '@/components/city/cityPager';
 import { APARTMENT_TYPES, apartmentType, apartmentTypeBucket, formatCurrency } from '@/lib/utils';
 
 const esc = (s: string) =>
@@ -23,7 +25,13 @@ function rawArea(p: BackendProperty, city: string): string {
   return parts.length >= 4 ? titleCase(parts[2]) : city;
 }
 
-export function buildCityLandingHtml(template: string, city: string, items: BackendProperty[]): string {
+export function buildCityLandingHtml(
+  template: string,
+  city: string,
+  items: BackendProperty[],
+  page = 1,
+  basePath = '/',
+): string {
   // Group spelling variants ("Kalyani Nagar" / "Kalyaninagar") under the most common label
   const raw = items.map((p) => rawArea(p, city));
   const key = (a: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -34,6 +42,10 @@ export function buildCityLandingHtml(template: string, city: string, items: Back
     counts.set(key(a), m);
   });
   const label = (a: string) => [...counts.get(key(a))!.entries()].sort((x, y) => y[1] - x[1])[0][0];
+
+  // Only the current page's cards are visible; the rest stay in the page for the filters
+  const onPage = (i: number) => i >= (page - 1) * PER_PAGE && i < page * PER_PAGE;
+  const totalPages = Math.ceil(items.length / PER_PAGE);
 
   const cards = items.map((bp, i) => {
     const p = transformBackendProperty(bp);
@@ -46,7 +58,7 @@ export function buildCityLandingHtml(template: string, city: string, items: Back
       ? `<span class="font-display font-extrabold text-xl text-[#3F3F3F]">${esc(formatCurrency(p.pricePerNight))}</span><span class="text-xs font-medium text-slate-500"> / per night</span>`
       : `<span class="font-display font-bold text-base text-[#3F3F3F]">Price on request</span>`;
     return `
-            <article data-area="${esc(area)}" data-type="${esc(apartmentTypeBucket(p))}" class="property-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+            <article data-area="${esc(area)}" data-type="${esc(apartmentTypeBucket(p))}" class="property-card ${onPage(i) ? '' : 'hidden '}bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
                 <a href="${href}" class="block relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#EFECE4] to-[#E8E8E8]">
                   <img src="${img}" loading="lazy" decoding="async" alt="${alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -86,7 +98,10 @@ export function buildCityLandingHtml(template: string, city: string, items: Back
   const n = items.length;
 
   return template
-    .replace('<!--CITY_CARDS-->', cards.join('\n') + '\n          ')
+    .replace(
+      '<!--CITY_CARDS-->',
+      cards.join('\n') + `\n          </div>\n          <div id="cityPagination" data-base="${esc(basePath)}" data-page="${page}" class="mt-8">${cityPagerHtml(basePath, page, totalPages)}`,
+    )
     .replace('<!--CITY_AREAS-->', areas.map((a) => `\n                <option value="${esc(a)}">${esc(a)}</option>`).join(''))
     .replace('<!--CITY_TYPES-->', typeBoxes.join('') + '\n              ')
     .replace('<!--CITY_COUNT-->', `Showing ${n} ${n === 1 ? 'Property' : 'Properties'}`);

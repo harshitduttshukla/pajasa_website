@@ -38,7 +38,7 @@ async function resolve(params: LocationPageProps['params']) {
   const uri = parts.join('/');
 
   const city = await fetchCityByUri(uri).catch(() => null);
-  if (city) return { kind: 'city' as const, countryCode, slug, city, page };
+  if (city) return { kind: 'city' as const, countryCode, slug, city, page, uri };
   if (page === 1 && parts.length > 2) {
     const property = await fetchPropertyByUri(uri).catch(() => null);
     if (property) return { kind: 'property' as const, property };
@@ -69,13 +69,17 @@ export default async function LocationPropertiesPage({ params }: LocationPagePro
   }
 
   if (r.kind === 'city') {
-    const landing = r.page === 1 ? CUSTOM_CITY_LANDINGS[[r.countryCode, ...r.slug].join('/').toLowerCase()] : undefined;
+    const landing = CUSTOM_CITY_LANDINGS[r.uri];
     const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true });
     if (landing) {
+      if (r.page > Math.max(1, Math.ceil(res.items.length / PER_PAGE))) notFound();
+      // Yoast: paginated archives canonicalise to themselves
+      const landingCanonical = r.page > 1 && r.city.seo?.source_url ? `${r.city.seo.source_url}page/${r.page}/` : undefined;
+      const basePath = `/${r.city.custom_uri || r.uri}/`.replace(/\/+/g, '/');
       return (
         <>
-          <SourceCanonical seo={r.city.seo} />
-          <CityLanding html={buildCityLandingHtml(landing.html, landing.name, res.items)} />
+          <SourceCanonical seo={r.city.seo} href={landingCanonical} />
+          <CityLanding html={buildCityLandingHtml(landing.html, landing.name, res.items, r.page, basePath)} />
         </>
       );
     }
