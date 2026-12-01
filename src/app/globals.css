@@ -137,3 +137,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
 .city-landing { font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: normal; }
 .city-landing .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+/* City landing: white checkboxes that turn orange with a tick when checked */
+.city-landing input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0.25rem;
+  background: #ffffff center / 0.75rem no-repeat;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.city-landing input[type='checkbox']:hover { border-color: #F59A16; }
+.city-landing input[type='checkbox']:checked {
+  background-color: #F59A16;
+  border-color: #F59A16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+.city-landing input[type='checkbox']:focus-visible { outline: 2px solid #F59A16; outline-offset: 2px; }

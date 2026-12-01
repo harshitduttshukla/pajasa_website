@@ -3,38 +3,26 @@
 // minus its own header and footer, recoloured to the PAJASA light theme.
 // Behaviour (filters, FAQ, enquiry pop-up) lives in CityLanding.tsx.
 export const MUMBAI_LANDING_HTML = `
-<section id="home" class="relative bg-[#FAFAF8] overflow-hidden">
-    <!-- Luxury Furnished Apartment Living Room Image -->
-    <div class="absolute inset-0">
-      <img
-        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80"
-        onerror="this.style.display='none'"
+<section id="home" class="relative overflow-hidden">
+    <div class="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px]">
+      <img src="/images/hero-service-apartment.jpg" fetchpriority="high"
         alt="Premium furnished service apartment living room in Mumbai"
-        class="w-full h-full object-cover opacity-100"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#FAFAF8] via-[#FAFAF8]/90 to-[#FAFAF8]/20"></div>
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-      <div class="max-w-3xl">
-        <!-- H1 -->
-        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-[#3F3F3F] tracking-tight leading-[1.12]">
-          Premium Service Apartments in Mumbai
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="mt-5 text-base sm:text-xl text-[#555555] leading-relaxed max-w-2xl">
-          Corporate Accommodation for Business, Relocation and Long-Term Comfort in Mumbai
-        </p>
-
-        <!-- Non-Clickable H2 Visual Anchor -->
-        <div class="mt-10 pt-6 border-t border-[#E8E8E8] inline-block">
-          <h2 class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-[#F59A16]/10 border border-[#F59A16]/50 text-[#B86E00] font-display font-bold text-sm sm:text-base uppercase tracking-widest select-none cursor-default">
-            <span>Explore Properties</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </h2>
+        class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0d2b4e] via-[#0d2b4e]/80 to-transparent lg:via-[#0d2b4e]/60 pointer-events-none"></div>
+      <div class="relative z-10 max-w-7xl mx-auto flex flex-col justify-center min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] px-6 sm:px-10 lg:px-8 py-16">
+        <div class="max-w-xl space-y-5">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+            PREMIUM <span class="text-[#F59A16]">Service Apartments</span> in Mumbai
+          </h1>
+          <p class="text-base sm:text-lg text-white/90 font-medium leading-relaxed">
+            Corporate Accommodation for Business, Relocation and Long-Term Comfort in Mumbai
+          </p>
+          <div class="pt-2">
+            <a href="#propertyGrid" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md transition-all hover:-translate-y-0.5">
+              <h2 class="text-sm font-bold">Explore Properties</h2>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </a>
+          </div>
         </div>
       </div>
     </div>
