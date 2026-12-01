@@ -19,9 +19,9 @@ export const PUNE_LANDING_HTML = `
           </p>
           <div class="pt-2">
             <h2 class="sr-only">Select Area</h2>
-            <div class="relative w-full max-w-xs">
+            <div class="relative inline-block">
               <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1f1f1f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-              <select id="heroAreaSelect" aria-label="Select area in Pune" onchange="quickFilterArea(this.value, true)" class="w-full appearance-none pl-11 pr-10 py-3.5 rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white/70">
+              <select id="heroAreaSelect" aria-label="Select area in Pune" onchange="quickFilterArea(this.value, true)" class="appearance-none pl-11 pr-10 py-3.5 w-52 truncate rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white/70">
                 <option value="ALL">Select Area</option><!--CITY_AREAS-->
               </select>
               <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1f1f1f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
