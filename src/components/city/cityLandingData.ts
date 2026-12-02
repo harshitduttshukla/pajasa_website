@@ -15,6 +15,15 @@ const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) =
 const PIN =
   '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>';
 
+// Same icons as the homepage card (lucide Home, Bath, Users)
+const icon = (body: string) =>
+  `<svg class="w-3.5 h-3.5 shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+const HOME = '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>';
+const BATH =
+  '<path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><line x1="10" x2="8" y1="5" y2="7"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="7" x2="7" y1="19" y2="21"/><line x1="17" x2="17" y1="19" y2="21"/>';
+const USERS =
+  '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>';
+
 /** Area label: the listing's neighbourhood (minus a trailing city name), else the area part of its URL. */
 function rawArea(p: BackendProperty, city: string): string {
   const cityRe = new RegExp(`[,\\s]+${city}$`, 'i');
@@ -78,10 +87,10 @@ export function buildCityLandingHtml(
                   </div>
                 </div>
               </div>
-              <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 grid grid-cols-3 divide-x divide-slate-200 text-center text-xs font-semibold text-slate-700">
-                <div class="pr-2">${plural(p.bedrooms || 1, 'Bedroom')}</div>
-                <div class="px-2">${plural(p.bathrooms || 1, 'Bath')}</div>
-                <div class="pl-2">${plural(p.maxGuests || 2, 'Guest')}</div>
+              <div class="px-5 py-3.5 bg-[#FAFAF8] border-t border-[#E8E8E8] grid grid-cols-3 divide-x divide-[#E8E8E8] text-center text-xs font-semibold text-[#3F3F3F]">
+                <span class="flex items-center justify-center gap-1.5 whitespace-nowrap pr-2">${icon(HOME)}${plural(p.bedrooms || 1, 'Bedroom')}</span>
+                <span class="flex items-center justify-center gap-1.5 whitespace-nowrap px-2">${icon(BATH)}${plural(p.bathrooms || 1, 'Bath')}</span>
+                <span class="flex items-center justify-center gap-1.5 whitespace-nowrap pl-2">${icon(USERS)}${plural(p.maxGuests || 2, 'Guest')}</span>
               </div>
             </article>`;
   });

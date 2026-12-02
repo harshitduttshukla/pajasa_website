@@ -68,7 +68,7 @@ export function PropertyCard({ property, badgeText, onBookNow }: PropertyCardPro
               onClick={handleEnquire}
               className="relative z-10 text-xs font-bold text-[#E08905] underline hover:text-[#F59A16] whitespace-nowrap"
             >
-              Enquire &rarr;
+              {onBookNow ? 'Enquire' : 'View Property'} &rarr;
             </Link>
           </div>
         </div>

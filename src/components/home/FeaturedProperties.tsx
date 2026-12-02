@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Building2, AlertCircle } from 'lucide-react';
 import { PropertyCard } from '../property/PropertyCard';
 import { Property } from '@/types';
-import { BookingModal } from '../ui/BookingModal';
 import { fetchProperties, transformBackendProperty } from '@/lib/api';
 
 const BADGES = ['POPULAR', 'BEST VALUE', 'PREMIUM', 'LUXURY'];
@@ -15,8 +14,6 @@ export function FeaturedProperties() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
-  const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -44,11 +41,6 @@ export function FeaturedProperties() {
       isMounted = false;
     };
   }, []);
-
-  const handleBookNow = (prop: Property) => {
-    setSelectedProperty(prop);
-    setBookingModalOpen(true);
-  };
 
   // One property per city/location
   const featuredList = properties
@@ -118,7 +110,6 @@ export function FeaturedProperties() {
                 <PropertyCard
                   property={property}
                   badgeText={BADGES[idx % BADGES.length]}
-                  onBookNow={handleBookNow}
                 />
               </motion.div>
             ))}
@@ -127,12 +118,6 @@ export function FeaturedProperties() {
 
       </div>
 
-      {/* Quick Booking Modal */}
-      <BookingModal
-        isOpen={bookingModalOpen}
-        onClose={() => setBookingModalOpen(false)}
-        selectedProperty={selectedProperty}
-      />
     </section>
   );
 }

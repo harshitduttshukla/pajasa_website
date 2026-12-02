@@ -130,6 +130,21 @@ export const MUMBAI_LANDING_HTML = `
 
         <!-- 10 crisp white cards in a 4-column grid -->
         <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">Dedicated caretaker</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">One point of contact for help at any hour.</p>
+          </div>
+          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">Complimentary breakfast</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Available in PAJASA apartments; confirm on each listing.</p>
+          </div>
+          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">Dedicated workspace</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">A desk and chair so you can work comfortably from home.</p>
+          </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
             <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Fully furnished</h3>
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Living area, bedrooms, wardrobes and quality linen.</p>
@@ -155,20 +170,12 @@ export const MUMBAI_LANDING_HTML = `
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Daily or weekly cleaning and linen changes.</p>
           </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Dedicated caretaker</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">One point of contact for help at any hour.</p>
-          </div>
-          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
             <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">24/7 security</h3>
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">CCTV and controlled access in the building.</p>
           </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
             <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Power backup</h3>
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Keeps lights, Wi-Fi and cooling running.</p>
-          </div>
-          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Complimentary breakfast</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Available in PAJASA apartments; confirm on each listing.</p>
           </div>
         </div>
       </div>

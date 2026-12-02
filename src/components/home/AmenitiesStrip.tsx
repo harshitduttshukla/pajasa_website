@@ -4,20 +4,21 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
   AirVent, Armchair, Coffee, CookingPot, FileText, Monitor, ShieldCheck, Sparkles, UserCheck, WashingMachine, Wifi, Zap,
+  Star,
 } from 'lucide-react';
 
 const AMENITIES = [
+  { icon: UserCheck, title: 'Dedicated caretaker', starred: true, description: 'One point of contact for help at any hour.' },
+  { icon: Coffee, title: 'Complimentary breakfast', starred: true, description: 'Available in PAJASA apartments; confirm on each listing.' },
+  { icon: Monitor, title: 'Dedicated workspace', starred: true, description: 'A desk and chair so you can work comfortably from home.' },
   { icon: Armchair, title: 'Fully furnished', description: 'Living area, bedrooms, wardrobes and quality linen.' },
   { icon: CookingPot, title: 'Equipped kitchen', description: 'Cook yourself, or have the caretaker prepare homely meals.' },
   { icon: Wifi, title: 'High-speed Wi-Fi', description: 'Free internet for work from home.' },
   { icon: AirVent, title: 'Air conditioning and TV', description: 'AC and a flat-screen or Smart TV in the bedrooms.' },
   { icon: WashingMachine, title: 'Washing machine and fridge', description: 'Laundry and food storage at home.' },
   { icon: Sparkles, title: 'Housekeeping', description: 'Daily or weekly cleaning and linen changes.' },
-  { icon: UserCheck, title: 'Dedicated caretaker', description: 'One point of contact for help at any hour.' },
   { icon: ShieldCheck, title: '24/7 security', description: 'CCTV and controlled access in the building.' },
   { icon: Zap, title: 'Power backup', description: 'Keeps lights, Wi-Fi and cooling running.' },
-  { icon: Coffee, title: 'Complimentary breakfast', description: 'Available in PAJASA apartments; confirm on each listing.' },
-  { icon: Monitor, title: 'Dedicated workspace', description: 'A desk and chair so you can work comfortably from home.' },
   { icon: FileText, title: 'GST corporate billing', description: 'GST-compliant invoices for company bookings.' },
 ];
 
@@ -42,13 +43,16 @@ export function AmenitiesStrip() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: (idx % 4) * 0.06 }}
-                className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E8E8] shadow-xs hover:shadow-md hover:border-[#F59A16]/40 transition-all"
+                className="relative flex flex-col sm:flex-row items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E8E8] shadow-xs hover:shadow-md hover:border-[#F59A16]/40 transition-all"
               >
+                {'starred' in item && item.starred && (
+                  <Star className="absolute top-3 right-3 w-5 h-5 fill-[#F59A16] text-[#F59A16]" aria-label="Featured amenity" />
+                )}
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5 text-[#F59A16]" strokeWidth={1.75} />
                 </div>
                 <div>
-                  <p className="text-sm sm:text-base font-bold text-[#3F3F3F]">{item.title}</p>
+                  <p className="text-sm sm:text-base font-bold text-[#3F3F3F] pr-5">{item.title}</p>
                   <p className="text-xs text-[#666666] leading-snug mt-0.5">{item.description}</p>
                 </div>
               </motion.div>
