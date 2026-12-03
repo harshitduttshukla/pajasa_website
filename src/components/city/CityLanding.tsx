@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { SearchCard } from '@/components/home/SearchCard';
 import { PER_PAGE } from '@/components/property/CityContent';
@@ -12,18 +12,37 @@ type W = Window & Record<string, unknown>;
 // (filters, FAQ accordion, enquiry modal) exactly as the original page did.
 const norm = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 
+// Kept in its own memoised component so CityLanding's state updates never re-apply the HTML
+// (re-applying it would replace #heroSearchMount and orphan the search card portal).
+const LandingHtml = memo(function LandingHtml({ html }: { html: string }) {
+  return (
+    <div
+      className="city-landing pt-20 bg-slate-50 text-slate-800 antialiased"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+});
+
 export function CityLanding({ html }: { html: string }) {
   const [hero, setHero] = useState<{ el: HTMLElement; city: string; areas: string[] } | null>(null);
 
-  // Hero search card: city pre-selected, areas from this page's listings
+  // Hero search card: city pre-selected, areas from this page's listings.
+  // The landing HTML can be swapped for a fresh copy after hydration, which would leave
+  // the card attached to a detached node, so re-attach whenever the mount point changes.
   useEffect(() => {
-    const el = document.getElementById('heroSearchMount');
-    const sel = document.getElementById('areaFilter') as HTMLSelectElement | null;
-    if (!el) return;
-    const areas = sel ? Array.from(sel.options).map((o) => o.value).filter((v) => v !== 'ALL') : [];
-    // The mount point only exists once the HTML is in the DOM, so this has to run after render
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setHero({ el, city: el.dataset.city || '', areas });
+    let current: HTMLElement | null = null;
+    const attach = () => {
+      const el = document.getElementById('heroSearchMount');
+      if (!el || el === current) return;
+      current = el;
+      const sel = document.getElementById('areaFilter') as HTMLSelectElement | null;
+      const areas = sel ? Array.from(sel.options).map((o) => o.value).filter((v) => v !== 'ALL') : [];
+      setHero({ el, city: el.dataset.city || '', areas });
+    };
+    attach();
+    const obs = new MutationObserver(attach);
+    obs.observe(document.body, { childList: true, subtree: true });
+    return () => obs.disconnect();
   }, [html]);
 
   useEffect(() => {
@@ -155,10 +174,7 @@ export function CityLanding({ html }: { html: string }) {
 
   return (
     <>
-      <div
-        className="city-landing pt-20 bg-slate-50 text-slate-800 antialiased"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      <LandingHtml html={html} />
       {hero &&
         createPortal(
           <SearchCard
