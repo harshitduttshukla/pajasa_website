@@ -240,7 +240,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6" itemScope itemType="http://schema.org/ItemList">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6" itemScope itemType="http://schema.org/ItemList">
                 {visibleProperties.map((property) => (
                   <PropertyCard
                     key={property.id}

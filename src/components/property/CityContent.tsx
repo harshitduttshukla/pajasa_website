@@ -5,7 +5,7 @@ import { parseCityContent, pickLayout, Block, Section, Group } from '@/lib/cityC
 import { CityEnquiryForm } from '@/components/property/CityEnquiryForm';
 
 // WP Rentals option wp_estate_prop_no
-export const PER_PAGE = 10;
+export const PER_PAGE = 12;
 
 export function Pagination({ basePath, page, totalPages }: { basePath: string; page: number; totalPages: number }) {
   const href = (n: number) => (n === 1 ? basePath : `${basePath}page/${n}/`);

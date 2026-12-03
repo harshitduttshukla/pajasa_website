@@ -1,539 +1,534 @@
 'use client';
 
-import React, { useState } from 'react';
+// Footer in the approved "PAJASA Corporate Footer Redesign" layout:
+// 1. Directory with tabs (Indian Cities / Services / Global Hubs), a filter box and
+//    expandable area lists. Every link stays in the HTML so search engines can crawl it.
+// 2. Brand + socials | Company links | Contact PAJASA (locations, direct desk, CTA, trust badge)
+// 3. Legal bar
+// Links point at this site's real URLs (from LOCATIONS_DATA), not the design's placeholders.
+
+import React, { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import {
-  Mail,
-  Phone,
-  Shield,
-} from 'lucide-react';
 import { LOCATIONS_DATA } from '@/config/locationsData';
 
-// Tab Definitions
-type FooterTab = 'guests' | 'corporate' | 'services' | 'popular' | 'global';
+type Item = { label: string; href: string };
+type Group = { id: string; label: string; href: string; children: Item[] };
+type TabKey = 'cities' | 'services' | 'global';
 
-interface TabItem {
-  id: FooterTab;
-  label: string;
-  heading: string;
-}
+// ---------- Directory data ----------
+const india = LOCATIONS_DATA.find((c) => c.code === 'in');
 
-const TABS: TabItem[] = [
-  { id: 'guests', label: 'FOR GUESTS', heading: 'Find Serviced Apartments by City' },
-  { id: 'corporate', label: 'FOR CORPORATE', heading: 'Corporate Accommodation & Business Housing Solutions' },
-  { id: 'services', label: 'SERVICES', heading: 'Executive Serviced Suite Categories & Hospitality Services' },
-  { id: 'popular', label: 'POPULAR SEARCHES', heading: 'High-Demand Business Corridors & Tech Hub Localities' },
-  { id: 'global', label: 'GLOBAL HUBS', heading: 'International Serviced Residences & Global Destinations' },
+const CITY_GROUPS: Group[] = (india?.cities ?? []).flatMap((city) => {
+  if (city.name === 'Other Indian Cities') {
+    return (city.locations ?? []).map((l) => ({
+      id: `c-${l.slug}`,
+      label: `Service Apartments in ${l.name}`,
+      href: l.slug,
+      children: [],
+    }));
+  }
+  return [
+    {
+      id: `c-${city.slug}`,
+      label: `Service Apartments in ${city.name}`,
+      href: city.slug,
+      children: (city.locations ?? [])
+        .filter((l) => l.slug !== city.slug)
+        .map((l) => ({ label: `Service Apartments in ${l.name}, ${city.name}`, href: l.slug })),
+    },
+  ];
+});
+
+const HUBS = ['Mumbai', 'Pune', 'New Delhi', 'Hyderabad', 'Chennai', 'Goa', 'Bengaluru'];
+const hubHref = (name: string) => `/in/${name.toLowerCase().replace(/\s+/g, '-')}/`;
+
+const SERVICE_GROUPS: Group[] = [
+  {
+    id: 's-service-apartments',
+    label: 'Service Apartments',
+    href: '/properties',
+    children: HUBS.map((h) => ({ label: `Service Apartments in ${h}`, href: hubHref(h) })),
+  },
+  {
+    id: 's-corporate-housing',
+    label: 'Corporate Housing',
+    href: '/corporate',
+    children: HUBS.map((h) => ({ label: `Corporate Housing in ${h}`, href: hubHref(h) })),
+  },
+  { id: 's-property-management', label: 'Property Management', href: '/services', children: [] },
+  { id: 's-guest-house', label: 'Guest House Management', href: '/services', children: [] },
+  { id: 's-japanese-stays', label: 'Japanese Stays', href: '/services', children: [] },
 ];
 
+const GLOBAL_GROUPS: Group[] = LOCATIONS_DATA.filter((c) => c.code !== 'in').flatMap((country) =>
+  country.cities.map((city) => ({
+    id: `g-${city.slug}`,
+    label: city.name === country.country ? city.name : `${city.name}, ${country.country}`,
+    href: city.slug,
+    children: (city.locations ?? [])
+      .filter((l) => l.slug !== city.slug)
+      .map((l) => ({ label: `Service Apartments in ${l.name}, ${city.name}`, href: l.slug })),
+  })),
+);
+
+const TABS: { key: TabKey; label: string; heading: string; suffix: string; groups: Group[]; cols: string }[] = [
+  {
+    key: 'cities',
+    label: 'Indian Cities',
+    heading: `Service Apartments in ${CITY_GROUPS.length} Indian Cities`,
+    suffix: 'Cities',
+    groups: CITY_GROUPS,
+    cols: 'lg:grid-cols-4',
+  },
+  {
+    key: 'services',
+    label: 'Services',
+    heading: 'Explore Other Services at PAJASA',
+    suffix: 'Services',
+    groups: SERVICE_GROUPS,
+    cols: 'lg:grid-cols-5',
+  },
+  {
+    key: 'global',
+    label: 'Global Hubs',
+    heading: 'Our Presence Globally',
+    suffix: 'Destinations',
+    groups: GLOBAL_GROUPS,
+    cols: 'lg:grid-cols-4',
+  },
+];
+
+const COMPANY: Item[] = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about-us' },
+  { label: 'Services', href: '/services' },
+  { label: 'Blogs', href: '/blog' },
+  { label: 'Contact Us', href: '/contact' },
+  { label: 'All Properties', href: '/properties' },
+  { label: 'Enterprise Booking Desk', href: '/corporate' },
+];
+
+const SOCIALS = [
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/pajasa-service-apartments/',
+    d: 'M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/pajasaapartments/',
+    d: 'M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z',
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/pajasa_apartments/',
+    d: 'M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z',
+  },
+  {
+    name: 'X',
+    href: 'https://twitter.com/pajasaapartment',
+    d: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
+  },
+  {
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@pajasaapartments',
+    d: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+  },
+];
+
+const PHONE = '+91 77387 77602';
+const EMAIL = 'info@pajasaapartments.com';
+
+const linkCls = 'hover:text-[#F59A16] focus-visible:text-[#F59A16] transition-colors';
+
+// ---------- Component ----------
 export function Footer() {
-  const [activeTab, setActiveTab] = useState<FooterTab>('guests');
+  const [tab, setTab] = useState<TabKey>('cities');
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState<string | null>(null);
+  const [toast, setToast] = useState('');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Extract India Cities from LOCATIONS_DATA
-  const indiaGroup = LOCATIONS_DATA.find((c) => c.code === 'in');
-  const indiaCities: { name: string; slug: string }[] = [];
+  const q = query.trim().toLowerCase();
+  const active = TABS.find((t) => t.key === tab)!;
 
-  if (indiaGroup) {
-    indiaGroup.cities.forEach((city) => {
-      if (city.locations && city.locations.length > 0 && city.name !== 'Other Indian Cities') {
-        indiaCities.push({ name: city.name, slug: city.slug });
-      } else if (city.locations && city.name === 'Other Indian Cities') {
-        city.locations.forEach((otherLoc) => {
-          indiaCities.push({ name: otherLoc.name, slug: otherLoc.slug });
-        });
-      }
-    });
-  }
+  // Which groups / child links match the filter in the active tab
+  const view = useMemo(
+    () =>
+      active.groups
+        .map((g) => {
+          const parentHit = !q || g.label.toLowerCase().includes(q);
+          const kids = g.children.filter((c) => parentHit || c.label.toLowerCase().includes(q));
+          return { g, parentHit, kids, visible: parentHit || kids.length > 0 };
+        })
+        .filter((v) => v.visible),
+    [active, q],
+  );
 
-  // International Cities from LOCATIONS_DATA
-  const internationalLocations: { name: string; slug: string }[] = [];
-  LOCATIONS_DATA.filter((c) => c.code !== 'in').forEach((country) => {
-    country.cities.forEach((city) => {
-      internationalLocations.push({
-        name: `${city.name} (${country.country})`,
-        slug: city.slug,
-      });
-      if (city.locations) {
-        city.locations.forEach((loc) => {
-          if (loc.name !== city.name) {
-            internationalLocations.push({
-              name: `${loc.name}, ${city.name}`,
-              slug: loc.slug,
-            });
-          }
-        });
-      }
-    });
-  });
+  const selectTab = (i: number, focus = false) => {
+    setTab(TABS[i].key);
+    setOpen(null);
+    if (focus) tabRefs.current[i]?.focus();
+  };
 
-  // Corporate Links
-  const corporateLinks = [
-    { title: 'Corporate Housing in Mumbai', href: '/in/mumbai/' },
-    { title: 'Corporate Stays in Gurugram IT Hub', href: '/in/gurugram/' },
-    { title: 'Corporate Apartments in Whitefield Bengaluru', href: '/in/bengaluru/whitefield/' },
-    { title: 'Executive Suites in Hitech City Hyderabad', href: '/in/hyderabad/hitech-city/' },
-    { title: 'Business Stays in Hinjewadi Pune', href: '/in/pune/hinjewadi/' },
-    { title: 'Executive Serviced Residences in Chennai', href: '/in/chennai/' },
-    { title: 'Enterprise Managed Accommodations', href: '/corporate' },
-    { title: 'Dedicated Single Caretaker Stays', href: '/corporate' },
-    { title: 'Corporate Relocation & Mobility Services', href: '/corporate' },
-    { title: 'Extended Project Stay Management', href: '/corporate' },
-    { title: 'Centralized Corporate Billing & Invoicing', href: '/corporate' },
-    { title: 'Custom Master Service Agreements (MSA)', href: '/corporate' },
-    { title: '100% Verified GST Compliant Invoices', href: '/corporate' },
-    { title: 'VIP Executive Transit Suites', href: '/corporate' },
-    { title: 'Flexible Monthly & Long-Term Leases', href: '/corporate' },
-    { title: '24x7 Dedicated Corporate Concierge', href: '/contact' },
-  ];
-
-  // Services Links
-  const servicesLinks = [
-    { title: '1 BHK Serviced Apartments', href: '/properties' },
-    { title: '2 BHK Executive Serviced Apartments', href: '/properties' },
-    { title: '3 BHK Luxury Corporate Residences', href: '/properties' },
-    { title: 'Studio Serviced Apartments', href: '/properties' },
-    { title: 'Fully Equipped Modular Kitchens', href: '/properties' },
-    { title: 'High-Speed Fiber Wi-Fi & Workstations', href: '/corporate' },
-    { title: 'Daily Housekeeping & Fresh Linen Service', href: '/corporate' },
-    { title: 'Clinically Sanitized WHO Standard Rooms', href: '/corporate' },
-    { title: 'Long Stay Monthly Serviced Apartments', href: '/properties' },
-    { title: 'Short Term Corporate Transit Housing', href: '/properties' },
-    { title: 'Corporate Guest House Management', href: '/corporate' },
-    { title: 'Executive Airport Transfers & Concierge', href: '/contact' },
-    { title: 'Serviced Apartments in Central London', href: '/uk/london/' },
-    { title: 'Corporate Suites in Marina Bay Singapore', href: '/sg/' },
-    { title: 'Luxury Serviced Residences in Dubai', href: '/ae/dubai/' },
-    { title: 'Executive Apartments in Manhattan NYC', href: '/us/new-york/' },
-  ];
-
-  // Popular Localities Links
-  const popularLocalities = [
-    { title: 'Service Apartments in Powai, Mumbai', href: '/in/mumbai/powai/' },
-    { title: 'Service Apartments in BKC, Mumbai', href: '/in/mumbai/bkc/' },
-    { title: 'Service Apartments in Andheri East, Mumbai', href: '/in/mumbai/andheri/' },
-    { title: 'Service Apartments in Bandra West, Mumbai', href: '/in/mumbai/bandra/' },
-    { title: 'Service Apartments in Hinjewadi, Pune', href: '/in/pune/hinjewadi/' },
-    { title: 'Service Apartments in Baner, Pune', href: '/in/pune/baner/' },
-    { title: 'Service Apartments in Kharadi, Pune', href: '/in/pune/kharadi/' },
-    { title: 'Service Apartments in Kalyani Nagar, Pune', href: '/in/pune/kalyani-nagar/' },
-    { title: 'Service Apartments in Whitefield, Bengaluru', href: '/in/bengaluru/whitefield/' },
-    { title: 'Service Apartments in Koramangala, Bengaluru', href: '/in/bengaluru/koramangala/' },
-    { title: 'Service Apartments in Electronic City, Bengaluru', href: '/in/bengaluru/electronic-city/' },
-    { title: 'Service Apartments in Indiranagar, Bengaluru', href: '/in/bengaluru/indiranagar/' },
-    { title: 'Service Apartments in Hitech City, Hyderabad', href: '/in/hyderabad/hitech-city/' },
-    { title: 'Service Apartments in Kondapur, Hyderabad', href: '/in/hyderabad/kondapur/' },
-    { title: 'Service Apartments in Gachibowli, Hyderabad', href: '/in/hyderabad/gachibowli/' },
-    { title: 'Service Apartments in Banjara Hills, Hyderabad', href: '/in/hyderabad/banjara-hills/' },
-    { title: 'Service Apartments in DLF Cyber City, Gurugram', href: '/in/gurugram/' },
-    { title: 'Service Apartments in Sector 62, Noida', href: '/in/noida/' },
-    { title: 'Service Apartments in Anna Nagar, Chennai', href: '/in/chennai/anna-nagar/' },
-    { title: 'Service Apartments in Salt Lake City, Kolkata', href: '/in/kolkata/salt-lake-city/' },
-  ];
+  const copy = async (text: string, msg: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setToast(msg);
+    } catch {
+      setToast('Unable to copy');
+    }
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setToast(''), 2400);
+  };
 
   return (
-    <footer className="bg-[#141416] text-[#E4E4E7] border-t border-[#27272A]">
-      {/* ========================================================================= */}
-      {/* 1. FOOTER DIRECTORY / LINK NAVIGATION AREA WITH TABS                     */}
-      {/* ========================================================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
-        
-        {/* Horizontal Tab Navigation Row */}
-        <div className="border-b border-[#27272A] overflow-x-auto scrollbar-none">
-          <nav
-            className="flex items-center gap-6 sm:gap-8 min-w-max pb-0"
-            aria-label="Footer Directory Tabs"
-          >
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.id;
-              return (
+    <footer id="pajasa-footer" className="bg-[#161616] border-t border-[#27272A] text-[#D4D4D8] text-sm">
+      {/* ============ 1. Directory ============ */}
+      <div className="pt-10 pb-12 border-b border-[#27272A]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-[#27272A]">
+            <div
+              role="tablist"
+              aria-label="PAJASA directory: cities, services and global hubs"
+              className="flex gap-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {TABS.map((t, i) => {
+                const on = t.key === tab;
+                return (
+                  <button
+                    key={t.key}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`tab-${t.key}`}
+                    aria-controls={`panel-${t.key}`}
+                    aria-selected={on}
+                    tabIndex={on ? 0 : -1}
+                    onClick={() => selectTab(i)}
+                    onKeyDown={(e) => {
+                      const n =
+                        e.key === 'ArrowRight' ? (i + 1) % TABS.length
+                        : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length
+                        : e.key === 'Home' ? 0
+                        : e.key === 'End' ? TABS.length - 1
+                        : null;
+                      if (n !== null) {
+                        e.preventDefault();
+                        selectTab(n, true);
+                      }
+                    }}
+                    className={`min-h-[44px] pt-3 pb-3.5 border-b-2 text-[13px] font-bold uppercase tracking-[0.06em] whitespace-nowrap cursor-pointer transition-colors ${
+                      on ? 'text-[#F59A16] border-[#F59A16]' : 'text-[#A1A1AA] border-transparent hover:text-white'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div role="search" className="relative pb-3">
+              <label htmlFor="dirFilter" className="sr-only">
+                Filter locations and services in this tab
+              </label>
+              <svg
+                className="absolute left-3 top-[calc(50%-0.4rem-6px)] w-3.5 h-3.5 text-[#A1A1AA] pointer-events-none"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+              <input
+                id="dirFilter"
+                type="search"
+                autoComplete="off"
+                placeholder="Filter cities, areas, services…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="w-full sm:w-68 min-h-[40px] pl-8 pr-8 rounded-full border border-[#27272A] bg-[#121212] text-white text-sm placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#F59A16] [&::-webkit-search-cancel-button]:hidden"
+              />
+              {query && (
                 <button
-                  key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative pb-3 text-xs sm:text-[13px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'text-[#F59A16] border-b-2 border-[#F59A16]'
-                      : 'text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent'
-                  }`}
+                  aria-label="Clear filter"
+                  onClick={() => setQuery('')}
+                  className="absolute right-1.5 top-[calc(50%-1.1rem-6px)] w-8 h-8 text-[#A1A1AA] hover:text-white cursor-pointer"
                 >
-                  {tab.label}
+                  ✕
                 </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Directory Content Area */}
-        <div className="pt-6">
-          {/* Subheading indicating current category */}
-          <h2 className="text-xs sm:text-sm font-bold text-zinc-200 mb-5 tracking-tight">
-            {TABS.find((t) => t.id === activeTab)?.heading}
-          </h2>
-
-          {/* TAB 1: FOR GUESTS / CITIES */}
-          {activeTab === 'guests' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2.5">
-              {indiaCities.map((city, idx) => (
-                <Link
-                  key={city.name + idx}
-                  href={city.slug}
-                  className="text-xs text-zinc-400 hover:text-[#F59A16] transition-colors leading-relaxed py-0.5 truncate block"
-                  title={`Service Apartments in ${city.name}`}
-                >
-                  Service Apartments in {city.name}
-                </Link>
-              ))}
+              )}
             </div>
-          )}
+          </div>
 
-          {/* TAB 2: FOR CORPORATE */}
-          {activeTab === 'corporate' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2.5">
-              {corporateLinks.map((item, idx) => (
-                <Link
-                  key={item.title + idx}
-                  href={item.href}
-                  className="text-xs text-zinc-400 hover:text-[#F59A16] transition-colors leading-relaxed py-0.5 truncate block"
-                  title={item.title}
-                >
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-          )}
+          <p className="sr-only" role="status" aria-live="polite">
+            {q ? `${view.length} ${active.suffix.toLowerCase()} match` : ''}
+          </p>
 
-          {/* TAB 3: SERVICES */}
-          {activeTab === 'services' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2.5">
-              {servicesLinks.map((item, idx) => (
-                <Link
-                  key={item.title + idx}
-                  href={item.href}
-                  className="text-xs text-zinc-400 hover:text-[#F59A16] transition-colors leading-relaxed py-0.5 truncate block"
-                  title={item.title}
-                >
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-          )}
+          {/* All three panels are in the HTML (crawlable); only the active one is shown */}
+          {TABS.map((t) => {
+            const isActive = t.key === tab;
+            const rows = isActive ? view : t.groups.map((g) => ({ g, parentHit: true, kids: g.children, visible: true }));
+            return (
+              <nav
+                key={t.key}
+                id={`panel-${t.key}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${t.key}`}
+                aria-label={t.heading}
+                hidden={!isActive}
+              >
+                <div className="flex justify-between items-baseline gap-2 mt-7 mb-4">
+                  <h2 className="font-display text-base font-bold text-white">{t.heading}</h2>
+                  <span className="text-xs text-[#A1A1AA]">
+                    {rows.length} {t.suffix}
+                  </span>
+                </div>
 
-          {/* TAB 4: POPULAR SEARCHES */}
-          {activeTab === 'popular' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2.5">
-              {popularLocalities.map((item, idx) => (
-                <Link
-                  key={item.title + idx}
-                  href={item.href}
-                  className="text-xs text-zinc-400 hover:text-[#F59A16] transition-colors leading-relaxed py-0.5 truncate block"
-                  title={item.title}
-                >
-                  {item.title}
-                </Link>
-              ))}
-            </div>
-          )}
-
-          {/* TAB 5: GLOBAL HUBS */}
-          {activeTab === 'global' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-2.5">
-              {internationalLocations.map((item, idx) => (
-                <Link
-                  key={item.name + idx}
-                  href={item.slug}
-                  className="text-xs text-zinc-400 hover:text-[#F59A16] transition-colors leading-relaxed py-0.5 truncate block"
-                  title={`Service Apartments in ${item.name}`}
-                >
-                  Service Apartments in {item.name}
-                </Link>
-              ))}
-            </div>
-          )}
+                {rows.length === 0 ? (
+                  <div className="mt-3 py-8 px-4 text-center border border-dashed border-[#27272A] rounded-xl text-[13px] text-[#A1A1AA]">
+                    No matching results in this tab.
+                    <button type="button" onClick={() => setQuery('')} className="ml-2 font-semibold text-[#F59A16] cursor-pointer">
+                      Reset filter
+                    </button>
+                  </div>
+                ) : (
+                  <ul className={`grid grid-cols-1 sm:grid-cols-2 ${t.cols} gap-x-8 gap-y-0.5 items-start`}>
+                    {rows.map(({ g, kids, parentHit }) => {
+                      const expanded = isActive && (open === g.id || (!!q && !parentHit && kids.length > 0));
+                      return (
+                        <li key={g.id} className="py-0.5">
+                          <div className="flex items-center justify-between gap-1">
+                            <Link href={g.href} className={`block flex-1 py-1.5 pointer-coarse:py-3 text-[13px] text-[#A1A1AA] ${linkCls}`}>
+                              {g.label}
+                            </Link>
+                            {g.children.length > 0 && (
+                              <button
+                                type="button"
+                                aria-expanded={expanded}
+                                aria-controls={`areas-${g.id}`}
+                                aria-label={`Show areas for ${g.label}`}
+                                onClick={() => setOpen(expanded ? null : g.id)}
+                                className={`shrink-0 w-8 h-8 cursor-pointer transition-transform motion-reduce:transition-none ${
+                                  expanded ? 'rotate-180 text-[#F59A16]' : 'text-[#A1A1AA]'
+                                }`}
+                              >
+                                ▾
+                              </button>
+                            )}
+                          </div>
+                          {g.children.length > 0 && (
+                            <ul id={`areas-${g.id}`} hidden={!expanded} className="mt-0.5 mb-1.5 pl-3 border-l border-[#27272A]">
+                              {kids.map((c) => (
+                                <li key={c.href + c.label}>
+                                  <Link href={c.href} className={`block py-1 pointer-coarse:py-2.5 text-[12.5px] text-[#A1A1AA] ${linkCls}`}>
+                                    {c.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </nav>
+            );
+          })}
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* 2. MAIN CORPORATE FOOTER AREA                                             */}
-      {/* ========================================================================= */}
-      <div className="border-t border-[#27272A] bg-[#161619]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-            
-            {/* COLUMN 1: PAJASA BRAND & SOCIAL ICONS */}
-            <div className="space-y-4">
-              <Link href="/" className="inline-block focus-visible:outline-hidden">
-                <img loading="lazy" decoding="async"
+      {/* ============ 2. Corporate identity + direct desk ============ */}
+      <div className="bg-[#121212] py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[4fr_2.15fr_5.85fr] gap-x-9 lg:gap-x-11 gap-y-10 items-start">
+            {/* Column 1: Brand + socials */}
+            <div>
+              <Link href="/" aria-label="PAJASA Stay Solutions home" className="inline-block">
+                <img
+                  loading="lazy"
+                  decoding="async"
                   src="https://dcdza1qr0mu11.cloudfront.net/uploads/wp/2024/11/pajasa_apartments.webp.webp"
                   alt="PAJASA Service Apartments"
-                  className="h-8 sm:h-9 w-auto object-contain brightness-110"
+                  className="h-9 w-auto object-contain brightness-110"
                 />
               </Link>
-              
-              <p className="text-xs text-zinc-400 leading-relaxed">
-                PAJASA Stay Solutions is India&apos;s premier corporate accommodation aggregator providing fully furnished serviced apartments with dedicated caretakers across major business hubs.
+              <p className="mt-5 text-[13px] leading-relaxed text-[#9CA3AF] max-w-[42ch]">
+                PAJASA Stay Solutions is a corporate accommodation aggregator providing fully furnished serviced
+                apartments with dedicated caretakers across major business hubs in India, London, Singapore, Dubai and
+                New York.
               </p>
-
-              <div className="pt-1">
-                <span className="text-[11px] font-extrabold text-[#F59A16] uppercase tracking-wider block">
-                  First Home for Corporate Stays
-                </span>
-              </div>
-
-              {/* Social Media Icons */}
-              <div className="pt-2">
-                <div className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2.5">
-                  Follow Us
-                </div>
-                <div className="flex items-center gap-2.5 text-zinc-400">
-                  {/* LinkedIn */}
-                  <a
-                    href="https://www.linkedin.com/company/pajasa-service-apartments/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="PAJASA on LinkedIn"
-                    className="w-8 h-8 rounded-full border border-zinc-800 bg-[#1F1F23] flex items-center justify-center hover:border-[#F59A16] hover:text-[#F59A16] transition-all duration-150"
-                  >
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.88 0-1.6.72-1.6 1.6 0 .89.72 1.6 1.6 1.6s1.6-.71 1.6-1.6c0-.88-.72-1.6-1.6-1.6Z"/>
-                    </svg>
-                  </a>
-
-                  {/* Facebook */}
-                  <a
-                    href="https://www.facebook.com/pajasaapartments/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="PAJASA on Facebook"
-                    className="w-8 h-8 rounded-full border border-zinc-800 bg-[#1F1F23] flex items-center justify-center hover:border-[#F59A16] hover:text-[#F59A16] transition-all duration-150"
-                  >
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z"/>
-                    </svg>
-                  </a>
-
-                  {/* Instagram */}
-                  <a
-                    href="https://www.instagram.com/pajasa_apartments/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="PAJASA on Instagram"
-                    className="w-8 h-8 rounded-full border border-zinc-800 bg-[#1F1F23] flex items-center justify-center hover:border-[#F59A16] hover:text-[#F59A16] transition-all duration-150"
-                  >
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                  </a>
-
-                  {/* X (Twitter) */}
-                  <a
-                    href="https://twitter.com/pajasaapartment"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="PAJASA on X"
-                    className="w-8 h-8 rounded-full border border-zinc-800 bg-[#1F1F23] flex items-center justify-center hover:border-[#F59A16] hover:text-[#F59A16] transition-all duration-150"
-                  >
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                  </a>
-
-                  {/* YouTube */}
-                  <a
-                    href="https://www.youtube.com/@pajasaapartments"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="PAJASA on YouTube"
-                    className="w-8 h-8 rounded-full border border-zinc-800 bg-[#1F1F23] flex items-center justify-center hover:border-[#F59A16] hover:text-[#F59A16] transition-all duration-150"
-                  >
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
-                  </a>
-                </div>
-              </div>
+              <p className="mt-5 font-display text-[11.5px] font-extrabold uppercase tracking-[0.07em] text-[#F59A16]">
+                PAJASA | Your Extended Stay Partner
+              </p>
+              <span id="follow" className="block mt-6 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[#9CA3AF]">
+                Follow us
+              </span>
+              <ul aria-labelledby="follow" className="flex gap-2 mt-3">
+                {SOCIALS.map((s) => (
+                  <li key={s.name}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label={`PAJASA on ${s.name} (opens in new tab)`}
+                      className="w-[38px] h-[38px] rounded-full bg-[#1C1C1E] border border-[#27272A] text-[#A1A1AA] flex items-center justify-center hover:text-[#F59A16] hover:border-[#F59A16] transition-colors"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[15px] h-[15px] fill-current">
+                        <path d={s.d} />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* COLUMN 2: COMPANY */}
-            <div className="space-y-3">
-              <h3 className="text-xs font-extrabold uppercase text-white tracking-wider">
+            {/* Column 2: Company */}
+            <nav aria-labelledby="h-company">
+              <h2 id="h-company" className="font-display text-xs font-bold uppercase tracking-[0.09em] text-white mb-4">
                 Company
-              </h3>
-              <ul className="space-y-2 text-xs text-zinc-400">
-                <li>
-                  <Link href="/corporate" className="hover:text-[#F59A16] transition-colors block">
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/corporate" className="hover:text-[#F59A16] transition-colors block">
-                    Corporate Housing Solutions
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/corporate" className="hover:text-[#F59A16] transition-colors block">
-                    Why PAJASA
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/corporate" className="hover:text-[#F59A16] transition-colors block">
-                    Client Testimonials & Trust
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-[#F59A16] transition-colors block">
-                    Careers & Growth
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-[#F59A16] transition-colors block">
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/privacy" className="hover:text-[#F59A16] transition-colors block">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-[#F59A16] transition-colors block">
-                    Terms & Conditions
-                  </Link>
-                </li>
+              </h2>
+              <ul>
+                {COMPANY.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className={`block py-1 pointer-coarse:py-2 text-[13px] text-[#A1A1AA] ${linkCls}`}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
-            </div>
+            </nav>
 
-            {/* COLUMN 3: SERVICES & EXPLORE */}
-            <div className="space-y-3">
-              <h3 className="text-xs font-extrabold uppercase text-white tracking-wider">
-                Services & Explore
-              </h3>
-              <ul className="space-y-2 text-xs text-zinc-400">
-                <li>
-                  <Link href="/properties" className="hover:text-[#F59A16] transition-colors block">
-                    Serviced Apartments
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/corporate" className="hover:text-[#F59A16] transition-colors block">
-                    Enterprise Booking Desk
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/properties" className="hover:text-[#F59A16] transition-colors block">
-                    Our Presence & Cities
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-[#F59A16] transition-colors block">
-                    Stay Feedback
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-[#F59A16] transition-colors block">
-                    Sitemap
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="hover:text-[#F59A16] transition-colors block">
-                    Contact Concierge Desk
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/corporate" className="hover:text-[#F59A16] transition-colors block">
-                    Corporate Login / Register
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* COLUMN 4: DIRECT DESK CONTACT & OFFICES */}
-            <div className="space-y-4">
-              <h3 className="text-xs font-extrabold uppercase text-white tracking-wider">
-                Direct Desk Contact
-              </h3>
-              
-              <ul className="space-y-2.5 text-xs text-zinc-400">
-                <li className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#F59A16] shrink-0" />
-                  <a
-                    href="tel:+917738777602"
-                    className="hover:text-[#F59A16] transition-colors font-bold text-white text-sm"
-                  >
-                    +91 77387 77602
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#F59A16] shrink-0" />
-                  <a
-                    href="mailto:info@pajasaapartments.com"
-                    className="hover:text-[#F59A16] transition-colors font-medium text-zinc-300"
-                  >
-                    info@pajasaapartments.com
-                  </a>
-                </li>
-              </ul>
-
-              {/* Office Corridors */}
-              <div className="pt-2 border-t border-zinc-800/80 space-y-2">
-                <div className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider">
-                  Corporate Locations
+            {/* Column 3: Contact PAJASA */}
+            <div className="md:col-span-2 lg:col-span-1" aria-labelledby="h-contact">
+              <h2
+                id="h-contact"
+                className="font-display text-xs font-bold uppercase tracking-[0.09em] text-white pb-3 mb-4 border-b border-[#27272A]"
+              >
+                Contact PAJASA
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-[1.05fr_1fr] gap-x-8 gap-y-6 items-start">
+                {/* Corporate locations */}
+                <div>
+                  <h3 className="font-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#9CA3AF] mb-3.5">
+                    Corporate Locations
+                  </h3>
+                  <address className="not-italic text-[12.5px] leading-relaxed text-[#9CA3AF] space-y-3.5">
+                    <p>
+                      <strong className="text-[13px] font-semibold text-[#E4E4E7]">Mumbai HQ:</strong> PAJASA Stay
+                      Solutions Pvt. Ltd., Mumbai, Maharashtra, India
+                    </p>
+                    <p>
+                      <strong className="text-[13px] font-semibold text-[#E4E4E7]">Hyderabad Hub:</strong> Kondapur &amp;
+                      Hitech City Corridor, Hyderabad
+                    </p>
+                    <p>
+                      <strong className="text-[13px] font-semibold text-[#E4E4E7]">Gurugram Office:</strong> DLF Cyber
+                      City &amp; Golf Course Road, Gurugram
+                    </p>
+                  </address>
                 </div>
-                <div className="space-y-1.5 text-[11px] text-zinc-400 leading-snug">
-                  <div>
-                    <span className="font-semibold text-zinc-300">Mumbai HQ:</span> PAJASA Stay Solutions, Mumbai, Maharashtra
+
+                {/* Direct desk */}
+                <div>
+                  <h3 className="font-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#9CA3AF] mb-3.5">
+                    Direct Desk Contact
+                  </h3>
+                  <div className="flex items-center justify-between gap-2.5 mb-2.5">
+                    <a
+                      href="tel:+917738777602"
+                      className={`inline-flex items-center gap-2 min-h-7 font-display text-sm font-semibold tabular-nums text-white whitespace-nowrap ${linkCls}`}
+                    >
+                      <svg className="w-[15px] h-[15px] shrink-0 text-[#F59A16]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                      <span>{PHONE}</span>
+                    </a>
+                    <CopyButton onClick={() => copy(PHONE, 'Phone number copied')} label="Copy phone number" />
                   </div>
-                  <div>
-                    <span className="font-semibold text-zinc-300">Hyderabad Hub:</span> Kondapur & Hitech City Corridor
+                  <div className="flex items-center justify-between gap-2.5 mb-2.5">
+                    <a href={`mailto:${EMAIL}`} className={`inline-flex items-center gap-2 min-h-7 min-w-0 text-[13px] text-[#D4D4D8] ${linkCls}`}>
+                      <svg className="w-[15px] h-[15px] shrink-0 text-[#F59A16]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                      <span className="truncate">{EMAIL}</span>
+                    </a>
+                    <CopyButton onClick={() => copy(EMAIL, 'Email address copied')} label="Copy email address" />
                   </div>
-                  <div>
-                    <span className="font-semibold text-zinc-300">Gurugram Office:</span> DLF Cyber City & Golf Course Rd
+                  <Link
+                    href="/contact"
+                    className="mt-3 flex items-center justify-center w-full py-2.5 px-4 rounded-lg bg-[#F59A16] hover:bg-[#e08a0b] text-[#121212] font-display text-[13px] font-semibold transition-colors"
+                  >
+                    Request Corporate Tariff
+                  </Link>
+                  <div className="mt-3.5 px-3.5 py-3 rounded-lg bg-[#1C1C1E] border border-[#27272A] flex items-center gap-2.5 text-xs font-medium leading-snug text-[#D4D4D8]">
+                    <svg className="w-[18px] h-[18px] shrink-0 text-[#F59A16]" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span>24×7 Corporate Concierge Desk &amp; GST-compliant billing</span>
                   </div>
                 </div>
               </div>
-
-              {/* Verified Trust Badge */}
-              <div className="p-2.5 rounded-lg bg-[#202024] border border-zinc-800 flex items-center gap-2.5">
-                <Shield className="w-4 h-4 text-[#F59A16] shrink-0" />
-                <span className="text-[11px] text-zinc-300 font-medium leading-tight">
-                  24x7 Corporate Concierge Desk & Verified GST Billing
-                </span>
-              </div>
             </div>
-
           </div>
         </div>
       </div>
 
-      {/* ========================================================================= */}
-      {/* 3. SUB-FOOTER / COPYRIGHT BAR                                             */}
-      {/* ========================================================================= */}
-      <div className="bg-[#0E0E10] py-3.5 border-t border-[#27272A] text-xs text-zinc-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-zinc-400">
-            <Shield className="w-3.5 h-3.5 text-[#F59A16]" />
-            <span>© {new Date().getFullYear()} PAJASA Stay Solutions Pvt Ltd. All rights reserved.</span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 text-zinc-400 font-medium">
-            <Link href="/privacy" className="hover:text-[#F59A16] transition-colors">
-              Privacy Policy
-            </Link>
-            <span>•</span>
-            <Link href="/contact" className="hover:text-[#F59A16] transition-colors">
-              Terms & Conditions
-            </Link>
-            <span>•</span>
-            <Link href="/contact" className="hover:text-[#F59A16] transition-colors">
-              Contact Us
-            </Link>
-            <span>•</span>
-            <Link href="/contact" className="hover:text-[#F59A16] transition-colors">
-              Sitemap
-            </Link>
-          </div>
+      {/* ============ 3. Legal bar ============ */}
+      <div className="bg-[#121212] border-t border-[#27272A] py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:justify-between items-center gap-3 text-[12.5px] text-[#A1A1AA]">
+          <p>© {new Date().getFullYear()} PAJASA Stay Solutions Pvt. Ltd. All rights reserved.</p>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+              <li>
+                <Link href="/privacy" className={`block py-1.5 ${linkCls}`}>
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className={`block py-1.5 ${linkCls}`}>
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className={`block py-1.5 ${linkCls}`}>
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
+      </div>
+
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed right-5 bottom-5 z-50 px-4 py-2.5 rounded-xl bg-[#1C1C1E] border border-[#F59A16] text-white text-[13px] pointer-events-none transition-opacity motion-reduce:transition-none ${
+          toast ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
+        {toast}
       </div>
     </footer>
   );
 }
 
+function CopyButton({ onClick, label }: { onClick: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="shrink-0 h-[26px] px-2 rounded-md bg-[#1C1C1E] border border-[#27272A] text-[#9CA3AF] text-[11px] font-medium hover:text-[#F59A16] hover:border-[#F59A16] cursor-pointer transition-colors"
+    >
+      Copy
+    </button>
+  );
+}
