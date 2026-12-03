@@ -111,6 +111,20 @@ const GLOBAL_GROUPS: Group[] = LOCATIONS_DATA.filter((c) => c.code !== 'in' && c
   })),
 );
 
+// US cities with listings, besides New York (which has its own entry above)
+const US_CITIES: [string, string][] = [
+  ['Atlanta', 'atlanta'], ['Austin', 'austin'], ['Boston', 'boston'], ['Chicago', 'chicago'],
+  ['Dallas', 'dallas'], ['Detroit', 'detroit'], ['Houston', 'houston'], ['Los Angeles', 'los-angeles'],
+  ['Miami', 'miami'], ['Philadelphia', 'philadelphia'], ['Phoenix', 'phoenix'],
+  ['San Francisco', 'san-francisco'], ['Seattle', 'seattle'], ['Washington D.C.', 'washington-d-c'],
+];
+GLOBAL_GROUPS.push({
+  id: 'g-usa',
+  label: 'USA',
+  href: '/us/',
+  children: US_CITIES.map(([name, slug]) => ({ label: `Service Apartments in ${name}, USA`, href: `/us/${slug}/` })),
+});
+
 const TABS: { key: TabKey; label: string; heading: string; suffix: string; groups: Group[]; cols: string }[] = [
   {
     key: 'cities',
