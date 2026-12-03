@@ -56,7 +56,7 @@ function Dropdown({
       {open && (
         <ul
           role="listbox"
-          className="absolute left-0 right-0 top-full mt-2 z-50 max-h-72 overflow-y-auto rounded-2xl bg-white border border-[#E8E8E8] shadow-xl py-2"
+          className="absolute left-0 right-0 top-full mt-2 z-50 max-h-72 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl bg-white border border-[#E8E8E8] shadow-xl py-2"
         >
           {[{ value: '', label: placeholder }, ...options].map((o) => {
             const active = o.value === value;

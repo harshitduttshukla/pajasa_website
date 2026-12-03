@@ -12,10 +12,10 @@ export const PUNE_LANDING_HTML = `
       <div class="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[540px] lg:min-h-[600px] px-4 sm:px-10 lg:px-8 py-8 sm:py-16">
         <div class="max-w-xl space-y-3 sm:space-y-5">
           <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
-            PREMIUM <span class="text-[#F59A16]">Service Apartments</span> in Pune
+            <span class="text-[#F59A16]">PREMIUM</span> Service Apartments in <span class="text-[#F59A16]">Pune</span>
           </h1>
           <p class="text-sm sm:text-lg text-white/90 font-medium leading-relaxed">
-            Corporate Accommodation for Business, Relocation and Long-Term Comfort in Pune
+            Fully Furnished Service Apartments in Pune for Business Stays, Relocations &amp; Extended Stays.
           </p>
         </div>
         <div id="heroSearchMount" data-city="pune" class="w-full sm:max-w-sm lg:w-[380px] shrink-0 mx-auto lg:mx-0 min-h-[330px] sm:min-h-[380px]"></div>

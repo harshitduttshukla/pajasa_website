@@ -7,7 +7,7 @@
 // 3. Legal bar
 // Links point at this site's real URLs (from LOCATIONS_DATA), not the design's placeholders.
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { LOCATIONS_DATA } from '@/config/locationsData';
 
@@ -18,13 +18,37 @@ type TabKey = 'cities' | 'services' | 'global';
 // ---------- Directory data ----------
 const india = LOCATIONS_DATA.find((c) => c.code === 'in');
 
+// Area pages that exist on the site for cities listed under "Other Indian Cities"
+const EXTRA_AREAS: Record<string, [string, string][]> = {
+  'New Delhi': [
+    ['Connaught Place', 'connaught-place'], ['Saket', 'saket'], ['Nehru Place', 'nehru-place'],
+    ['Greater Kailash', 'greater-kailash'], ['Hauz Khas', 'hauz-khas'], ['Vasant Kunj', 'vasant-kunj'],
+    ['Defence Colony', 'defence-colony'], ['Lajpat Nagar', 'lajpat-nagar'], ['South Extension', 'south-extension'],
+    ['Dwarka', 'dwarka'], ['Chanakyapuri', 'chanakyapuri'], ['AIIMS', 'aiims'],
+  ],
+  Gurugram: [
+    ['Cyber City', 'cyber-city'], ['DLF Phase 1', 'dlf-phase-1'], ['DLF Phase 2', 'dlf-phase-2'],
+    ['Sohna Road', 'sohna-road'], ['MG Road', 'mg-road'], ['Udyog Vihar', 'udyog-vihar'],
+    ['Sushant Lok', 'sushant-lok'], ['South City 1', 'south-city-1'], ['Medanta Hospital', 'medanta-hospital'],
+  ],
+  Noida: [['Sector 26', 'sector-26'], ['Sector 105', 'sector-105'], ['Sector 135', 'sector-135']],
+  Goa: [
+    ['Calangute Beach', 'calangute-beach'], ['Candolim Beach', 'candolim-beach'], ['Baga Beach', 'baga-beach'],
+    ['Anjuna Beach', 'anjuna-beach'], ['Vagator Beach', 'vagator-beach'], ['Colva Beach', 'colva-beach'],
+    ['Palolem Beach', 'palolem-beach'], ['Miramar Beach', 'miramar-beach'], ['South Goa', 'south-goa'],
+  ],
+};
+
 const CITY_GROUPS: Group[] = (india?.cities ?? []).flatMap((city) => {
   if (city.name === 'Other Indian Cities') {
     return (city.locations ?? []).map((l) => ({
       id: `c-${l.slug}`,
       label: `Service Apartments in ${l.name}`,
       href: l.slug,
-      children: [],
+      children: (EXTRA_AREAS[l.name] ?? []).map(([name, slug]) => ({
+        label: `Service Apartments in ${name}, ${l.name}`,
+        href: `${l.slug}${slug}/`,
+      })),
     }));
   }
   return [
@@ -55,12 +79,28 @@ const SERVICE_GROUPS: Group[] = [
     href: '/corporate',
     children: HUBS.map((h) => ({ label: `Corporate Housing in ${h}`, href: hubHref(h) })),
   },
-  { id: 's-property-management', label: 'Property Management', href: '/services', children: [] },
-  { id: 's-guest-house', label: 'Guest House Management', href: '/services', children: [] },
-  { id: 's-japanese-stays', label: 'Japanese Stays', href: '/services', children: [] },
+  {
+    id: 's-property-management',
+    label: 'Property Management',
+    href: '/services',
+    children: HUBS.map((h) => ({ label: `Property Management in ${h}`, href: hubHref(h) })),
+  },
+  {
+    id: 's-guest-house',
+    label: 'Guest House Management',
+    href: '/services',
+    children: HUBS.map((h) => ({ label: `Guest House Management in ${h}`, href: hubHref(h) })),
+  },
+  {
+    id: 's-japanese-stays',
+    label: 'Japanese Stays',
+    href: '/services',
+    children: HUBS.map((h) => ({ label: `Japanese Stays in ${h}`, href: hubHref(h) })),
+  },
 ];
 
-const GLOBAL_GROUPS: Group[] = LOCATIONS_DATA.filter((c) => c.code !== 'in').flatMap((country) =>
+// Dubai (ae) has no properties yet, so it is left out
+const GLOBAL_GROUPS: Group[] = LOCATIONS_DATA.filter((c) => c.code !== 'in' && c.code !== 'ae').flatMap((country) =>
   country.cities.map((city) => ({
     id: `g-${city.slug}`,
     label: city.name === country.country ? city.name : `${city.name}, ${country.country}`,
@@ -106,6 +146,7 @@ const COMPANY: Item[] = [
   { label: 'Contact Us', href: '/contact' },
   { label: 'All Properties', href: '/properties' },
   { label: 'Enterprise Booking Desk', href: '/corporate' },
+  { label: 'Team PAJASA', href: '/about-us' }, // no team page yet
 ];
 
 const SOCIALS = [
@@ -144,28 +185,12 @@ const linkCls = 'hover:text-[#F59A16] focus-visible:text-[#F59A16] transition-co
 // ---------- Component ----------
 export function Footer() {
   const [tab, setTab] = useState<TabKey>('cities');
-  const [query, setQuery] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [toast, setToast] = useState('');
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const q = query.trim().toLowerCase();
-  const active = TABS.find((t) => t.key === tab)!;
-
-  // Which groups / child links match the filter in the active tab
-  const view = useMemo(
-    () =>
-      active.groups
-        .map((g) => {
-          const parentHit = !q || g.label.toLowerCase().includes(q);
-          const kids = g.children.filter((c) => parentHit || c.label.toLowerCase().includes(q));
-          return { g, parentHit, kids, visible: parentHit || kids.length > 0 };
-        })
-        .filter((v) => v.visible),
-    [active, q],
-  );
-
+  
   const selectTab = (i: number, focus = false) => {
     setTab(TABS[i].key);
     setOpen(null);
@@ -231,50 +256,12 @@ export function Footer() {
               })}
             </div>
 
-            <div role="search" className="relative pb-3">
-              <label htmlFor="dirFilter" className="sr-only">
-                Filter locations and services in this tab
-              </label>
-              <svg
-                className="absolute left-3 top-[calc(50%-0.4rem-6px)] w-3.5 h-3.5 text-[#A1A1AA] pointer-events-none"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-              </svg>
-              <input
-                id="dirFilter"
-                type="search"
-                autoComplete="off"
-                placeholder="Filter cities, areas, services…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="w-full sm:w-68 min-h-[40px] pl-8 pr-8 rounded-full border border-[#27272A] bg-[#121212] text-white text-sm placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#F59A16] [&::-webkit-search-cancel-button]:hidden"
-              />
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Clear filter"
-                  onClick={() => setQuery('')}
-                  className="absolute right-1.5 top-[calc(50%-1.1rem-6px)] w-8 h-8 text-[#A1A1AA] hover:text-white cursor-pointer"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
           </div>
-
-          <p className="sr-only" role="status" aria-live="polite">
-            {q ? `${view.length} ${active.suffix.toLowerCase()} match` : ''}
-          </p>
 
           {/* All three panels are in the HTML (crawlable); only the active one is shown */}
           {TABS.map((t) => {
             const isActive = t.key === tab;
-            const rows = isActive ? view : t.groups.map((g) => ({ g, parentHit: true, kids: g.children, visible: true }));
+            const rows = t.groups;
             return (
               <nav
                 key={t.key}
@@ -291,17 +278,10 @@ export function Footer() {
                   </span>
                 </div>
 
-                {rows.length === 0 ? (
-                  <div className="mt-3 py-8 px-4 text-center border border-dashed border-[#27272A] rounded-xl text-[13px] text-[#A1A1AA]">
-                    No matching results in this tab.
-                    <button type="button" onClick={() => setQuery('')} className="ml-2 font-semibold text-[#F59A16] cursor-pointer">
-                      Reset filter
-                    </button>
-                  </div>
-                ) : (
+                {
                   <ul className={`grid grid-cols-1 sm:grid-cols-2 ${t.cols} gap-x-8 gap-y-0.5 items-start`}>
-                    {rows.map(({ g, kids, parentHit }) => {
-                      const expanded = isActive && (open === g.id || (!!q && !parentHit && kids.length > 0));
+                    {rows.map((g) => {
+                      const expanded = isActive && open === g.id;
                       return (
                         <li key={g.id} className="py-0.5">
                           <div className="flex items-center justify-between gap-1">
@@ -325,7 +305,7 @@ export function Footer() {
                           </div>
                           {g.children.length > 0 && (
                             <ul id={`areas-${g.id}`} hidden={!expanded} className="mt-0.5 mb-1.5 pl-3 border-l border-[#27272A]">
-                              {kids.map((c) => (
+                              {g.children.map((c) => (
                                 <li key={c.href + c.label}>
                                   <Link href={c.href} className={`block py-1 pointer-coarse:py-2.5 text-[12.5px] text-[#A1A1AA] ${linkCls}`}>
                                     {c.label}
@@ -338,7 +318,7 @@ export function Footer() {
                       );
                     })}
                   </ul>
-                )}
+                }
               </nav>
             );
           })}
@@ -362,7 +342,7 @@ export function Footer() {
               </Link>
               <p className="mt-5 text-[13px] leading-relaxed text-[#9CA3AF] max-w-[42ch]">
                 PAJASA Stay Solutions is a corporate accommodation aggregator providing fully furnished serviced
-                apartments with dedicated caretakers across major business hubs in India, London, Singapore, Dubai and
+                apartments with dedicated caretakers across major business hubs in India, London, Singapore and
                 New York.
               </p>
               <p className="mt-5 font-display text-[11.5px] font-extrabold uppercase tracking-[0.07em] text-[#F59A16]">
