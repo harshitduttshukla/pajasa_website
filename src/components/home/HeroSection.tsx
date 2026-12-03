@@ -1,16 +1,15 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Users, Star, Building2, MapPin } from 'lucide-react';
+import { Users, Star, Building2, MapPin } from 'lucide-react';
 import { SearchCard } from './SearchCard';
 
 export function HeroSection() {
   return (
     <section className="relative bg-[#fafaf8] pt-[68px] pb-12 lg:pb-16">
       {/* Edge-to-edge banner image with text overlay */}
-      <div className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] overflow-hidden">
+      <div className="relative w-full sm:min-h-[540px] lg:min-h-[600px] overflow-hidden">
           <img
             src="/images/hero-service-apartment.jpg"
             alt="Premium service apartment living room with city view"
@@ -18,46 +17,28 @@ export function HeroSection() {
             fetchPriority="high"
           />
           {/* Navy gradient on the left so text stays readable */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0d2b4e] via-[#0d2b4e]/80 to-transparent lg:via-[#0d2b4e]/60 lg:to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-[#0d2b4e]/90 via-[#0d2b4e]/60 to-[#0d2b4e]/30 sm:from-[#0d2b4e] sm:via-[#0d2b4e]/80 sm:to-transparent lg:via-[#0d2b4e]/60 lg:to-transparent pointer-events-none" />
 
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
-            className="relative z-10 max-w-7xl mx-auto flex flex-col justify-center min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] px-6 sm:px-10 lg:px-8 pb-16"
+            className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[540px] lg:min-h-[600px] px-4 sm:px-10 lg:px-8 py-8 sm:py-12"
           >
-            <div className="max-w-xl space-y-5">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+            <div className="max-w-xl space-y-3 sm:space-y-5">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
               PREMIUM <span className="text-[#F59A16]">Service Apartments</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-white/90 font-medium leading-relaxed">
+            <p className="text-sm sm:text-lg text-white/90 font-medium leading-relaxed">
               Fully Furnished Service Apartments for Business Travel, Employee Relocation and Extended Stays.
             </p>
 
-            <div className="pt-2">
-              <Link
-                href="/properties"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md transition-all transform hover:-translate-y-0.5"
-              >
-                <span>Explore Apartments</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
+            <div className="w-full sm:max-w-sm lg:w-[380px] mx-auto lg:mx-0 shrink-0">
+              <SearchCard />
             </div>
           </motion.div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Overlapping Booking Search Bar Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="-mt-10 relative z-20 px-2 sm:px-8 lg:px-16"
-        >
-          <SearchCard />
-        </motion.div>
       </div>
 
       {/* Stats strip */}

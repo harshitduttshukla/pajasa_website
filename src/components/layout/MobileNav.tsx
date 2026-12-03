@@ -18,6 +18,7 @@ export function MobileNav({ isOpen, onClose, onOpenBookingModal }: MobileNavProp
     { label: 'HOME', href: '/' },
     { label: 'SERVICES', href: '/services' },
     { label: 'ABOUT US', href: '/about-us' },
+    { label: 'BLOG', href: '/blog' },
     { label: 'CONTACT', href: '/contact' },
   ];
 

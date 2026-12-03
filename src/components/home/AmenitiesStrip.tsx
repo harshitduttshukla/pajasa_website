@@ -8,18 +8,18 @@ import {
 } from 'lucide-react';
 
 const AMENITIES = [
-  { icon: UserCheck, title: 'Dedicated caretaker', starred: true, description: 'One point of contact for help at any hour.' },
-  { icon: Coffee, title: 'Complimentary breakfast', starred: true, description: 'Available in PAJASA apartments; confirm on each listing.' },
-  { icon: Monitor, title: 'Dedicated workspace', starred: true, description: 'A desk and chair so you can work comfortably from home.' },
   { icon: Armchair, title: 'Fully furnished', description: 'Living area, bedrooms, wardrobes and quality linen.' },
-  { icon: CookingPot, title: 'Equipped kitchen', description: 'Cook yourself, or have the caretaker prepare homely meals.' },
-  { icon: Wifi, title: 'High-speed Wi-Fi', description: 'Free internet for work from home.' },
   { icon: AirVent, title: 'Air conditioning and TV', description: 'AC and a flat-screen or Smart TV in the bedrooms.' },
-  { icon: WashingMachine, title: 'Washing machine and fridge', description: 'Laundry and food storage at home.' },
+  { icon: Monitor, title: 'Dedicated workspace', description: 'A desk and chair so you can work comfortably from home.' },
+  { icon: Wifi, title: 'High-speed Wi-Fi', description: 'Free internet for work from home.' },
+  { icon: CookingPot, title: 'Equipped kitchen', description: 'Cook yourself, or have the caretaker prepare homely meals.' },
+  { icon: Coffee, title: 'Complimentary breakfast', description: 'Available in PAJASA apartments; confirm on each listing.' },
   { icon: Sparkles, title: 'Housekeeping', description: 'Daily or weekly cleaning and linen changes.' },
-  { icon: ShieldCheck, title: '24/7 security', description: 'CCTV and controlled access in the building.' },
+  { icon: UserCheck, title: 'Dedicated caretaker', description: 'One point of contact for help at any hour.' },
   { icon: Zap, title: 'Power backup', description: 'Keeps lights, Wi-Fi and cooling running.' },
-  { icon: FileText, title: 'GST corporate billing', description: 'GST-compliant invoices for company bookings.' },
+  { icon: FileText, title: 'GST corporate billing', starred: true, description: 'GST-compliant invoices for company bookings.' },
+  { icon: WashingMachine, title: 'Washing machine and fridge', description: 'Laundry and food storage at home.' },
+  { icon: ShieldCheck, title: '24/7 security', description: 'CCTV and controlled access in the building.' },
 ];
 
 export function AmenitiesStrip() {

@@ -76,14 +76,14 @@ export function buildCityLandingHtml(
                   </div>
                 </a>
                 <div class="p-5">
-                  <div class="flex items-center gap-1.5 text-xs font-semibold text-amber-600 mb-1">
+                  <div class="flex items-center gap-1.5 text-xs font-semibold text-[#F59A16] mb-1">
                     ${PIN}
                     <span class="truncate">${esc(area)}</span>
                   </div>
-                  <h3 class="font-display font-bold text-lg text-[#3F3F3F] group-hover:text-amber-600 transition-colors line-clamp-1"><a href="${href}">${title}</a></h3>
+                  <h3 class="font-display font-bold text-lg text-[#3F3F3F] group-hover:text-[#e08a0b] transition-colors line-clamp-1"><a href="${href}">${title}</a></h3>
                   <div class="mt-3 flex items-baseline justify-between gap-3">
                     <div class="whitespace-nowrap">${price}</div>
-                    <a href="${href}" class="text-xs font-bold text-amber-600 hover:text-amber-700 underline whitespace-nowrap">View Property →</a>
+                    <a href="${href}" class="text-xs font-bold text-[#F59A16] hover:text-[#e08a0b] underline whitespace-nowrap">View Property →</a>
                   </div>
                 </div>
               </div>
@@ -100,7 +100,7 @@ export function buildCityLandingHtml(
   const typeBoxes = APARTMENT_TYPES.filter((t) => types.has(t)).map(
     (t) => `
                 <label class="flex items-center gap-2.5 cursor-pointer hover:text-[#3F3F3F]">
-                  <input type="checkbox" value="${esc(t)}" class="apt-type-checkbox w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+                  <input type="checkbox" value="${esc(t)}" class="apt-type-checkbox w-4 h-4 rounded border-slate-300 text-[#F59A16] focus:ring-[#F59A16]" />
                   <span>${esc(t)}</span>
                 </label>`,
   );

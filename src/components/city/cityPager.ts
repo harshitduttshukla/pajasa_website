@@ -3,8 +3,8 @@
 export const pageHref = (basePath: string, n: number) => (n === 1 ? basePath : `${basePath}page/${n}/`);
 
 const btn = 'px-3 py-1.5 rounded-lg border text-xs font-bold';
-const idle = `${btn} bg-white border-slate-200 text-[#3F3F3F] hover:text-amber-600`;
-const active = `${btn} bg-amber-500 border-amber-500 text-[#3F3F3F]`;
+const idle = `${btn} bg-white border-slate-200 text-[#3F3F3F] hover:text-[#e08a0b]`;
+const active = `${btn} bg-[#F59A16] border-[#F59A16] text-[#3F3F3F]`;
 
 export function cityPagerHtml(basePath: string, page: number, totalPages: number): string {
   if (totalPages <= 1) return '';

@@ -4,30 +4,21 @@
 // Behaviour (filters, FAQ, enquiry pop-up) lives in CityLanding.tsx.
 export const PUNE_LANDING_HTML = `
 <section id="home" class="relative overflow-hidden">
-    <div class="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[600px]">
+    <div class="relative w-full sm:min-h-[540px] lg:min-h-[600px]">
       <img src="/images/hero-service-apartment.jpg" fetchpriority="high"
         alt="Premium furnished service apartment living room in Pune"
         class="absolute inset-0 w-full h-full object-cover object-center" />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0d2b4e] via-[#0d2b4e]/80 to-transparent lg:via-[#0d2b4e]/60 pointer-events-none"></div>
-      <div class="relative z-10 max-w-7xl mx-auto flex flex-col justify-center min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] px-6 sm:px-10 lg:px-8 py-16">
-        <div class="max-w-xl space-y-5">
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+      <div class="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-[#0d2b4e]/90 via-[#0d2b4e]/60 to-[#0d2b4e]/30 sm:from-[#0d2b4e] sm:via-[#0d2b4e]/80 sm:to-transparent lg:via-[#0d2b4e]/60 pointer-events-none"></div>
+      <div class="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[540px] lg:min-h-[600px] px-4 sm:px-10 lg:px-8 py-8 sm:py-16">
+        <div class="max-w-xl space-y-3 sm:space-y-5">
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
             PREMIUM <span class="text-[#F59A16]">Service Apartments</span> in Pune
           </h1>
-          <p class="text-base sm:text-lg text-white/90 font-medium leading-relaxed">
+          <p class="text-sm sm:text-lg text-white/90 font-medium leading-relaxed">
             Corporate Accommodation for Business, Relocation and Long-Term Comfort in Pune
           </p>
-          <div class="pt-2">
-            <h2 class="sr-only">Select Area</h2>
-            <div class="relative inline-block">
-              <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1f1f1f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-              <select id="heroAreaSelect" aria-label="Select area in Pune" onchange="quickFilterArea(this.value, true)" class="appearance-none pl-11 pr-10 py-3.5 w-52 truncate rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-white/70">
-                <option value="ALL">Select Area</option><!--CITY_AREAS-->
-              </select>
-              <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1f1f1f] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
-            </div>
-          </div>
         </div>
+        <div id="heroSearchMount" data-city="pune" class="w-full sm:max-w-sm lg:w-[380px] shrink-0 mx-auto lg:mx-0 min-h-[330px] sm:min-h-[380px]"></div>
       </div>
     </div>
   </section>
@@ -40,16 +31,16 @@ export const PUNE_LANDING_HTML = `
       <div class="flex flex-col lg:flex-row gap-8 items-start">
 
         <!-- LEFT STICKY FILTER SIDEBAR -->
-        <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-24 space-y-6">
+        <aside class="hidden" aria-hidden="true">
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100">
               <h3 class="font-display font-bold text-base text-[#3F3F3F] flex items-center gap-2">
-                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-[#F59A16]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                 </svg>
                 <span>Filter Properties</span>
               </h3>
-              <button id="resetFiltersBtn" type="button" class="text-xs font-semibold text-amber-600 hover:text-amber-700 cursor-pointer">
+              <button id="resetFiltersBtn" type="button" class="text-xs font-semibold text-[#F59A16] hover:text-[#e08a0b] cursor-pointer">
                 Reset All
               </button>
             </div>
@@ -59,7 +50,7 @@ export const PUNE_LANDING_HTML = `
               <label for="areaFilter" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                 Search by Area
               </label>
-              <select id="areaFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-[#3F3F3F] focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <select id="areaFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-[#3F3F3F] focus:outline-none focus:ring-2 focus:ring-[#F59A16]">
                 <option value="ALL">All Areas in Pune</option><!--CITY_AREAS-->
               </select>
             </div>
@@ -75,11 +66,11 @@ export const PUNE_LANDING_HTML = `
 
           <!-- Bulk / Team Stay Callout Card -->
           <div class="bg-white rounded-2xl p-6 text-[#3F3F3F] shadow-sm border border-[#E6E1D6]">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-[#D9850F] block">BULK / TEAM STAY?</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#F59A16] block">BULK / TEAM STAY?</span>
             <p class="mt-2 text-sm text-[#666666] leading-relaxed">
               Get special monthly corporate rates with GST invoice.
             </p>
-            <button type="button" onclick="openEnquireModal('Pune Bulk / Team Stay Corporate Tariff')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#3F3F3F] font-display font-bold text-xs transition-colors cursor-pointer">
+            <button type="button" onclick="openEnquireModal('Pune Bulk / Team Stay Corporate Tariff')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-[#F59A16] hover:bg-[#e08a0b] text-[#3F3F3F] font-display font-bold text-xs transition-colors cursor-pointer">
               Request Corporate Tariff
             </button>
           </div>
@@ -97,13 +88,13 @@ export const PUNE_LANDING_HTML = `
           </div>
 
           <!-- 2-Column Property Grid: All 20 Pune Cards Present in HTML DOM by Default -->
-          <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"><!--CITY_CARDS--></div>
+          <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!--CITY_CARDS--></div>
 
           <!-- Empty Filter State -->
           <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center mt-6">
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">No properties match your selected filters</h3>
             <p class="text-sm text-slate-500 mt-1">Try selecting a different Pune area or resetting your apartment type checkboxes.</p>
-            <button type="button" onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-[#F59A16] text-[#3F3F3F] text-xs font-bold hover:bg-amber-600 transition-colors cursor-pointer">
+            <button type="button" onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-[#F59A16] text-[#3F3F3F] text-xs font-bold hover:bg-[#e08a0b] transition-colors cursor-pointer">
               Reset Filters
             </button>
           </div>
@@ -192,27 +183,27 @@ export const PUNE_LANDING_HTML = `
         <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">1–6 nights</h3>
-            <span class="block text-xs font-bold text-[#D9850F] mt-1">Business trips</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">Business trips</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Nightly rates on studios and 1 BHKs, for client meetings and short visits.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">1–3 weeks</h3>
-            <span class="block text-xs font-bold text-[#D9850F] mt-1">Projects and training</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">Projects and training</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Weekly stays for audits, site visits and induction programmes.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">1 month</h3>
-            <span class="block text-xs font-bold text-[#D9850F] mt-1">Monthly service apartments</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">Monthly service apartments</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Monthly rentals bring the nightly cost down, with utilities included.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">2 months</h3>
-            <span class="block text-xs font-bold text-[#D9850F] mt-1">Assignments</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">Assignments</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Service apartments in Pune for 2 months suit project phases and house-hunting during a move.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">3 months or more</h3>
-            <span class="block text-xs font-bold text-[#D9850F] mt-1">Long-term corporate lease</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">Long-term corporate lease</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Extended stay rentals with monthly consolidated GST invoicing.</p>
           </div>
         </div>
@@ -236,7 +227,7 @@ export const PUNE_LANDING_HTML = `
                 Pune’s largest IT and software hub across Phases 1, 2 and 3. Ideal for engineering teams, onsite consultants and long-term project deployments.
               </p>
             </div>
-            <span class="mt-4 block text-xs font-bold text-[#D9850F]">Near Rajiv Gandhi Infotech Park Phase 1, 2 &amp; 3</span>
+            <span class="mt-4 block text-xs font-bold text-[#F59A16]">Near Rajiv Gandhi Infotech Park Phase 1, 2 &amp; 3</span>
           </div>
 
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
@@ -246,7 +237,7 @@ export const PUNE_LANDING_HTML = `
                 East Pune’s premier GCC and IT corridor with modern gated residences, riverside promenades and effortless access to the airport.
               </p>
             </div>
-            <span class="mt-4 block text-xs font-bold text-[#D9850F]">Near EON IT Park &amp; World Trade Center</span>
+            <span class="mt-4 block text-xs font-bold text-[#F59A16]">Near EON IT Park &amp; World Trade Center</span>
           </div>
 
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
@@ -256,7 +247,7 @@ export const PUNE_LANDING_HTML = `
                 Upscale residential neighbourhood minutes from the airport, retail malls and corporate offices, suited to frequent flyers and visiting executives.
               </p>
             </div>
-            <span class="mt-4 block text-xs font-bold text-[#D9850F]">Near Pune International Airport &amp; Weikfield IT Park</span>
+            <span class="mt-4 block text-xs font-bold text-[#F59A16]">Near Pune International Airport &amp; Weikfield IT Park</span>
           </div>
 
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
@@ -266,7 +257,7 @@ export const PUNE_LANDING_HTML = `
                 Tree-lined avenues, diplomatic residences and fine dining combined with quick connectivity to central Pune business districts.
               </p>
             </div>
-            <span class="mt-4 block text-xs font-bold text-[#D9850F]">Near Trump Towers, Cerebrum IT Park &amp; Bund Garden</span>
+            <span class="mt-4 block text-xs font-bold text-[#F59A16]">Near Trump Towers, Cerebrum IT Park &amp; Bund Garden</span>
           </div>
 
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
@@ -276,7 +267,7 @@ export const PUNE_LANDING_HTML = `
                 Vibrant corporate and lifestyle belt along the Mumbai–Bengaluru highway with contemporary 1, 2 and 3 BHK apartments.
               </p>
             </div>
-            <span class="mt-4 block text-xs font-bold text-[#D9850F]">Near Balewadi High Street &amp; Cummins India Office</span>
+            <span class="mt-4 block text-xs font-bold text-[#F59A16]">Near Balewadi High Street &amp; Cummins India Office</span>
           </div>
 
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
@@ -286,7 +277,7 @@ export const PUNE_LANDING_HTML = `
                 Integrated township living with walk-to-work convenience, landscaped parks and immediate access to IT SEZs in South-East Pune.
               </p>
             </div>
-            <span class="mt-4 block text-xs font-bold text-[#D9850F]">Near Magarpatta Cybercity &amp; SP Infocity</span>
+            <span class="mt-4 block text-xs font-bold text-[#F59A16]">Near Magarpatta Cybercity &amp; SP Infocity</span>
           </div>
         </div>
 
@@ -378,14 +369,14 @@ export const PUNE_LANDING_HTML = `
             Looking for a service apartment near a specific campus? These are the Pune IT parks and business hubs our guests ask about most.
           </p>
           <div class="mt-4 flex flex-wrap gap-2.5">
-            <button type="button" onclick="openEnquireModal('Service apartments near Rajiv Gandhi Infotech Park')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Rajiv Gandhi Infotech Park</button>
-            <button type="button" onclick="openEnquireModal('Service apartments near EON IT Park')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">EON IT Park</button>
-            <button type="button" onclick="openEnquireModal('Service apartments near World Trade Center Pune')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">World Trade Center Pune</button>
-            <button type="button" onclick="openEnquireModal('Service apartments near Magarpatta Cybercity')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Magarpatta Cybercity</button>
-            <button type="button" onclick="openEnquireModal('Service apartments near Balewadi High Street')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Balewadi High Street</button>
-            <button type="button" onclick="openEnquireModal('Service apartments near Cerebrum IT Park')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Cerebrum IT Park</button>
-            <button type="button" onclick="openEnquireModal('Service apartments near Commerzone Yerwada')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Commerzone Yerwada</button>
-            <button type="button" onclick="openEnquireModal('Service apartments near SP Infocity')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#D9850F] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">SP Infocity</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near Rajiv Gandhi Infotech Park')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Rajiv Gandhi Infotech Park</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near EON IT Park')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">EON IT Park</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near World Trade Center Pune')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">World Trade Center Pune</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near Magarpatta Cybercity')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Magarpatta Cybercity</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near Balewadi High Street')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Balewadi High Street</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near Cerebrum IT Park')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Cerebrum IT Park</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near Commerzone Yerwada')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">Commerzone Yerwada</button>
+            <button type="button" onclick="openEnquireModal('Service apartments near SP Infocity')" class="px-4 py-2 rounded-full bg-white border border-[#E6E1D6] hover:border-[#F59A16] text-xs font-medium text-[#3F3F3F] transition-colors cursor-pointer">SP Infocity</button>
           </div>
         </div>
       </div>
@@ -589,7 +580,7 @@ export const PUNE_LANDING_HTML = `
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
             <div>
               <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Budget and studio</h3>
-              <span class="block text-xs font-bold text-[#D9850F] mt-1">From ₹3,100 a night</span>
+              <span class="block text-xs font-bold text-[#F59A16] mt-1">From ₹3,100 a night</span>
               <p class="mt-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                 A 1 RK in Wakad or Kharadi, or a studio in Aundh. Compact, fully equipped and cost-effective for solo travelers.
               </p>
@@ -600,7 +591,7 @@ export const PUNE_LANDING_HTML = `
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
             <div>
               <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Executive 1 BHK and 2 BHK</h3>
-              <span class="block text-xs font-bold text-[#D9850F] mt-1">₹4,200–₹7,400 a night</span>
+              <span class="block text-xs font-bold text-[#F59A16] mt-1">₹4,200–₹7,400 a night</span>
               <p class="mt-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                 Separate bedroom or two, a living room and a kitchen in Hinjawadi, Kharadi, Viman Nagar and Magarpatta.
               </p>
@@ -611,7 +602,7 @@ export const PUNE_LANDING_HTML = `
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
             <div>
               <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Luxury 3 BHK</h3>
-              <span class="block text-xs font-bold text-[#D9850F] mt-1">₹7,200–₹8,900 a night</span>
+              <span class="block text-xs font-bold text-[#F59A16] mt-1">₹7,200–₹8,900 a night</span>
               <p class="mt-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                 Spacious 3 bedroom, 3 bathroom apartments in Koregaon Park, Baner and Hinjawadi, with room for a whole team or family.
               </p>
@@ -660,7 +651,7 @@ export const PUNE_LANDING_HTML = `
   <section class="py-16 lg:py-20 bg-[#F7F4EE] text-[#3F3F3F]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#D9850F]">SIMPLE 6-STEP PROCESS</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#F59A16]">SIMPLE 6-STEP PROCESS</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] mt-2">
           How to book Service Apartments in Pune Monthly Basis
         </h2>
@@ -672,11 +663,11 @@ export const PUNE_LANDING_HTML = `
       <!-- 6 Cards with Forward Direction Arrow Connectors (>) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         <!-- Card 01 -->
-        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/60 transition-all group">
+        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-[#e08a0b]/60 transition-all group">
           <div>
             <div class="flex items-center justify-between mb-5">
-              <span class="w-10 h-10 rounded-xl bg-amber-500 text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">01</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#D9850F] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
+              <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">01</span>
+              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Know your stay needs</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -686,11 +677,11 @@ export const PUNE_LANDING_HTML = `
         </div>
 
         <!-- Card 02 -->
-        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/60 transition-all group">
+        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-[#e08a0b]/60 transition-all group">
           <div>
             <div class="flex items-center justify-between mb-5">
-              <span class="w-10 h-10 rounded-xl bg-amber-500 text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">02</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#D9850F] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
+              <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">02</span>
+              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Explore Properties as per location</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -700,11 +691,11 @@ export const PUNE_LANDING_HTML = `
         </div>
 
         <!-- Card 03 -->
-        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/60 transition-all group">
+        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-[#e08a0b]/60 transition-all group">
           <div>
             <div class="flex items-center justify-between mb-5">
-              <span class="w-10 h-10 rounded-xl bg-amber-500 text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">03</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#D9850F] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
+              <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">03</span>
+              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Check for availability</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -714,11 +705,11 @@ export const PUNE_LANDING_HTML = `
         </div>
 
         <!-- Card 04 -->
-        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/60 transition-all group">
+        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-[#e08a0b]/60 transition-all group">
           <div>
             <div class="flex items-center justify-between mb-5">
-              <span class="w-10 h-10 rounded-xl bg-amber-500 text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">04</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#D9850F] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
+              <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">04</span>
+              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Take a property visit</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -728,11 +719,11 @@ export const PUNE_LANDING_HTML = `
         </div>
 
         <!-- Card 05 -->
-        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/60 transition-all group">
+        <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-[#e08a0b]/60 transition-all group">
           <div>
             <div class="flex items-center justify-between mb-5">
-              <span class="w-10 h-10 rounded-xl bg-amber-500 text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">05</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#D9850F] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
+              <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">05</span>
+              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Book Service apartments in Pune by PAJASA</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -746,7 +737,7 @@ export const PUNE_LANDING_HTML = `
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">06</span>
-              <span class="w-9 h-9 rounded-full bg-[#F59A16]/20 text-[#D9850F] flex items-center justify-center" title="Check In Ready">
+              <span class="w-9 h-9 rounded-full bg-[#F59A16]/20 text-[#F59A16] flex items-center justify-center" title="Check In Ready">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
@@ -766,11 +757,11 @@ export const PUNE_LANDING_HTML = `
   <!-- 6. CORPORATE CTA BANNER, INTERACTIVE FAQS & FOOTER                    -->
   <!-- ===================================================================== -->
   <!-- Dark Forest-Slate Corporate CTA Banner -->
-  <section class="py-16 bg-gradient-to-r from-amber-500 via-amber-500 to-amber-600">
+  <section class="py-16 bg-gradient-to-r from-[#F59A16] via-[#F59A16] to-[#e08a0b]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white rounded-3xl p-8 sm:p-12 lg:p-14 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-[#E8E8E8]">
         <div class="max-w-2xl text-center lg:text-left">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 text-[#D9850F] text-xs font-bold uppercase tracking-wider mb-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#F59A16]/20 text-[#F59A16] text-xs font-bold uppercase tracking-wider mb-3">
             CORPORATE &amp; LONG-STAY DESK
           </span>
           <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#3F3F3F] leading-tight">
@@ -782,14 +773,14 @@ export const PUNE_LANDING_HTML = `
         </div>
 
         <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full sm:w-auto">
-          <button type="button" onclick="openEnquireModal('Pune Corporate Priority Callback')" class="w-full sm:w-auto px-7 py-4 bg-amber-500 hover:bg-amber-400 text-[#3F3F3F] font-display font-bold text-sm sm:text-base rounded-2xl shadow-lg transition-all cursor-pointer text-center">
+          <button type="button" onclick="openEnquireModal('Pune Corporate Priority Callback')" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16] hover:bg-[#e08a0b] text-[#3F3F3F] font-display font-bold text-sm sm:text-base rounded-2xl shadow-lg transition-all cursor-pointer text-center">
             Enquire Now
           </button>
-          <a href="tel:+919136900900" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16]/10 hover:bg-[#F59A16]/20 text-[#3F3F3F] border border-[#E8E8E8] font-display font-bold text-sm sm:text-base rounded-2xl transition-all text-center flex items-center justify-center gap-2">
-            <svg class="w-5 h-5 text-[#D9850F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <a href="tel:+917738777602" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16]/10 hover:bg-[#F59A16]/20 text-[#3F3F3F] border border-[#E8E8E8] font-display font-bold text-sm sm:text-base rounded-2xl transition-all text-center flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-[#F59A16]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
-            <span>+91 91369 00900</span>
+            <span>+91 77387 77602</span>
           </a>
         </div>
       </div>
@@ -800,7 +791,7 @@ export const PUNE_LANDING_HTML = `
   <section class="py-16 lg:py-20 bg-slate-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-600">GOT QUESTIONS?</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#F59A16]">GOT QUESTIONS?</span>
         <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] mt-1">
           Frequently Asked Questions (FAQs)
         </h2>
@@ -814,7 +805,7 @@ export const PUNE_LANDING_HTML = `
         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
           <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors cursor-pointer">
             <span class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">What is included in the tariff of PAJASA Service Apartments in Pune?</span>
-            <span id="faqIcon-0" class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 transition-transform duration-200 rotate-180">
+            <span id="faqIcon-0" class="w-8 h-8 rounded-full bg-amber-100 text-[#e08a0b] flex items-center justify-center shrink-0 transition-transform duration-200 rotate-180">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
             </span>
           </button>
@@ -902,7 +893,7 @@ export const PUNE_LANDING_HTML = `
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fadeIn">
       <div class="bg-[#FAFAF8] border-b border-[#E8E8E8] px-6 py-5 flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-[#D9850F]">PAJASA Pune Desk</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#F59A16]">PAJASA Pune Desk</span>
           <h3 id="modalTitle" class="font-display font-bold text-lg text-[#3F3F3F] mt-0.5">Enquire About Service Apartment</h3>
         </div>
         <button type="button" onclick="closeEnquireModal()" class="w-9 h-9 rounded-full bg-[#F59A16]/10 hover:bg-[#F59A16]/20 text-[#3F3F3F] flex items-center justify-center transition-colors cursor-pointer">
@@ -918,22 +909,22 @@ export const PUNE_LANDING_HTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-            <input type="text" required placeholder="e.g. Siddharth Kulkarni" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <input type="text" required placeholder="e.g. Siddharth Kulkarni" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F59A16]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
-            <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F59A16]" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
-            <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F59A16]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Stay Duration</label>
-            <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F59A16]">
               <option>Monthly Basis (30+ Nights)</option>
               <option>1 - 3 Weeks</option>
               <option>2 Months Assignment</option>
@@ -944,16 +935,16 @@ export const PUNE_LANDING_HTML = `
 
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Area &amp; Requirement</label>
-          <textarea rows="2" placeholder="Specify preferred Pune IT hub, apartment configuration, or GST billing need..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          <textarea rows="2" placeholder="Specify preferred Pune IT hub, apartment configuration, or GST billing need..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F59A16]"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-[#3F3F3F] font-display font-bold text-sm rounded-xl shadow-md transition-all cursor-pointer">
+        <button type="submit" class="w-full py-3.5 bg-[#F59A16] hover:bg-[#e08a0b] text-[#3F3F3F] font-display font-bold text-sm rounded-xl shadow-md transition-all cursor-pointer">
           Get Instant Availability &amp; Tariff
         </button>
       </form>
 
       <div id="enquirySuccess" class="hidden p-8 text-center">
-        <div class="w-14 h-14 rounded-full bg-[#FFF3E0] text-[#D9850F] flex items-center justify-center mx-auto mb-4">
+        <div class="w-14 h-14 rounded-full bg-[#FFF3E0] text-[#F59A16] flex items-center justify-center mx-auto mb-4">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
@@ -962,7 +953,7 @@ export const PUNE_LANDING_HTML = `
         <p class="text-sm text-slate-600 mt-2">
           Our Pune Corporate Desk has received your request and will share matching apartment options &amp; monthly tariffs shortly.
         </p>
-        <button type="button" onclick="closeEnquireModal()" class="mt-6 px-6 py-2.5 bg-[#F59A16] text-[#3F3F3F] text-sm font-semibold rounded-xl hover:bg-amber-600 transition-colors cursor-pointer">
+        <button type="button" onclick="closeEnquireModal()" class="mt-6 px-6 py-2.5 bg-[#F59A16] text-[#3F3F3F] text-sm font-semibold rounded-xl hover:bg-[#e08a0b] transition-colors cursor-pointer">
           Back to Properties
         </button>
       </div>

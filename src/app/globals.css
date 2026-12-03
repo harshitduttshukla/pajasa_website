@@ -36,7 +36,7 @@ body {
 
 /* Custom PAJASA Brand Utility Classes */
 .bg-pajasa-orange {
-  background-color: #f59a16;
+  background-color: #F59A16;
 }
 
 .hover\:bg-pajasa-orange-dark:hover {
@@ -44,11 +44,11 @@ body {
 }
 
 .text-pajasa-orange {
-  color: #f59a16;
+  color: #F59A16;
 }
 
 .border-pajasa-orange {
-  border-color: #f59a16;
+  border-color: #F59A16;
 }
 
 .text-pajasa-charcoal {
@@ -57,7 +57,7 @@ body {
 
 /* Accessible Focus Ring */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid #f59a16;
+  outline: 2px solid #F59A16;
   outline-offset: 2px;
 }
 

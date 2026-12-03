@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { SearchCard } from '@/components/home/SearchCard';
 import { PER_PAGE } from '@/components/property/CityContent';
 import { cityPagerHtml } from '@/components/city/cityPager';
 
@@ -8,7 +10,22 @@ type W = Window & Record<string, unknown>;
 
 // Renders an approved city landing design and wires up its inline handlers
 // (filters, FAQ accordion, enquiry modal) exactly as the original page did.
+const norm = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
+
 export function CityLanding({ html }: { html: string }) {
+  const [hero, setHero] = useState<{ el: HTMLElement; city: string; areas: string[] } | null>(null);
+
+  // Hero search card: city pre-selected, areas from this page's listings
+  useEffect(() => {
+    const el = document.getElementById('heroSearchMount');
+    const sel = document.getElementById('areaFilter') as HTMLSelectElement | null;
+    if (!el) return;
+    const areas = sel ? Array.from(sel.options).map((o) => o.value).filter((v) => v !== 'ALL') : [];
+    // The mount point only exists once the HTML is in the DOM, so this has to run after render
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHero({ el, city: el.dataset.city || '', areas });
+  }, [html]);
+
   useEffect(() => {
     const $ = (id: string) => document.getElementById(id);
     const areaFilter = $('areaFilter') as HTMLSelectElement | null;
@@ -79,13 +96,21 @@ export function CityLanding({ html }: { html: string }) {
         if (scroll) document.getElementById('properties-section')?.scrollIntoView({ behavior: 'smooth' });
       },
       resetAllFilters,
+      // Hero search: area + apartment type, then jump to the listings
+      heroSearch: (area: string, type: string, scroll = true) => {
+        const opt = Array.from(areaFilter.options).find((o) => o.value !== 'ALL' && norm(o.value) === norm(area));
+        areaFilter.value = opt ? opt.value : 'ALL';
+        typeBoxes.forEach((c) => (c.checked = !!type && c.value === type));
+        applyFilters();
+        if (scroll) document.getElementById('properties-section')?.scrollIntoView({ behavior: 'smooth' });
+      },
       toggleFaq: (i: number) => {
         const body = $(`faqBody-${i}`);
         const icon = $(`faqIcon-${i}`);
         if (!body || !icon) return;
         const opening = body.classList.contains('hidden');
         body.classList.toggle('hidden', !opening);
-        ['rotate-180', 'bg-amber-100', 'text-amber-700'].forEach((c) => icon.classList.toggle(c, opening));
+        ['rotate-180', 'bg-amber-100', 'text-[#e08a0b]'].forEach((c) => icon.classList.toggle(c, opening));
       },
       openEnquireModal: (title: string, details = '') => {
         if (modalTitle) modalTitle.textContent = title;
@@ -114,6 +139,10 @@ export function CityLanding({ html }: { html: string }) {
     resetBtn?.addEventListener('click', resetAllFilters);
     modal.addEventListener('click', onBackdrop);
 
+    // Arrived from the homepage search: /in/{city}/?area=..&type=..
+    const qs = new URLSearchParams(window.location.search);
+    if (qs.get('area') || qs.get('type')) (w.heroSearch as (a: string, t: string) => void)(qs.get('area') || '', qs.get('type') || '');
+
     return () => {
       areaFilter.removeEventListener('change', onChange);
       typeBoxes.forEach((c) => c.removeEventListener('change', onChange));
@@ -125,9 +154,20 @@ export function CityLanding({ html }: { html: string }) {
   }, [html]);
 
   return (
-    <div
-      className="city-landing pt-20 bg-slate-50 text-slate-800 antialiased"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <>
+      <div
+        className="city-landing pt-20 bg-slate-50 text-slate-800 antialiased"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      {hero &&
+        createPortal(
+          <SearchCard
+            city={hero.city}
+            areas={hero.areas}
+            onSearch={(a, t) => ((window as unknown as W).heroSearch as (a: string, t: string) => void)?.(a, t)}
+          />,
+          hero.el,
+        )}
+    </>
   );
 }

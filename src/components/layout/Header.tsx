@@ -33,6 +33,7 @@ export function Header({ onOpenBookingModal }: HeaderProps) {
     { label: 'HOME', href: '/' },
     { label: 'SERVICES', href: '/services' },
     { label: 'ABOUT US', href: '/about-us' },
+    { label: 'BLOG', href: '/blog' },
     { label: 'CONTACT', href: '/contact' },
   ];
 

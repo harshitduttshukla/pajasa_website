@@ -2,16 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Building2, Check, ChevronDown, MapPin, Search } from 'lucide-react';
+import { BedDouble, Building2, Check, ChevronDown, MapPin, Search } from 'lucide-react';
 import { CITIES_DATA } from '@/data/mockData';
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/\(.*?\)/g, '')
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 
 type Option = { value: string; label: string };
 
@@ -22,7 +14,6 @@ function Dropdown({
   options,
   onChange,
   disabled,
-  icon: Icon,
 }: {
   label: string;
   placeholder: string;
@@ -30,7 +21,6 @@ function Dropdown({
   options: Option[];
   onChange: (v: string) => void;
   disabled?: boolean;
-  icon: React.ElementType;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -55,10 +45,9 @@ function Dropdown({
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
-        className="w-full flex items-center gap-3 px-4 py-2 text-left cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full flex items-center gap-3 px-4 py-2.5 sm:py-3 rounded-xl border border-[#E0E0E0] bg-white text-left cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <Icon className="w-5 h-5 text-[#3F3F3F] shrink-0" strokeWidth={1.75} />
-        <span className={`flex-1 truncate text-sm font-bold ${selected ? 'text-[#3F3F3F]' : 'text-[#666666]'}`}>
+                <span className={`flex-1 truncate text-sm font-medium ${selected ? 'text-[#3F3F3F]' : 'text-[#666666]'}`}>
           {selected ? selected.label : placeholder}
         </span>
         <ChevronDown className={`w-4 h-4 text-[#666666] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -67,7 +56,7 @@ function Dropdown({
       {open && (
         <ul
           role="listbox"
-          className="absolute left-0 right-0 top-full mt-3 z-50 max-h-72 overflow-y-auto rounded-2xl bg-white border border-[#E8E8E8] shadow-xl py-2"
+          className="absolute left-0 right-0 top-full mt-2 z-50 max-h-72 overflow-y-auto rounded-2xl bg-white border border-[#E8E8E8] shadow-xl py-2"
         >
           {[{ value: '', label: placeholder }, ...options].map((o) => {
             const active = o.value === value;
@@ -99,62 +88,112 @@ function Dropdown({
   );
 }
 
-export function SearchCard() {
+const APT_TYPES = ['1 RK', '1 BHK', '2 BHK', '3 BHK', 'Studio'];
+
+function FieldLabel({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2 mb-1.5 sm:mb-2 text-xs sm:text-sm font-bold text-[#3F3F3F]">
+      <Icon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" strokeWidth={1.75} />
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Hero search: City, Area, Apartment Type, Search.
+ * On a city page pass `city` (pre-selected) plus that page's real `areas`, and
+ * `onSearch` to filter in place; picking another city still navigates there.
+ */
+export function SearchCard({
+  city = '',
+  areas,
+  onSearch,
+}: {
+  city?: string;
+  areas?: string[];
+  onSearch?: (area: string, type: string) => void;
+}) {
   const router = useRouter();
-  const [citySlug, setCitySlug] = useState('');
+  const [citySlug, setCitySlug] = useState(city);
   const [location, setLocation] = useState('');
+  const [aptType, setAptType] = useState('');
 
   const selectedCity = CITIES_DATA.find((c) => c.slug === citySlug);
-  const localities = selectedCity?.popularLocalities ?? [];
+  const localities = citySlug === city && areas ? areas : selectedCity?.popularLocalities ?? [];
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!citySlug) return;
-    router.push(location ? `/in/${citySlug}/${slugify(location)}/` : `/in/${citySlug}/`);
+    if (!citySlug) return router.push('/properties');
+    if (onSearch && citySlug === city) return onSearch(location, aptType);
+    const q = new URLSearchParams();
+    if (location) q.set('area', location);
+    if (aptType) q.set('type', aptType);
+    const qs = q.toString() ? `?${q}` : '';
+    router.push(`/in/${citySlug}/${qs}`);
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto">
-      <form
-        onSubmit={handleSearch}
-        className="bg-white rounded-2xl sm:rounded-full p-3 sm:p-2.5 shadow-xl border border-[#E8E8E8] text-[#3F3F3F] flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+    <form
+      onSubmit={handleSearch}
+      className="w-full bg-white rounded-3xl p-4 sm:p-6 shadow-2xl text-[#3F3F3F] space-y-3 sm:space-y-5"
+    >
+      <div>
+        <FieldLabel icon={MapPin}>City</FieldLabel>
+        <Dropdown
+          label="Select City"
+          placeholder="Select City"
+          value={citySlug}
+          options={CITIES_DATA.map((c) => ({ value: c.slug, label: c.name }))}
+          onChange={(v) => {
+            setCitySlug(v);
+            setLocation('');
+          }}
+        />
+      </div>
+
+      <div>
+        <FieldLabel icon={Building2}>Area</FieldLabel>
+        <Dropdown
+          label="Select Area"
+          placeholder={citySlug ? 'All Areas' : 'Select Area'}
+          value={location}
+          options={localities.map((l) => ({ value: l, label: l }))}
+          onChange={setLocation}
+          disabled={!citySlug}
+        />
+      </div>
+
+      <div>
+        <FieldLabel icon={BedDouble}>Apartment Type</FieldLabel>
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          {APT_TYPES.map((t) => {
+            const active = aptType === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setAptType(active ? '' : t)}
+                className={`px-3 py-1.5 rounded-full border text-xs font-medium transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#F59A16] border-[#F59A16] text-[#1f1f1f] font-bold'
+                    : 'border-[#E0E0E0] text-[#3F3F3F] hover:border-[#F59A16]'
+                }`}
+              >
+                {t}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        className="w-full px-6 py-3 sm:py-3.5 rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
       >
-        {/* CITY */}
-        <div className="flex-1 flex sm:border-r sm:border-[#E8E8E8]">
-          <Dropdown
-            label="Select City"
-            placeholder="Select City"
-            icon={MapPin}
-            value={citySlug}
-            options={CITIES_DATA.map((c) => ({ value: c.slug, label: c.name }))}
-            onChange={(v) => {
-              setCitySlug(v);
-              setLocation('');
-            }}
-          />
-        </div>
-
-        {/* AREA */}
-        <div className="flex-1 flex">
-          <Dropdown
-            label="Select Area"
-            placeholder={citySlug ? 'All Areas' : 'Select Area'}
-            icon={Building2}
-            value={location}
-            options={localities.map((l) => ({ value: l, label: l }))}
-            onChange={setLocation}
-            disabled={!citySlug}
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="sm:w-56 px-6 py-3.5 rounded-full bg-[#F59A16] hover:bg-[#e08a0b] text-[#1f1f1f] font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <Search className="w-4 h-4" />
-          <span>Search</span>
-        </button>
-      </form>
-    </div>
+        <Search className="w-4 h-4" />
+        <span>Search</span>
+      </button>
+    </form>
   );
 }
