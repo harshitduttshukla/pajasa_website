@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Building2 } from 'lucide-react';
 import { CityAccommodation } from './types';
+import { useCityPropertyCount } from '@/lib/useCityPropertyCount';
 
 interface CityCardProps {
   city: CityAccommodation;
@@ -18,6 +19,7 @@ export function CityCard({ city }: CityCardProps) {
   const targetHref = city.slug.startsWith('/')
     ? city.slug
     : `/${city.countryCode}/${city.slug}`;
+  const count = useCityPropertyCount(targetHref);
 
   const handleImageError = () => {
     if (!hasError) {
@@ -44,20 +46,20 @@ export function CityCard({ city }: CityCardProps) {
           onError={handleImageError}
           className="object-cover img-zoom"
         />
-        <div className="absolute top-3 left-3 z-10">
+        {count !== null && count > 0 && <div className="absolute top-3 left-3 z-10">
           <span className="px-2.5 py-1 rounded-md bg-[#F59A16] text-[#3F3F3F] text-[10px] font-extrabold flex items-center gap-1">
             <Building2 className="w-3.5 h-3.5" />
-            {city.propertyCount} Properties
+            {count} {count === 1 ? 'Property' : 'Properties'}
           </span>
-        </div>
+        </div>}
       </div>
 
       {/* Body */}
       <div className="p-4 sm:p-5 space-y-1">
-        <h3 className="text-lg sm:text-xl font-extrabold text-[#3F3F3F] group-hover:text-[#F59A16] transition-colors">
+        <h3 title={city.name} className="text-base font-extrabold text-[#3F3F3F] group-hover:text-[#F59A16] transition-colors truncate">
           {city.name}
         </h3>
-        <p className="text-sm text-[#666666]">Service Apartments in {city.name}</p>
+        <p className="text-xs text-[#666666] truncate">Service Apartments in {city.name}</p>
       </div>
     </Link>
   );

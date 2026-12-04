@@ -61,14 +61,6 @@ export function FeaturedProperties() {
               Premium apartments with the best amenities for your comfortable stay.
             </p>
           </div>
-
-          <Link
-            href="/properties"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[#E8E8E8] hover:border-[#F59A16] text-xs font-bold text-[#3F3F3F] hover:text-[#F59A16] transition-all shadow-xs shrink-0"
-          >
-            <span>VIEW ALL APARTMENTS</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#F59A16]" />
-          </Link>
         </div>
 
         {/* Loading State */}
@@ -115,6 +107,16 @@ export function FeaturedProperties() {
             ))}
           </div>
         )}
+
+        <div className="flex justify-center mt-10">
+          <Link
+            href="/properties"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-[#E8E8E8] hover:border-[#F59A16] text-xs font-bold text-[#3F3F3F] hover:text-[#F59A16] transition-all shadow-xs shrink-0"
+          >
+            <span>VIEW ALL APARTMENTS</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#F59A16]" />
+          </Link>
+        </div>
 
       </div>
 

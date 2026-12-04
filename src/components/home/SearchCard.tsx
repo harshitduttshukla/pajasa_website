@@ -23,42 +23,89 @@ function Dropdown({
   disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+        setQuery('');
+      }
     };
     document.addEventListener('mousedown', close);
     return () => document.removeEventListener('mousedown', close);
   }, []);
 
   const selected = options.find((o) => o.value === value);
+  const q = query.trim().toLowerCase();
+  // Alphabet search: typing "M" shows only names starting with M (e.g. Mumbai).
+  const matches = q ? options.filter((o) => o.label.toLowerCase().startsWith(q)) : options;
+  const list = q ? matches : [{ value: '', label: placeholder }, ...options];
+
+  const pick = (v: string) => {
+    onChange(v);
+    setOpen(false);
+    setQuery('');
+  };
 
   return (
     <div ref={ref} className="relative flex-1">
-      <button
-        type="button"
-        aria-label={label}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        disabled={disabled}
-        onClick={() => setOpen((o) => !o)}
-        onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
-        className="w-full flex items-center gap-3 px-4 py-2.5 sm:py-3 rounded-xl border border-[#E0E0E0] bg-white text-left cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+      <div
+        className={`w-full flex items-center gap-3 px-4 py-2.5 sm:py-3 rounded-xl border border-[#E0E0E0] bg-white ${
+          disabled ? 'cursor-not-allowed opacity-60' : 'cursor-text'
+        }`}
       >
-                <span className={`flex-1 truncate text-sm font-medium ${selected ? 'text-[#3F3F3F]' : 'text-[#666666]'}`}>
-          {selected ? selected.label : placeholder}
-        </span>
-        <ChevronDown className={`w-4 h-4 text-[#666666] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </button>
+        <input
+          type="text"
+          role="combobox"
+          aria-label={label}
+          aria-expanded={open}
+          aria-autocomplete="list"
+          autoComplete="off"
+          disabled={disabled}
+          value={open ? query : selected ? selected.label : ''}
+          placeholder={open && selected ? selected.label : placeholder}
+          onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setOpen(true);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              setOpen(false);
+              setQuery('');
+            } else if (e.key === 'Enter' && open && q) {
+              e.preventDefault();
+              if (matches[0]) pick(matches[0].value);
+            }
+          }}
+          className={`flex-1 min-w-0 bg-transparent outline-none text-sm font-medium truncate disabled:cursor-not-allowed ${
+            selected && !open ? 'text-[#3F3F3F]' : 'text-[#3F3F3F] placeholder:text-[#666666]'
+          }`}
+        />
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label={`Toggle ${label}`}
+          disabled={disabled}
+          onClick={() => setOpen((o) => !o)}
+          className="shrink-0 cursor-pointer disabled:cursor-not-allowed"
+        >
+          <ChevronDown className={`w-4 h-4 text-[#666666] transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+      </div>
 
       {open && (
         <ul
           role="listbox"
           className="absolute left-0 right-0 top-full mt-2 z-50 max-h-72 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl bg-white border border-[#E8E8E8] shadow-xl py-2"
         >
-          {[{ value: '', label: placeholder }, ...options].map((o) => {
+          {list.length === 0 && (
+            <li className="px-4 py-2.5 text-sm text-[#666666]">No matches</li>
+          )}
+          {list.map((o) => {
             const active = o.value === value;
             return (
               <li key={o.value || '__all'}>
@@ -66,10 +113,7 @@ function Dropdown({
                   type="button"
                   role="option"
                   aria-selected={active}
-                  onClick={() => {
-                    onChange(o.value);
-                    setOpen(false);
-                  }}
+                  onClick={() => pick(o.value)}
                   className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors cursor-pointer ${
                     active
                       ? 'bg-orange-50 text-[#F59A16] font-bold'

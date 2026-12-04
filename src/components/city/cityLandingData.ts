@@ -72,7 +72,7 @@ export function buildCityLandingHtml(
                 <a href="${href}" class="block relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#EFECE4] to-[#E8E8E8]">
                   <img src="${img}" loading="lazy" decoding="async" alt="${alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div class="absolute top-3 left-3 flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-[#3F3F3F] text-xs font-semibold">${esc(apartmentType(p))}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#F59A16] text-[#1f1f1f] text-xs font-bold">${esc(apartmentType(p))}</span>
                   </div>
                 </a>
                 <div class="p-5">

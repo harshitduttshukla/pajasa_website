@@ -46,7 +46,7 @@ export function WhyEnterprisesChooseUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="rounded-2xl overflow-hidden shadow-lg border border-[#E8E8E8]"
+          className="hidden md:block rounded-2xl overflow-hidden shadow-lg border border-[#E8E8E8]"
         >
           <img
             src="/images/furnished-serviced-apartment.jpg"

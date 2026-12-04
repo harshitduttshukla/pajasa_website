@@ -41,7 +41,7 @@ export function PropertyCard({ property, badgeText, onBookNow }: PropertyCardPro
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute top-3 left-3 z-10 pointer-events-none">
-            <span className="px-2.5 py-1 rounded-lg bg-[#1f2937]/85 backdrop-blur-sm text-white text-xs font-semibold">{typeLabel}</span>
+            <span className="px-2.5 py-1 rounded-lg bg-[#F59A16] text-[#1f1f1f] text-xs font-bold">{typeLabel}</span>
           </div>
         </div>
 

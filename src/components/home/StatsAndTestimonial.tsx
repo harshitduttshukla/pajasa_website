@@ -67,8 +67,11 @@ export function StatsAndTestimonial() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="lg:col-span-7 bg-white border border-[#E8E8E8] rounded-2xl p-6 sm:p-8 flex items-center shadow-xs"
+            className="lg:col-span-7 bg-white border border-[#E8E8E8] rounded-2xl p-6 sm:p-8 flex flex-col gap-5 shadow-xs"
           >
+            <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#3F3F3F]">
+              Client Experience
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center w-full">
               {/* Left Testimonial Text */}
               <div className="sm:col-span-7 space-y-3">

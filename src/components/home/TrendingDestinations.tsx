@@ -5,6 +5,20 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Building } from 'lucide-react';
 import { PAJASA_CITIES } from '@/data/mockData';
+import { useCityPropertyCount } from '@/lib/useCityPropertyCount';
+
+function CountBadge({ slug }: { slug: string }) {
+  const count = useCityPropertyCount(`/in/${slug}/`);
+  if (count === null || count === 0) return null;
+  return (
+    <div className="absolute top-4 left-4 z-10">
+      <span className="px-3 py-1 rounded-md bg-[#F59A16] text-[#3F3F3F] text-[10px] font-extrabold flex items-center gap-1">
+        <Building className="w-3.5 h-3.5" />
+        {count} {count === 1 ? 'Property' : 'Properties'}
+      </span>
+    </div>
+  );
+}
 
 export function TrendingDestinations() {
   return (
@@ -40,12 +54,7 @@ export function TrendingDestinations() {
                   alt={city.name}
                   className="w-full h-full object-cover img-zoom"
                 />
-                <div className="absolute top-4 left-4 z-10">
-                  <span className="px-3 py-1 rounded-md bg-[#F59A16] text-[#3F3F3F] text-[10px] font-extrabold flex items-center gap-1">
-                    <Building className="w-3.5 h-3.5" />
-                    {city.propertyCount} Properties
-                  </span>
-                </div>
+                <CountBadge slug={city.slug} />
               </div>
 
               <div className="p-5 space-y-1">

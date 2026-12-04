@@ -97,7 +97,7 @@ export function CountryTabs({
         ref={scrollContainerRef}
         role="tablist"
         aria-label="Corporate accommodation countries"
-        className="flex items-center gap-2.5 overflow-x-auto scroll-smooth py-1 px-1 sm:px-2 w-full no-scrollbar select-none"
+        className="flex items-center gap-2.5 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto overflow-x-auto scroll-smooth py-1 px-1 sm:px-2 w-full no-scrollbar select-none"
         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
         {countries.map((country, index) => {
@@ -115,7 +115,7 @@ export function CountryTabs({
               onKeyDown={(e) => handleKeyDown(e, index)}
               className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 isSelected
-                  ? 'bg-white border-[#F59A16] text-[#3F3F3F] shadow-[0_2px_8px_rgba(245,154,22,0.18)] ring-1 ring-[#F59A16]'
+                  ? 'bg-[#F59A16] border-[#F59A16] text-[#1f1f1f] shadow-[0_2px_8px_rgba(245,154,22,0.30)]'
                   : 'bg-white/80 hover:bg-white border-[#E8E8E8] text-[#555555] hover:text-[#3F3F3F] hover:border-slate-300'
               }`}
             >
@@ -125,9 +125,6 @@ export function CountryTabs({
               <span className="whitespace-nowrap font-extrabold tracking-tight">
                 {country.name}
               </span>
-              {isSelected && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F59A16] animate-pulse" />
-              )}
             </button>
           );
         })}

@@ -84,7 +84,7 @@ export const PUNE_LANDING_HTML = `
                 Luxury Service Apartments in Pune
               </h2>
             </div>
-            <span id="propertyCountBadge" class="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#3F3F3F] shadow-2xs self-start sm:self-auto shrink-0"><!--CITY_COUNT--></span>
+            <span id="propertyCountBadge" class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#F59A16] border border-[#F59A16] text-xs font-bold text-[#1f1f1f] shadow-2xs self-start sm:self-auto shrink-0"><!--CITY_COUNT--></span>
           </div>
 
           <!-- 2-Column Property Grid: All 20 Pune Cards Present in HTML DOM by Default -->
@@ -316,7 +316,7 @@ export const PUNE_LANDING_HTML = `
                 <th class="py-3.5 px-4 font-bold">Area</th>
                 <th class="py-3.5 px-4 font-bold">Best for</th>
                 <th class="py-3.5 px-4 font-bold">Nearby offices and landmarks</th>
-                <th class="py-3.5 px-4 font-bold">Listing rates</th>
+                <th class="py-3.5 px-4 font-bold">Listing rates (approx)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#E6E1D6] text-[#4B5563]">
@@ -324,37 +324,37 @@ export const PUNE_LANDING_HTML = `
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Hinjawadi</td>
                 <td class="py-3.5 px-4">IT teams, software engineers and long-term project deployments</td>
                 <td class="py-3.5 px-4">Rajiv Gandhi Infotech Park Phase 1, 2 &amp; 3, Blue Ridge, Megapolis</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹3,200–₹7,200</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹3,200–₹7,200 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Kharadi</td>
                 <td class="py-3.5 px-4">GCC employees, banking tech and consulting teams</td>
                 <td class="py-3.5 px-4">EON IT Park, World Trade Center Pune, Gera Commerzone</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹3,200–₹6,500</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹3,200–₹6,500 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Viman Nagar</td>
                 <td class="py-3.5 px-4">Frequent flyers, short business visits and corporate leadership</td>
                 <td class="py-3.5 px-4">Pune International Airport, Weikfield IT Park, Phoenix Marketcity</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,500–₹6,400</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,500–₹6,400 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Koregaon Park &amp; Kalyani Nagar</td>
                 <td class="py-3.5 px-4">Senior executives, expats and diplomatic stays</td>
                 <td class="py-3.5 px-4">Trump Towers, Cerebrum IT Park, Bund Garden, Commerzone Yerwada</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,100–₹8,500</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,100–₹8,500 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Baner &amp; Balewadi</td>
                 <td class="py-3.5 px-4">Corporate training batches, automotive and IT professionals</td>
                 <td class="py-3.5 px-4">Balewadi High Street, Cummins India Office, Pancard Club Road</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,400–₹7,800</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,400–₹7,800 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Magarpatta &amp; Hadapsar</td>
                 <td class="py-3.5 px-4">Walk-to-work township living and relocating families</td>
                 <td class="py-3.5 px-4">Magarpatta Cybercity, SP Infocity, Amanora Park Town</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,300–₹5,600</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,300–₹5,600 (approx)</td>
               </tr>
             </tbody>
           </table>
@@ -412,37 +412,37 @@ export const PUNE_LANDING_HTML = `
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Private room in 3/4 BHK</td>
               <td class="py-3.5 px-4">A solo traveller who wants a shared corporate home</td>
               <td class="py-3.5 px-4">Hinjawadi, Kharadi</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹2,800</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹2,800 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">1 RK</td>
               <td class="py-3.5 px-4">Solo consultants and project trainees</td>
               <td class="py-3.5 px-4">Wakad, Kharadi</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹3,100</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹3,100 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Studio</td>
               <td class="py-3.5 px-4">Short trips and solo stays</td>
               <td class="py-3.5 px-4">Wakad, Aundh, Koregaon Park</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹3,600</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹3,600 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">1 BHK</td>
               <td class="py-3.5 px-4">Professionals and couples</td>
               <td class="py-3.5 px-4">Viman Nagar, Magarpatta, Balewadi</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹4,200</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹4,200 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">2 BHK</td>
               <td class="py-3.5 px-4">Two colleagues, families, extended stays</td>
               <td class="py-3.5 px-4">Hinjawadi, Kharadi, Aundh, Baner</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹5,600–₹7,400</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹5,600–₹7,400 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">3 BHK</td>
               <td class="py-3.5 px-4">Teams and group bookings</td>
               <td class="py-3.5 px-4">Koregaon Park, Baner, Hinjawadi</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹7,200–₹8,900</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹7,200–₹8,900 (approx)</td>
             </tr>
           </tbody>
         </table>
@@ -456,7 +456,7 @@ export const PUNE_LANDING_HTML = `
           <table class="mt-4 w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="border-b-2 border-[#F59A16] text-[#3F3F3F]">
-                <th class="py-2.5 pr-3 font-bold"></th>
+                <th class="py-2.5 pr-3 font-bold">Features</th>
                 <th class="py-2.5 px-3 font-bold">Serviced apartment</th>
                 <th class="py-2.5 pl-3 font-bold">Hotel room</th>
               </tr>
@@ -538,7 +538,7 @@ export const PUNE_LANDING_HTML = `
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Valid B2B tax invoices from our Maharashtra registration, so your team can claim input tax credit.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">Dedicated relationship manager</h3>
+            <h3 class="font-display font-bold text-base text-[#3F3F3F] flex items-center gap-1.5"><span class="text-[#F59A16]" aria-hidden="true">★</span>Dedicated relationship manager</h3>
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">One contact for bookings, changes, check-in and any issue during the stay.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
@@ -546,7 +546,7 @@ export const PUNE_LANDING_HTML = `
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Short stays, monthly rentals, project-based accommodation and bulk inventory for teams.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">Zero brokerage</h3>
+            <h3 class="font-display font-bold text-base text-[#3F3F3F] flex items-center gap-1.5"><span class="text-[#F59A16]" aria-hidden="true">★</span>Zero brokerage</h3>
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Book directly with PAJASA. We handle sourcing, onboarding and ongoing support.</p>
           </div>
         </div>
@@ -776,11 +776,11 @@ export const PUNE_LANDING_HTML = `
           <button type="button" onclick="openEnquireModal('Pune Corporate Priority Callback')" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16] hover:bg-[#e08a0b] text-[#3F3F3F] font-display font-bold text-sm sm:text-base rounded-2xl shadow-lg transition-all cursor-pointer text-center">
             Enquire Now
           </button>
-          <a href="tel:+917738777602" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16]/10 hover:bg-[#F59A16]/20 text-[#3F3F3F] border border-[#E8E8E8] font-display font-bold text-sm sm:text-base rounded-2xl transition-all text-center flex items-center justify-center gap-2">
+          <a href="https://api.whatsapp.com/send?phone=917738777602" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16]/10 hover:bg-[#F59A16]/20 text-[#3F3F3F] border border-[#E8E8E8] font-display font-bold text-sm sm:text-base rounded-2xl transition-all text-center flex items-center justify-center gap-2">
             <svg class="w-5 h-5 text-[#F59A16]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
-            <span>+91 77387 77602</span>
+            <span>Chat with us</span>
           </a>
         </div>
       </div>

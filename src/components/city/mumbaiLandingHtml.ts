@@ -84,7 +84,7 @@ export const MUMBAI_LANDING_HTML = `
                 Luxury Service Apartments in Mumbai
               </h2>
             </div>
-            <span id="propertyCountBadge" class="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#3F3F3F] shadow-2xs self-start sm:self-auto"><!--CITY_COUNT--></span>
+            <span id="propertyCountBadge" class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#F59A16] border border-[#F59A16] text-xs font-bold text-[#1f1f1f] shadow-2xs self-start sm:self-auto"><!--CITY_COUNT--></span>
           </div>
 
           <!-- 10x2 Property Grid: All 20 Cards Present in HTML DOM by Default -->
@@ -119,17 +119,15 @@ export const MUMBAI_LANDING_HTML = `
           A service apartment in Mumbai is a fully furnished home with hotel-style support. It suits business travellers, relocating employees, medical visitors and families who want more space than a hotel room offers.
         </p>
 
-        <!-- 10 crisp white cards in a 4-column grid -->
+        <!-- 12 crisp white cards in a 4-column grid -->
         <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">Dedicated caretaker</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">One point of contact for help at any hour.</p>
+          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Fully furnished</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Living area, bedrooms, wardrobes and quality linen.</p>
           </div>
-          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">Complimentary breakfast</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Available in PAJASA apartments; confirm on each listing.</p>
+          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Air conditioning and TV</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">AC and a flat-screen or Smart TV in the bedrooms.</p>
           </div>
           <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
             <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -137,36 +135,43 @@ export const MUMBAI_LANDING_HTML = `
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">A desk and chair so you can work comfortably from home.</p>
           </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Fully furnished</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Living area, bedrooms, wardrobes and quality linen.</p>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">High-speed Wi-Fi</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Free internet for work from home.</p>
           </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
             <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Equipped kitchen</h3>
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Cook yourself, or have the caretaker prepare homely meals.</p>
           </div>
-          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">High-speed Wi-Fi</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Free internet for work from home.</p>
+          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">Complimentary breakfast</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Available in PAJASA apartments; confirm on each listing.</p>
           </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Air conditioning and TV</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">AC and a flat-screen or Smart TV in the bedrooms.</p>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Housekeeping</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Daily or weekly cleaning and linen changes.</p>
+          </div>
+          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">Dedicated caretaker</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">One point of contact for help at any hour.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Power backup</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Keeps lights, Wi-Fi and cooling running.</p>
+          </div>
+          <div class="relative bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
+            <svg class="absolute top-3 right-3 w-5 h-5" viewBox="0 0 24 24" fill="#F59A16" role="img" aria-label="Featured amenity"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F] pr-6">GST corporate billing</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">GST-compliant invoices for company bookings.</p>
           </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
             <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Washing machine and fridge</h3>
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Laundry and food storage at home.</p>
           </div>
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Housekeeping</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Daily or weekly cleaning and linen changes.</p>
-          </div>
-          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
             <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">24/7 security</h3>
             <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">CCTV and controlled access in the building.</p>
-          </div>
-          <div class="bg-white rounded-xl border border-[#E6E1D6] p-5 shadow-2xs">
-            <h3 class="font-display font-bold text-sm sm:text-base text-[#3F3F3F]">Power backup</h3>
-            <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Keeps lights, Wi-Fi and cooling running.</p>
           </div>
         </div>
       </div>
@@ -321,7 +326,7 @@ export const MUMBAI_LANDING_HTML = `
                 <th class="py-3.5 px-4 font-bold">Area</th>
                 <th class="py-3.5 px-4 font-bold">Best for</th>
                 <th class="py-3.5 px-4 font-bold">Nearby offices and landmarks</th>
-                <th class="py-3.5 px-4 font-bold">Listing rates</th>
+                <th class="py-3.5 px-4 font-bold">Listing rates (approx)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#E6E1D6] text-[#4B5563]">
@@ -329,31 +334,31 @@ export const MUMBAI_LANDING_HTML = `
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Powai</td>
                 <td class="py-3.5 px-4">IT, engineering and Japanese-expat professionals</td>
                 <td class="py-3.5 px-4">SEEPZ, MIDC, IIT Bombay, L&amp;T, Hiranandani Gardens</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500–12,500</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500–12,500 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">BKC (Bandra East)</td>
                 <td class="py-3.5 px-4">Banking, consulting and global firms</td>
                 <td class="py-3.5 px-4">Bandra Kurla Complex</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹6,500</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Lower Parel and Parel</td>
                 <td class="py-3.5 px-4">Executives, media and corporate offices</td>
                 <td class="py-3.5 px-4">Kamala Mills, Parel business district</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹11,250–11,500</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹11,250–11,500 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Andheri, Kalina and Juhu</td>
                 <td class="py-3.5 px-4">Airport access and short trips</td>
                 <td class="py-3.5 px-4">MIDC, Andheri East offices, Juhu beach</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000–11,500</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000–11,500 (approx)</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Goregaon and Malad</td>
                 <td class="py-3.5 px-4">IT teams and exhibitions</td>
                 <td class="py-3.5 px-4">Bombay Exhibition Centre, Mindspace Malad</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹12,500</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹12,500 (approx)</td>
               </tr>
             </tbody>
           </table>
@@ -413,31 +418,31 @@ export const MUMBAI_LANDING_HTML = `
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Private room in 4 BHK</td>
               <td class="py-3.5 px-4">A solo traveller who wants a shared home</td>
               <td class="py-3.5 px-4">BKC</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹6,500</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">1 BHK</td>
               <td class="py-3.5 px-4">Professionals and couples</td>
               <td class="py-3.5 px-4">Hiranandani Gardens, Powai</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹8,500</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Studio</td>
               <td class="py-3.5 px-4">Short trips and solo stays</td>
               <td class="py-3.5 px-4">Juhu</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">From ₹9,000</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">2 BHK</td>
               <td class="py-3.5 px-4">Two colleagues, families, extended stays</td>
               <td class="py-3.5 px-4">Powai, Lower Parel, Kalina, Goregaon</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,000–12,500</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,000–12,500 (approx)</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">3 BHK</td>
               <td class="py-3.5 px-4">Teams and group bookings</td>
               <td class="py-3.5 px-4">Powai, Hiranandani</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,500–12,500</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,500–12,500 (approx)</td>
             </tr>
           </tbody>
         </table>
@@ -451,7 +456,7 @@ export const MUMBAI_LANDING_HTML = `
           <table class="mt-4 w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="border-b-2 border-[#F59A16] text-[#3F3F3F]">
-                <th class="py-2.5 pr-3 font-bold"></th>
+                <th class="py-2.5 pr-3 font-bold">Features</th>
                 <th class="py-2.5 px-3 font-bold">Serviced apartment</th>
                 <th class="py-2.5 pl-3 font-bold">Hotel room</th>
               </tr>
@@ -533,7 +538,7 @@ export const MUMBAI_LANDING_HTML = `
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Valid B2B tax invoices from our Maharashtra registration, so your team can claim input tax credit.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">Dedicated relationship manager</h3>
+            <h3 class="font-display font-bold text-base text-[#3F3F3F] flex items-center gap-1.5"><span class="text-[#F59A16]" aria-hidden="true">★</span>Dedicated relationship manager</h3>
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">One contact for bookings, changes, check-in and any issue during the stay.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
@@ -541,7 +546,7 @@ export const MUMBAI_LANDING_HTML = `
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Short stays, monthly rentals, project-based accommodation and bulk inventory for teams.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">Zero brokerage</h3>
+            <h3 class="font-display font-bold text-base text-[#3F3F3F] flex items-center gap-1.5"><span class="text-[#F59A16]" aria-hidden="true">★</span>Zero brokerage</h3>
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Book directly with PAJASA. We handle sourcing, onboarding and ongoing support.</p>
           </div>
         </div>
@@ -772,11 +777,11 @@ export const MUMBAI_LANDING_HTML = `
           <button type="button" onclick="openEnquireModal('Corporate Priority Callback')" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16] hover:bg-[#e08a0b] text-[#3F3F3F] font-display font-bold text-sm sm:text-base rounded-2xl shadow-lg transition-all cursor-pointer text-center">
             Enquire Now
           </button>
-          <a href="tel:+917738777602" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16]/10 hover:bg-[#F59A16]/20 text-[#3F3F3F] border border-[#E8E8E8] font-display font-bold text-sm sm:text-base rounded-2xl transition-all text-center flex items-center justify-center gap-2">
+          <a href="https://api.whatsapp.com/send?phone=917738777602" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 bg-[#F59A16]/10 hover:bg-[#F59A16]/20 text-[#3F3F3F] border border-[#E8E8E8] font-display font-bold text-sm sm:text-base rounded-2xl transition-all text-center flex items-center justify-center gap-2">
             <svg class="w-5 h-5 text-[#F59A16]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
-            <span>+91 77387 77602</span>
+            <span>Chat with us</span>
           </a>
         </div>
       </div>

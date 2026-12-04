@@ -63,6 +63,13 @@ const CITY_GROUPS: Group[] = (india?.cities ?? []).flatMap((city) => {
   ];
 });
 
+// Goa has area pages, so list it right after the main cities (in Coimbatore's old spot).
+{
+  const goa = CITY_GROUPS.findIndex((g) => g.label.endsWith(' Goa'));
+  const coimbatore = CITY_GROUPS.findIndex((g) => g.label.endsWith(' Coimbatore'));
+  if (goa > coimbatore && coimbatore >= 0) CITY_GROUPS.splice(coimbatore, 0, ...CITY_GROUPS.splice(goa, 1));
+}
+
 const HUBS = ['Mumbai', 'Pune', 'New Delhi', 'Hyderabad', 'Chennai', 'Goa', 'Bengaluru'];
 const hubHref = (name: string) => `/in/${name.toLowerCase().replace(/\s+/g, '-')}/`;
 
