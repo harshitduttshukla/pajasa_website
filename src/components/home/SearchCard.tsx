@@ -132,7 +132,7 @@ function Dropdown({
   );
 }
 
-const APT_TYPES = ['1 RK', '1 BHK', '2 BHK', '3 BHK', 'Studio'];
+const APT_TYPES = ['1 BHK', '2 BHK', '3 BHK', 'Studio'];
 
 function FieldLabel({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) {
   return (
