@@ -43,15 +43,17 @@ export function CountryTabs({
   }, [updateScrollButtons, countries]);
 
   // Scroll active tab into view if needed
+  const didMountRef = useRef(false);
   useEffect(() => {
+    if (!didMountRef.current) { didMountRef.current = true; return; }
     const el = scrollContainerRef.current;
     if (!el) return;
     const activeTab = el.querySelector<HTMLElement>('[data-active="true"]');
     if (activeTab) {
-      const containerRect = el.getBoundingClientRect();
-      const tabRect = activeTab.getBoundingClientRect();
-      if (tabRect.left < containerRect.left || tabRect.right > containerRect.right) {
-        activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      // Horizontal-only scroll of the tab strip (never scroll the page; avoids layout reads on load)
+      const left = activeTab.offsetLeft - (el.clientWidth - activeTab.offsetWidth) / 2;
+      if (Math.abs(el.scrollLeft - left) > 4 && (activeTab.offsetLeft < el.scrollLeft || activeTab.offsetLeft + activeTab.offsetWidth > el.scrollLeft + el.clientWidth)) {
+        el.scrollTo({ left, behavior: 'smooth' });
       }
     }
   }, [selectedCountryId]);
