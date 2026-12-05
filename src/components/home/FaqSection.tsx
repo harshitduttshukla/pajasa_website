@@ -41,7 +41,7 @@ export function FaqSection() {
         
         {/* Header */}
         <div className="text-center space-y-2">
-          <span className="px-3.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#F59A16] text-xs font-extrabold tracking-wider uppercase inline-flex items-center gap-1.5">
+          <span className="px-3.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#A85D00] text-xs font-extrabold tracking-wider uppercase inline-flex items-center gap-1.5">
             <HelpCircle className="w-3.5 h-3.5" />
             ENTERPRISE FAQ
           </span>

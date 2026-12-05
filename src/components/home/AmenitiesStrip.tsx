@@ -28,7 +28,7 @@ export function AmenitiesStrip() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center max-w-5xl mx-auto space-y-2">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#3F3F3F]">
-            Premium Amenities at <span className="text-[#F59A16]">PAJASA</span>
+            Premium Amenities at <span className="text-[#A85D00]">PAJASA</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#666666] max-w-3xl mx-auto">PAJASA serviced apartments offer a comfortable living experience for business travellers, relocating professionals, medical tourists and long-term guests.</p>
         </div>
