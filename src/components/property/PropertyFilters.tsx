@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Filter } from 'lucide-react';
+import { SearchableDropdown } from '@/components/home/SearchCard';
 
 interface PropertyFiltersProps {
   /** "Search by Area" on a city page, "Search by City" elsewhere */
@@ -56,18 +57,15 @@ export function PropertyFilters({
 
         {/* Area */}
         <div className="mt-5">
-          <label htmlFor="areaFilter" className={`${sectionLabel} mb-2`}>{areaLabel}</label>
-          <select
-            id="areaFilter"
+          <div className={`${sectionLabel} mb-2`}>{areaLabel}</div>
+          <SearchableDropdown
+            label={areaLabel}
+            placeholder={allAreasLabel}
+            searchPlaceholder={areaLabel.includes('City') ? 'Type a city name' : 'Type an area name'}
             value={selectedArea}
-            onChange={(e) => setSelectedArea(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-[#1f2937] focus:outline-none focus:ring-2 focus:ring-[#F59A16] cursor-pointer"
-          >
-            <option value="">{allAreasLabel}</option>
-            {areas.map((a) => (
-              <option key={a} value={a}>{a}</option>
-            ))}
-          </select>
+            options={areas.map((area) => ({ value: area, label: area }))}
+            onChange={setSelectedArea}
+          />
         </div>
 
         {/* Apartment type */}

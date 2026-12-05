@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { PropertyCard } from '@/components/property/PropertyCard';
 import { PropertyFilters } from '@/components/property/PropertyFilters';
 import { Property } from '@/types';
@@ -11,6 +12,7 @@ import { fetchProperties, fetchCities, transformBackendProperty, BackendCity } f
 import { APARTMENT_TYPES, apartmentTypeBucket } from '@/lib/utils';
 import { CITIES_DATA } from '@/data/mockData';
 import { CityContent, PER_PAGE, Pagination } from '@/components/property/CityContent';
+import { areaPath } from '@/lib/areaLinks';
 
 interface LocationListingProps {
   countryCode: string;
@@ -19,9 +21,12 @@ interface LocationListingProps {
   city?: BackendCity | null;
   initialProperties?: Property[];
   page?: number;
+  initialType?: string;
+  fallbackArea?: boolean;
 }
 
-export function LocationListing({ countryCode: rawCountryCode, slug, city, initialProperties, page = 1 }: LocationListingProps) {
+export function LocationListing({ countryCode: rawCountryCode, slug, city, initialProperties, page = 1, initialType = '', fallbackArea = false }: LocationListingProps) {
+  const router = useRouter();
   const countryCode = rawCountryCode?.toLowerCase() || 'in';
   const slugArray = slug || [];
 
@@ -54,7 +59,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
   // City pages filter by area (locality) within the city; other pages by city.
   const defaultArea = city ? '' : locationName;
   const [selectedArea, setSelectedArea] = useState(defaultArea);
-  const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
+  const [selectedTypes, setSelectedTypes] = useState<string[]>(APARTMENT_TYPES.some((type) => type === initialType) ? [initialType] : []);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
@@ -142,7 +147,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
   const isFiltered = selectedArea !== defaultArea || selectedTypes.length > 0;
   const currentPage = isFiltered ? 1 : page;
   const paginated = Boolean(initialProperties);
-  const visibleProperties = paginated
+  const visibleProperties = paginated && !isFiltered
     ? filteredProperties.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE)
     : filteredProperties;
 
@@ -188,7 +193,14 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
               allAreasLabel={city ? `All Areas in ${city.name}` : 'All Cities'}
               areas={areaOptions}
               selectedArea={selectedArea}
-              setSelectedArea={setSelectedArea}
+              setSelectedArea={(area) => {
+                if (city && area) {
+                  const citySlug = city.custom_uri?.split('/').filter(Boolean)[1] || city.slug;
+                  router.push(areaPath(citySlug, area));
+                } else {
+                  setSelectedArea(area);
+                }
+              }}
               types={typeOptions}
               selectedTypes={selectedTypes}
               setSelectedTypes={setSelectedTypes}
@@ -251,7 +263,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
               </div>
             )}
 
-            {paginated && filteredProperties.length > PER_PAGE && (
+            {paginated && !isFiltered && filteredProperties.length > PER_PAGE && (
               <Pagination
                 basePath={`/${city ? city.custom_uri : countryCode}/`}
                 page={isFiltered ? 1 : page}
@@ -262,7 +274,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
         </div>
       </div>
 
-      {city && (
+      {city && !fallbackArea && (
         <CityContent
           city={city}
           stats={initialProperties ? {

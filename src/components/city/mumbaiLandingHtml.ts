@@ -110,14 +110,20 @@ export const MUMBAI_LANDING_HTML = `
   <section id="about-pajasa" class="py-16 lg:py-24 bg-[#F7F4EE] border-t border-[#E6E1D6]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 
+      <div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] tracking-tight">
+          What Are Serviced Apartments in Mumbai
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-[#4B5563] max-w-3xl leading-relaxed">
+          Serviced apartments in Mumbai are fully furnished residential spaces available for short-term and long-term stays. Unlike conventional hotel rooms, they typically offer separate living areas, bedrooms and kitchen facilities, providing guests with a more residential experience. Example PAJASA apartments provide fully furnished service apartments in Mumbai and top metro cities in India.
+        </p>
+      </div>
+
       <!-- SECTION A: What you get in a Mumbai serviced apartment -->
       <div>
         <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] tracking-tight">
-          What you get in a Mumbai serviced apartment
+          What Is Included in a Serviced Apartment in Mumbai?
         </h2>
-        <p class="mt-3 text-sm sm:text-base text-[#4B5563] max-w-3xl leading-relaxed">
-          A service apartment in Mumbai is a fully furnished home with hotel-style support. It suits business travellers, relocating employees, medical visitors and families who want more space than a hotel room offers.
-        </p>
 
         <!-- 12 crisp white cards in a 4-column grid -->
         <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -326,7 +332,7 @@ export const MUMBAI_LANDING_HTML = `
                 <th class="py-3.5 px-4 font-bold">Area</th>
                 <th class="py-3.5 px-4 font-bold">Best for</th>
                 <th class="py-3.5 px-4 font-bold">Nearby offices and landmarks</th>
-                <th class="py-3.5 px-4 font-bold">Listing rates (approx)</th>
+                <th class="py-3.5 px-4 font-bold">Listing rates <span class="font-normal">(approx)</span></th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#E6E1D6] text-[#4B5563]">
@@ -334,31 +340,31 @@ export const MUMBAI_LANDING_HTML = `
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Powai</td>
                 <td class="py-3.5 px-4">IT, engineering and Japanese-expat professionals</td>
                 <td class="py-3.5 px-4">SEEPZ, MIDC, IIT Bombay, L&amp;T, Hiranandani Gardens</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500–12,500 (approx)</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500–12,500</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">BKC (Bandra East)</td>
                 <td class="py-3.5 px-4">Banking, consulting and global firms</td>
                 <td class="py-3.5 px-4">Bandra Kurla Complex</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500 (approx)</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Lower Parel and Parel</td>
                 <td class="py-3.5 px-4">Executives, media and corporate offices</td>
                 <td class="py-3.5 px-4">Kamala Mills, Parel business district</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹11,250–11,500 (approx)</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹11,250–11,500</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Andheri, Kalina and Juhu</td>
                 <td class="py-3.5 px-4">Airport access and short trips</td>
                 <td class="py-3.5 px-4">MIDC, Andheri East offices, Juhu beach</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000–11,500 (approx)</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000–11,500</td>
               </tr>
               <tr>
                 <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Goregaon and Malad</td>
                 <td class="py-3.5 px-4">IT teams and exhibitions</td>
                 <td class="py-3.5 px-4">Bombay Exhibition Centre, Mindspace Malad</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹12,500 (approx)</td>
+                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹12,500</td>
               </tr>
             </tbody>
           </table>
@@ -410,7 +416,7 @@ export const MUMBAI_LANDING_HTML = `
               <th class="py-3.5 px-4 font-bold">Type</th>
               <th class="py-3.5 px-4 font-bold">Best for</th>
               <th class="py-3.5 px-4 font-bold">Example areas</th>
-              <th class="py-3.5 px-4 font-bold">Nightly rate</th>
+              <th class="py-3.5 px-4 font-bold">Nightly rate <span class="font-normal">(approx)</span></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#E6E1D6] text-[#4B5563]">
@@ -418,31 +424,31 @@ export const MUMBAI_LANDING_HTML = `
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Private room in 4 BHK</td>
               <td class="py-3.5 px-4">A solo traveller who wants a shared home</td>
               <td class="py-3.5 px-4">BKC</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500 (approx)</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">1 BHK</td>
               <td class="py-3.5 px-4">Professionals and couples</td>
               <td class="py-3.5 px-4">Hiranandani Gardens, Powai</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500 (approx)</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Studio</td>
               <td class="py-3.5 px-4">Short trips and solo stays</td>
               <td class="py-3.5 px-4">Juhu</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000 (approx)</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">2 BHK</td>
               <td class="py-3.5 px-4">Two colleagues, families, extended stays</td>
               <td class="py-3.5 px-4">Powai, Lower Parel, Kalina, Goregaon</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,000–12,500 (approx)</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,000–12,500</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">3 BHK</td>
               <td class="py-3.5 px-4">Teams and group bookings</td>
               <td class="py-3.5 px-4">Powai, Hiranandani</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,500–12,500 (approx)</td>
+              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,500–12,500</td>
             </tr>
           </tbody>
         </table>
@@ -452,7 +458,7 @@ export const MUMBAI_LANDING_HTML = `
       <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-10">
         <!-- Left: Serviced apartment or hotel in Mumbai? -->
         <div>
-          <h3 class="font-display font-extrabold text-xl text-[#3F3F3F]">Serviced apartment or hotel in Mumbai?</h3>
+          <h3 class="font-display font-extrabold text-xl text-[#3F3F3F]">Service Apartments vs Hotels in Mumbai</h3>
           <table class="mt-4 w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="border-b-2 border-[#F59A16] text-[#3F3F3F]">
@@ -519,7 +525,7 @@ export const MUMBAI_LANDING_HTML = `
   <!-- ===================================================================== -->
   <!-- SECTION F: CORPORATE, TIERS & RELOCATION STAYS (Warm Cream #F7F4EE)   -->
   <!-- ===================================================================== -->
-  <section class="py-16 lg:py-24 bg-[#F7F4EE]">
+  <section class="pt-16 pb-8 lg:pt-24 lg:pb-12 bg-[#F7F4EE]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 
       <!-- Corporate service apartments in Mumbai -->
@@ -538,7 +544,7 @@ export const MUMBAI_LANDING_HTML = `
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Valid B2B tax invoices from our Maharashtra registration, so your team can claim input tax credit.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F] flex items-center gap-1.5"><span class="text-[#F59A16]" aria-hidden="true">★</span>Dedicated relationship manager</h3>
+            <h3 class="font-display font-bold text-base text-[#3F3F3F]">Dedicated relationship manager</h3>
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">One contact for bookings, changes, check-in and any issue during the stay.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
@@ -546,7 +552,7 @@ export const MUMBAI_LANDING_HTML = `
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Short stays, monthly rentals, project-based accommodation and bulk inventory for teams.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F] flex items-center gap-1.5"><span class="text-[#F59A16]" aria-hidden="true">★</span>Zero brokerage</h3>
+            <h3 class="font-display font-bold text-base text-[#3F3F3F]">Zero brokerage</h3>
             <p class="mt-2 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Book directly with PAJASA. We handle sourcing, onboarding and ongoing support.</p>
           </div>
         </div>
@@ -580,7 +586,7 @@ export const MUMBAI_LANDING_HTML = `
         <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
             <div>
-              <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Budget and studio</h3>
+              <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Budget and studio apartments in Mumbai</h3>
               <span class="block text-xs font-bold text-[#F59A16] mt-1">From ₹6,500 a night</span>
               <p class="mt-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                 A private room in a shared 4 BHK in BKC, or a studio in Juhu. Compact, fully equipped and cost-effective.
@@ -591,7 +597,7 @@ export const MUMBAI_LANDING_HTML = `
 
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
             <div>
-              <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Executive 1 BHK and 2 BHK</h3>
+              <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Executive 1 BHK &amp; 2 BHK service apartments in Mumbai</h3>
               <span class="block text-xs font-bold text-[#F59A16] mt-1">₹8,500–12,500 a night</span>
               <p class="mt-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                 Separate bedroom or two, a living room and a kitchen in Powai, Lower Parel, Kalina and Goregaon.
@@ -602,7 +608,7 @@ export const MUMBAI_LANDING_HTML = `
 
           <div class="bg-white rounded-xl border border-[#E6E1D6] p-6 flex flex-col justify-between shadow-2xs">
             <div>
-              <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Luxury 3 BHK</h3>
+              <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Premium 3 BHK apartments in Mumbai</h3>
               <span class="block text-xs font-bold text-[#F59A16] mt-1">₹10,500–12,500 a night</span>
               <p class="mt-3 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
                 Spacious 3 bedroom, 3 bathroom apartments in Powai and Hiranandani, with room for a whole team or family.
@@ -616,10 +622,10 @@ export const MUMBAI_LANDING_HTML = `
       <!-- Relocation, medical and family stays in Mumbai -->
       <div>
         <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] tracking-tight">
-          Relocation, medical and family stays in Mumbai
+          Fully Furnished Serviced Apartments in Mumbai for Families and Relocation
         </h2>
         <p class="mt-3 text-sm sm:text-base text-[#4B5563] max-w-3xl leading-relaxed">
-          Not every guest is travelling for work. Serviced apartments also suit people who need a comfortable base for weeks rather than days.
+          Whether you are moving to Mumbai for a new job, accompanying a family member for medical treatment or visiting relatives for an extended period, a serviced apartment can make your stay more comfortable.
         </p>
 
         <!-- 4 top-ruled columns -->
@@ -649,7 +655,7 @@ export const MUMBAI_LANDING_HTML = `
   <!-- ===================================================================== -->
   <!-- 5. HOW TO BOOK SERVICE APARTMENTS IN MUMBAI MONTHLY BASIS (6 Cards)   -->
   <!-- ===================================================================== -->
-  <section class="py-16 lg:py-20 bg-[#F7F4EE] text-[#3F3F3F]">
+  <section class="pt-8 pb-16 lg:pt-12 lg:pb-20 bg-[#F7F4EE] text-[#3F3F3F]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
         <span class="text-xs font-bold uppercase tracking-widest text-[#F59A16]">SIMPLE 6-STEP PROCESS</span>
@@ -661,14 +667,13 @@ export const MUMBAI_LANDING_HTML = `
         </p>
       </div>
 
-      <!-- 6 Cards with Forward Arrow Connectors (>) -->
+      <!-- 6 booking steps -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         <!-- Card 01 -->
         <div class="bg-white border border-[#E6E1D6] rounded-2xl p-6 flex flex-col justify-between hover:border-[#e08a0b]/60 transition-all group">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">01</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Know your stay needs</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -682,7 +687,6 @@ export const MUMBAI_LANDING_HTML = `
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">02</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Explore Properties as per location</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -696,7 +700,6 @@ export const MUMBAI_LANDING_HTML = `
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">03</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Check for availability</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -710,7 +713,6 @@ export const MUMBAI_LANDING_HTML = `
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">04</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Take a property visit</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">
@@ -724,7 +726,6 @@ export const MUMBAI_LANDING_HTML = `
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="w-10 h-10 rounded-xl bg-[#F59A16] text-[#3F3F3F] font-display font-extrabold text-base flex items-center justify-center shadow">05</span>
-              <span class="w-9 h-9 rounded-full bg-[#EFECE4] text-[#F59A16] font-display font-extrabold text-base flex items-center justify-center group-hover:translate-x-1 transition-transform" title="Next Step">&gt;</span>
             </div>
             <h3 class="font-display font-bold text-lg text-[#3F3F3F]">Book Service apartments in Mumbai by PAJASA</h3>
             <p class="text-sm text-[#666666] mt-2 leading-relaxed">

@@ -56,9 +56,20 @@ body {
 }
 
 /* Accessible Focus Ring */
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+a:focus-visible, button:focus-visible, input:not(.searchable-location-input):focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid #F59A16;
   outline-offset: 2px;
+}
+
+.searchable-location-field:focus-within {
+  border-color: #999;
+}
+
+.searchable-location-input,
+.searchable-location-input:focus,
+.searchable-location-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 /* Hover Image Zoom Utility */

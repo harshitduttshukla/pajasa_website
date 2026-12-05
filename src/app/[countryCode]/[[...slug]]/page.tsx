@@ -9,6 +9,8 @@ import { CityLanding } from '@/components/city/CityLanding';
 import { buildCityLandingHtml } from '@/components/city/cityLandingData';
 import { MUMBAI_LANDING_HTML } from '@/components/city/mumbaiLandingHtml';
 import { PUNE_LANDING_HTML } from '@/components/city/puneLandingHtml';
+import { areaSlug } from '@/lib/areaLinks';
+import { propertyArea } from '@/lib/propertyAreas';
 
 // City pages that show a hand-designed landing instead of the database listing.
 // The old listing (LocationListing + the city's database content) is untouched:
@@ -24,6 +26,7 @@ interface LocationPageProps {
     countryCode: string;
     slug?: string[];
   }>;
+  searchParams: Promise<{ type?: string | string[] }>;
 }
 
 // Resolve original WordPress URIs: /{cc}/{city}/ (+ /page/N/) is a city, deeper URIs are listings.
@@ -56,8 +59,10 @@ export async function generateMetadata({ params }: LocationPageProps): Promise<M
   return {};
 }
 
-export default async function LocationPropertiesPage({ params }: LocationPageProps) {
+export default async function LocationPropertiesPage({ params, searchParams }: LocationPageProps) {
   const r = await resolve(params);
+  const rawType = (await searchParams).type;
+  const selectedType = typeof rawType === 'string' ? rawType : '';
 
   if (r.kind === 'property') {
     return (
@@ -91,14 +96,40 @@ export default async function LocationPropertiesPage({ params }: LocationPagePro
       <>
       <SourceCanonical seo={r.city.seo} href={pagedCanonical} />
       <LocationListing
+        key={`${r.uri}:${selectedType}`}
         countryCode={r.countryCode}
         slug={r.slug}
         city={r.city}
         initialProperties={properties}
         page={r.page}
+        initialType={selectedType}
       />
       </>
     );
+  }
+
+  // Some named neighbourhoods do not have a backend taxonomy page yet. Keep
+  // their internal links useful by showing that area's listings under its URL.
+  if (r.parts.length === 3) {
+    const parent = await fetchCityByUri(r.parts.slice(0, 2).join('/')).catch(() => null);
+    if (parent) {
+      const res = await fetchProperties({ city_id: parent.id, limit: 1000, include_children: true });
+      const name = r.parts[2].replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+      const items = res.items.filter((item) => areaSlug(propertyArea(item, parent.name)) === r.parts[2]);
+      if (r.page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
+      return (
+        <LocationListing
+          key={`${r.uri}:${selectedType}`}
+          countryCode={r.countryCode}
+          slug={r.slug}
+          city={{ ...parent, name, custom_uri: r.parts.join('/'), description: '', seo: null }}
+          initialProperties={items.map(transformBackendProperty)}
+          page={r.page}
+          initialType={selectedType}
+          fallbackArea
+        />
+      );
+    }
   }
 
   // Country code without its own city page (e.g. /in/): all migrated listings under that prefix

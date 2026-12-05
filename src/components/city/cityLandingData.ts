@@ -6,11 +6,12 @@ import { getImageUrl, transformBackendProperty } from '@/lib/api';
 import { PER_PAGE } from '@/components/property/CityContent';
 import { cityPagerHtml } from '@/components/city/cityPager';
 import { APARTMENT_TYPES, apartmentType, apartmentTypeBucket, formatCurrency } from '@/lib/utils';
+import { propertyArea, propertyAreas } from '@/lib/propertyAreas';
+import { areaPath, areaSlug } from '@/lib/areaLinks';
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const titleCase = (s: string) => s.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
 
 const PIN =
   '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>';
@@ -24,16 +25,72 @@ const BATH =
 const USERS =
   '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>';
 
-/** Area label: the listing's neighbourhood (minus a trailing city name), else the area part of its URL. */
-function rawArea(p: BackendProperty, city: string): string {
-  const cityRe = new RegExp(`[,\\s]+${city}$`, 'i');
-  const n = (p.neighborhood || '').trim().replace(cityRe, '').trim();
-  if (n) return n;
-  // in/{city}/{area}/{listing}: only treat the third part as an area when a listing follows it
-  const parts = (p.source_uri || '').split('/').filter(Boolean);
-  return parts.length >= 4 ? titleCase(parts[2]) : city;
+function linkAreaPills(template: string, city: string): string {
+  const marker = `<!-- More ${city} areas pill tags -->`;
+  const start = template.indexOf(marker);
+  const end = template.indexOf('<!-- SECTION D:', start);
+  if (start < 0 || end < 0) return template;
+  const section = template.slice(start, end).replace(/<span class="([^"]+)">([^<]+)<\/span>/g, (_, classes: string, name: string) =>
+    `<a href="${esc(areaPath(city.toLowerCase(), name))}" class="${classes} hover:border-[#F59A16] hover:text-[#F59A16] transition-colors">${name}</a>`);
+  return template.slice(0, start) + section + template.slice(end);
 }
 
+function linkAreaCardHeadings(template: string, city: string): string {
+  const start = template.indexOf(`<!-- SECTION C: Where to stay in ${city} -->`);
+  const end = template.indexOf('<!-- SECTION D:', start);
+  if (start < 0 || end < 0) return template;
+  const section = template.slice(start, end).replace(
+    /(<h3 class="[^"]+">Service apartments in )([^<]+)(<\/h3>)/g,
+    (_, opening: string, names: string, closing: string) => opening + names.split(/(, | and )/).map((part) =>
+      part === ', ' || part === ' and ' ? part : `<a href="${esc(areaPath(city.toLowerCase(), part))}" class="hover:text-[#F59A16] hover:underline">${part}</a>`,
+    ).join('') + closing,
+  );
+  return template.slice(0, start) + section + template.slice(end);
+}
+
+const OFFICE_AREAS: Record<string, Record<string, string>> = {
+  Mumbai: {
+    SEEPZ: 'Andheri',
+    'MIDC Andheri': 'Andheri',
+    'NESCO IT Park': 'Goregaon',
+    'Bombay Exhibition Centre': 'Goregaon',
+    'Mindspace Malad': 'Malad',
+    'Peninsula Business Park': 'Lower Parel',
+    'Kamala Mills': 'Lower Parel',
+    'Bandra Kurla Complex': 'BKC',
+    'Nariman Point': 'Nariman Point',
+    'IIT Bombay': 'Powai',
+  },
+  Pune: {
+    'Rajiv Gandhi Infotech Park': 'Hinjewadi',
+    'EON IT Park': 'Kharadi',
+    'World Trade Center Pune': 'Kharadi',
+    'Magarpatta Cybercity': 'Magarpatta',
+    'Balewadi High Street': 'Balewadi',
+    'Cerebrum IT Park': 'Kalyani Nagar',
+    'Commerzone Yerwada': 'Yerwada',
+    'SP Infocity': 'Hadapsar',
+  },
+};
+
+function linkOfficePills(template: string, city: string): string {
+  const start = template.indexOf(`<!-- Business parks and offices near our ${city} apartments -->`);
+  const end = template.indexOf('<!-- SECTION E:', start);
+  if (start < 0 || end < 0) return template;
+  const section = template.slice(start, end).replace(
+    /<button type="button" onclick="openEnquireModal\('[^']+'\)" class="([^"]+)">([^<]+)<\/button>/g,
+    (original, classes: string, label: string) => {
+      const office = label.replace(/^Service apartments near /, '');
+      const area = OFFICE_AREAS[city]?.[office];
+      return area
+        ? `<a href="${esc(areaPath(city.toLowerCase(), area))}" class="${classes.replace(' cursor-pointer', '')} hover:text-[#F59A16]">${label}</a>`
+        : original;
+    },
+  );
+  return template.slice(0, start) + section + template.slice(end);
+}
+
+/** Area label: the listing's neighbourhood (minus a trailing city name), else the area part of its URL. */
 export function buildCityLandingHtml(
   template: string,
   city: string,
@@ -42,7 +99,7 @@ export function buildCityLandingHtml(
   basePath = '/',
 ): string {
   // Group spelling variants ("Kalyani Nagar" / "Kalyaninagar") under the most common label
-  const raw = items.map((p) => rawArea(p, city));
+  const raw = items.map((p) => propertyArea(p, city));
   const key = (a: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '');
   const counts = new Map<string, Map<string, number>>();
   raw.forEach((a) => {
@@ -59,6 +116,9 @@ export function buildCityLandingHtml(
   const cards = items.map((bp, i) => {
     const p = transformBackendProperty(bp);
     const area = label(raw[i]);
+    const linkedArea = areaSlug(area) === areaSlug(city)
+      ? esc(area)
+      : `<a href="${esc(areaPath(city.toLowerCase(), area))}" class="hover:underline">${esc(area)}</a>`;
     const href = esc(p.href || `/properties/${p.slug}`);
     const img = esc(getImageUrl(p.images?.[0]));
     const alt = esc(p.imageAlts?.[p.images?.[0]] ?? p.title);
@@ -78,7 +138,7 @@ export function buildCityLandingHtml(
                 <div class="p-5">
                   <div class="flex items-center gap-1.5 text-xs font-semibold text-[#F59A16] mb-1">
                     ${PIN}
-                    <span class="truncate">${esc(area)}</span>
+                    <span class="truncate">${linkedArea}</span>
                   </div>
                   <h3 class="font-display font-bold text-lg text-[#3F3F3F] group-hover:text-[#e08a0b] transition-colors line-clamp-1"><a href="${href}">${title}</a></h3>
                   <div class="mt-3 flex items-baseline justify-between gap-3">
@@ -95,7 +155,7 @@ export function buildCityLandingHtml(
             </article>`;
   });
 
-  const areas = [...new Set(raw.map(label))].sort((a, b) => a.localeCompare(b));
+  const areas = propertyAreas(items, city);
   const types = new Set(items.map((bp) => apartmentTypeBucket(transformBackendProperty(bp))));
   const typeBoxes = APARTMENT_TYPES.filter((t) => types.has(t)).map(
     (t) => `
@@ -106,7 +166,7 @@ export function buildCityLandingHtml(
   );
   const n = items.length;
 
-  return template
+  return linkOfficePills(linkAreaCardHeadings(linkAreaPills(template, city), city), city)
     .replace(
       '<!--CITY_CARDS-->',
       cards.join('\n') + `\n          </div>\n          <div id="cityPagination" data-base="${esc(basePath)}" data-page="${page}" class="mt-8">${cityPagerHtml(basePath, page, totalPages)}`,

@@ -292,12 +292,12 @@ export function Footer() {
                 aria-label={t.heading}
                 hidden={!isActive}
               >
-                <div className="flex justify-between items-baseline gap-2 mt-7 mb-4">
-                  <h2 className="font-display text-base font-bold text-white">{t.heading}</h2>
-                  <span className="text-xs text-[#A1A1AA]">
-                    {rows.length} {t.suffix}
-                  </span>
-                </div>
+                {t.key !== 'cities' && (
+                  <div className="flex justify-between items-baseline gap-2 mt-7 mb-4">
+                    <h2 className="font-display text-base font-bold text-white">{t.heading}</h2>
+                    <span className="text-xs text-[#A1A1AA]">{rows.length} {t.suffix}</span>
+                  </div>
+                )}
 
                 {
                   <ul className={`grid grid-cols-1 sm:grid-cols-2 ${t.cols} gap-x-8 gap-y-0.5 items-start`}>

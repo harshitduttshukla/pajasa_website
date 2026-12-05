@@ -1,30 +1,39 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { BedDouble, Building2, Check, ChevronDown, MapPin, Search } from 'lucide-react';
+import { BedDouble, Building2, Check, MapPin, Search, X } from 'lucide-react';
 import { CITIES_DATA } from '@/data/mockData';
+import { fetchCityByUri, fetchProperties } from '@/lib/api';
+import { propertyAreas } from '@/lib/propertyAreas';
+import { areaPath } from '@/lib/areaLinks';
 
 type Option = { value: string; label: string };
 
-function Dropdown({
+export function SearchableDropdown({
   label,
   placeholder,
+  searchPlaceholder,
   value,
   options,
   onChange,
   disabled,
+  loading,
 }: {
   label: string;
   placeholder: string;
+  searchPlaceholder: string;
   value: string;
   options: Option[];
   onChange: (v: string) => void;
   disabled?: boolean;
+  loading?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const ref = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const close = (e: MouseEvent) => {
@@ -39,9 +48,8 @@ function Dropdown({
 
   const selected = options.find((o) => o.value === value);
   const q = query.trim().toLowerCase();
-  // Alphabet search: typing "M" shows only names starting with M (e.g. Mumbai).
-  const matches = q ? options.filter((o) => o.label.toLowerCase().startsWith(q)) : options;
-  const list = q ? matches : [{ value: '', label: placeholder }, ...options];
+  const list = q ? options.filter((o) => o.label.toLowerCase().includes(q)) : [];
+  const showSuggestions = open && q.length > 0;
 
   const pick = (v: string) => {
     onChange(v);
@@ -52,7 +60,7 @@ function Dropdown({
   return (
     <div ref={ref} className="relative flex-1">
       <div
-        className={`w-full flex items-center gap-3 px-4 py-2.5 sm:py-3 rounded-xl border border-[#E0E0E0] bg-white ${
+        className={`searchable-location-field w-full flex items-center gap-3 px-4 py-2.5 sm:py-3 rounded-xl border border-[#E0E0E0] bg-white ${
           disabled ? 'cursor-not-allowed opacity-60' : 'cursor-text'
         }`}
       >
@@ -60,58 +68,69 @@ function Dropdown({
           type="text"
           role="combobox"
           aria-label={label}
-          aria-expanded={open}
+          aria-expanded={showSuggestions}
           aria-autocomplete="list"
+          aria-controls={listId}
+          aria-activedescendant={showSuggestions && list[activeIndex] ? `${listId}-${activeIndex}` : undefined}
           autoComplete="off"
           disabled={disabled}
           value={open ? query : selected ? selected.label : ''}
-          placeholder={open && selected ? selected.label : placeholder}
+          placeholder={open ? searchPlaceholder : placeholder}
           onFocus={() => setOpen(true)}
           onClick={() => setOpen(true)}
           onChange={(e) => {
             setQuery(e.target.value);
+            setActiveIndex(0);
             setOpen(true);
           }}
           onKeyDown={(e) => {
             if (e.key === 'Escape') {
               setOpen(false);
               setQuery('');
-            } else if (e.key === 'Enter' && open && q) {
+            } else if (e.key === 'ArrowDown' && showSuggestions) {
               e.preventDefault();
-              if (matches[0]) pick(matches[0].value);
+              setActiveIndex((i) => Math.min(i + 1, list.length - 1));
+            } else if (e.key === 'ArrowUp' && showSuggestions) {
+              e.preventDefault();
+              setActiveIndex((i) => Math.max(i - 1, 0));
+            } else if (e.key === 'Enter' && showSuggestions) {
+              e.preventDefault();
+              if (list[activeIndex]) pick(list[activeIndex].value);
             }
           }}
-          className={`flex-1 min-w-0 bg-transparent outline-none text-sm font-medium truncate disabled:cursor-not-allowed ${
-            selected && !open ? 'text-[#3F3F3F]' : 'text-[#3F3F3F] placeholder:text-[#666666]'
-          }`}
+          className="searchable-location-input flex-1 min-w-0 bg-transparent outline-none text-sm font-medium text-[#3F3F3F] placeholder:text-[#666666] disabled:cursor-not-allowed"
         />
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label={`Toggle ${label}`}
-          disabled={disabled}
-          onClick={() => setOpen((o) => !o)}
-          className="shrink-0 cursor-pointer disabled:cursor-not-allowed"
-        >
-          <ChevronDown className={`w-4 h-4 text-[#666666] transition-transform ${open ? 'rotate-180' : ''}`} />
-        </button>
+        {value && !open ? (
+          <button
+            type="button"
+            aria-label={`Clear ${label}`}
+            onClick={() => pick('')}
+            className="shrink-0 text-[#666666] hover:text-[#3F3F3F] cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        ) : (
+          <Search aria-hidden="true" className="w-4 h-4 shrink-0 text-[#666666]" />
+        )}
       </div>
 
-      {open && (
+      {showSuggestions && (
         <ul
+          id={listId}
           role="listbox"
           className="absolute left-0 right-0 top-full mt-2 z-50 max-h-72 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl bg-white border border-[#E8E8E8] shadow-xl py-2"
         >
           {list.length === 0 && (
-            <li className="px-4 py-2.5 text-sm text-[#666666]">No matches</li>
+            <li className="px-4 py-2.5 text-sm text-[#666666]">{loading ? 'Loading areas…' : 'No matches'}</li>
           )}
-          {list.map((o) => {
+          {list.map((o, index) => {
             const active = o.value === value;
             return (
               <li key={o.value || '__all'}>
                 <button
                   type="button"
                   role="option"
+                  id={`${listId}-${index}`}
                   aria-selected={active}
                   onClick={() => pick(o.value)}
                   className={`w-full flex items-center justify-between px-4 py-2.5 text-sm text-left transition-colors cursor-pointer ${
@@ -145,35 +164,44 @@ function FieldLabel({ icon: Icon, children }: { icon: React.ElementType; childre
 
 /**
  * Hero search: City, Area, Apartment Type, Search.
- * On a city page pass `city` (pre-selected) plus that page's real `areas`, and
- * `onSearch` to filter in place; picking another city still navigates there.
+ * On a city page pass `city` (pre-selected) plus that page's real `areas`.
  */
 export function SearchCard({
   city = '',
   areas,
-  onSearch,
 }: {
   city?: string;
   areas?: string[];
-  onSearch?: (area: string, type: string) => void;
 }) {
   const router = useRouter();
   const [citySlug, setCitySlug] = useState(city);
   const [location, setLocation] = useState('');
   const [aptType, setAptType] = useState('');
+  const [cityAreas, setCityAreas] = useState<string[]>([]);
+  const [areasLoading, setAreasLoading] = useState(false);
 
-  const selectedCity = CITIES_DATA.find((c) => c.slug === citySlug);
-  const localities = citySlug === city && areas ? areas : selectedCity?.popularLocalities ?? [];
+  useEffect(() => {
+    if (!citySlug || (citySlug === city && areas)) return;
+    let cancelled = false;
+    fetchCityByUri(`in/${citySlug}`)
+      .then((backendCity) => backendCity ? fetchProperties({ city_id: backendCity.id, limit: 1000, include_children: true }) : null)
+      .then((result) => {
+        if (!cancelled) setCityAreas(result ? propertyAreas(result.items, CITIES_DATA.find((c) => c.slug === citySlug)?.name || citySlug) : []);
+      })
+      .catch(() => { if (!cancelled) setCityAreas([]); })
+      .finally(() => { if (!cancelled) setAreasLoading(false); });
+    return () => { cancelled = true; };
+  }, [citySlug, city, areas]);
+
+  const localities = citySlug === city && areas ? areas : cityAreas;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!citySlug) return router.push('/properties');
-    if (onSearch && citySlug === city) return onSearch(location, aptType);
     const q = new URLSearchParams();
-    if (location) q.set('area', location);
     if (aptType) q.set('type', aptType);
     const qs = q.toString() ? `?${q}` : '';
-    router.push(`/in/${citySlug}/${qs}`);
+    router.push(`${location ? areaPath(citySlug, location) : `/in/${citySlug}/`}${qs}`);
   };
 
   return (
@@ -183,27 +211,32 @@ export function SearchCard({
     >
       <div>
         <FieldLabel icon={MapPin}>City</FieldLabel>
-        <Dropdown
+        <SearchableDropdown
           label="Select City"
-          placeholder="Select City"
+          placeholder="Search city"
+          searchPlaceholder="Type a city name"
           value={citySlug}
           options={CITIES_DATA.map((c) => ({ value: c.slug, label: c.name }))}
           onChange={(v) => {
             setCitySlug(v);
             setLocation('');
+            setCityAreas([]);
+            setAreasLoading(Boolean(v && !(v === city && areas)));
           }}
         />
       </div>
 
       <div>
         <FieldLabel icon={Building2}>Area</FieldLabel>
-        <Dropdown
+        <SearchableDropdown
           label="Select Area"
           placeholder={citySlug ? 'All Areas' : 'Select Area'}
+          searchPlaceholder="Type an area name"
           value={location}
           options={localities.map((l) => ({ value: l, label: l }))}
           onChange={setLocation}
           disabled={!citySlug}
+          loading={areasLoading}
         />
       </div>
 

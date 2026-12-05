@@ -2,9 +2,11 @@
 
 import { memo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { SearchCard } from '@/components/home/SearchCard';
 import { PER_PAGE } from '@/components/property/CityContent';
 import { cityPagerHtml } from '@/components/city/cityPager';
+import { areaPath } from '@/lib/areaLinks';
 
 type W = Window & Record<string, unknown>;
 
@@ -24,6 +26,8 @@ const LandingHtml = memo(function LandingHtml({ html }: { html: string }) {
 });
 
 export function CityLanding({ html }: { html: string }) {
+  const router = useRouter();
+  const queryString = useSearchParams().toString();
   const [hero, setHero] = useState<{ el: HTMLElement; city: string; areas: string[] } | null>(null);
 
   // Hero search card: city pre-selected, areas from this page's listings.
@@ -151,26 +155,38 @@ export function CityLanding({ html }: { html: string }) {
     };
     Object.assign(w, globals);
 
-    const onChange = () => applyFilters();
-    areaFilter.addEventListener('change', onChange);
-    typeBoxes.forEach((c) => c.addEventListener('change', onChange));
+    const onAreaChange = () => {
+      if (areaFilter.value === 'ALL') return applyFilters();
+      const selectedTypes = typeBoxes.filter((box) => box.checked);
+      const query = new URLSearchParams();
+      if (selectedTypes.length === 1) query.set('type', selectedTypes[0].value);
+      const suffix = query.size ? `?${query}` : '';
+      router.push(`${areaPath(basePath.split('/')[2] || '', areaFilter.value)}${suffix}`);
+    };
+    const onTypeChange = () => applyFilters();
+    areaFilter.addEventListener('change', onAreaChange);
+    typeBoxes.forEach((c) => c.addEventListener('change', onTypeChange));
     pager?.addEventListener('click', onPagerClick);
     resetBtn?.addEventListener('click', resetAllFilters);
     modal.addEventListener('click', onBackdrop);
 
-    // Arrived from the homepage search: /in/{city}/?area=..&type=..
+    // Apply filters encoded in the city URL, including same-page navigation.
     const qs = new URLSearchParams(window.location.search);
-    if (qs.get('area') || qs.get('type')) (w.heroSearch as (a: string, t: string) => void)(qs.get('area') || '', qs.get('type') || '');
+    if (qs.get('area') || qs.get('type')) {
+      (w.heroSearch as (a: string, t: string) => void)(qs.get('area') || '', qs.get('type') || '');
+    } else {
+      resetAllFilters();
+    }
 
     return () => {
-      areaFilter.removeEventListener('change', onChange);
-      typeBoxes.forEach((c) => c.removeEventListener('change', onChange));
+      areaFilter.removeEventListener('change', onAreaChange);
+      typeBoxes.forEach((c) => c.removeEventListener('change', onTypeChange));
       pager?.removeEventListener('click', onPagerClick);
       resetBtn?.removeEventListener('click', resetAllFilters);
       modal.removeEventListener('click', onBackdrop);
       Object.keys(globals).forEach((k) => delete w[k]);
     };
-  }, [html]);
+  }, [html, queryString, router]);
 
   return (
     <>
@@ -180,7 +196,6 @@ export function CityLanding({ html }: { html: string }) {
           <SearchCard
             city={hero.city}
             areas={hero.areas}
-            onSearch={(a, t) => ((window as unknown as W).heroSearch as (a: string, t: string) => void)?.(a, t)}
           />,
           hero.el,
         )}
