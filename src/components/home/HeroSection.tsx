@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Users, Star, Building2, MapPin } from 'lucide-react';
 import { SearchCard } from './SearchCard';
 
@@ -11,18 +10,17 @@ export function HeroSection() {
       {/* Edge-to-edge banner image with text overlay */}
       <div className="relative w-full sm:min-h-[540px] lg:min-h-[600px] overflow-hidden">
           <img
-            src="/images/hero-service-apartment.jpg"
+            src="/images/hero-service-apartment.webp"
             alt="Premium service apartment living room with city view"
+            width={1280}
+            height={720}
             className="absolute inset-0 w-full h-full object-cover object-center"
             fetchPriority="high"
           />
           {/* Navy gradient on the left so text stays readable */}
           <div className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-[#0d2b4e]/90 via-[#0d2b4e]/60 to-[#0d2b4e]/30 sm:from-[#0d2b4e] sm:via-[#0d2b4e]/80 sm:to-transparent lg:via-[#0d2b4e]/60 lg:to-transparent pointer-events-none" />
 
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
+          <div
             className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[540px] lg:min-h-[600px] px-4 sm:px-10 lg:px-8 py-8 sm:py-12"
           >
             <div className="max-w-xl space-y-3 sm:space-y-5">
@@ -38,7 +36,7 @@ export function HeroSection() {
             <div className="w-full sm:max-w-sm lg:w-[380px] mx-auto lg:mx-0 shrink-0">
               <SearchCard />
             </div>
-          </motion.div>
+          </div>
       </div>
 
       {/* Stats strip */}
@@ -54,9 +52,9 @@ export function HeroSection() {
               key={label}
               className={`flex items-center justify-center gap-3 ${i > 0 ? 'md:border-l md:border-[#E5D5C0]' : ''}`}
             >
-              <Icon className="w-8 h-8 sm:w-10 sm:h-10 text-[#F59A16] shrink-0" strokeWidth={1.5} />
+              <Icon className="w-8 h-8 sm:w-10 sm:h-10 text-[#9A5200] shrink-0" strokeWidth={1.5} />
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-[#F59A16] leading-tight">{value}</div>
+                <div className="text-xl sm:text-2xl font-bold text-[#9A5200] leading-tight">{value}</div>
                 <div className="text-xs sm:text-sm text-[#3F3F3F]">{label}</div>
               </div>
             </div>

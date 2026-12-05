@@ -1,6 +1,3 @@
-'use client';
-
-import React from 'react';
 import { HeroSection } from '@/components/home/HeroSection';
 import { AmenitiesStrip } from '@/components/home/AmenitiesStrip';
 import { FeaturedProperties } from '@/components/home/FeaturedProperties';

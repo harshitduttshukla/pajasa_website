@@ -5,7 +5,7 @@
 export const PUNE_LANDING_HTML = `
 <section id="home" class="relative overflow-hidden">
     <div class="relative w-full sm:min-h-[540px] lg:min-h-[600px]">
-      <img src="/images/hero-service-apartment.jpg" fetchpriority="high"
+      <img src="/images/hero-service-apartment.webp" fetchpriority="high" width="1280" height="720"
         alt="Premium furnished service apartment living room in Pune"
         class="absolute inset-0 w-full h-full object-cover object-center" />
       <div class="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-[#0d2b4e]/90 via-[#0d2b4e]/60 to-[#0d2b4e]/30 sm:from-[#0d2b4e] sm:via-[#0d2b4e]/80 sm:to-transparent lg:via-[#0d2b4e]/60 pointer-events-none"></div>
