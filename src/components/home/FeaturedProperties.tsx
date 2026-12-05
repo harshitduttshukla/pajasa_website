@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Building2, AlertCircle } from 'lucide-react';
@@ -11,11 +11,27 @@ import { fetchProperties, transformBackendProperty } from '@/lib/api';
 const BADGES = ['POPULAR', 'BEST VALUE', 'PREMIUM', 'LUXURY'];
 
 export function FeaturedProperties() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
   const [properties, setProperties] = useState<Property[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const element = sectionRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setInView(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '300px' });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     let isMounted = true;
     async function loadProperties() {
       try {
@@ -40,7 +56,7 @@ export function FeaturedProperties() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [inView]);
 
   // One property per city/location
   const featuredList = properties
@@ -48,7 +64,7 @@ export function FeaturedProperties() {
     .slice(0, 3);
 
   return (
-    <section className="py-16 sm:py-20 bg-[#FAFAF8] relative">
+    <section ref={sectionRef} className="py-16 sm:py-20 bg-[#FAFAF8] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
