@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import { HeroSection } from '@/components/home/HeroSection';
 import { AmenitiesStrip } from '@/components/home/AmenitiesStrip';
 import { FeaturedProperties } from '@/components/home/FeaturedProperties';
@@ -12,6 +13,12 @@ import { FaqSection } from '@/components/home/FaqSection';
 import { SeoArticles } from '@/components/home/SeoArticles';
 
 export default function HomePage() {
+  preload('/images/hero-service-apartment-mobile.webp', {
+    as: 'image',
+    fetchPriority: 'high',
+    imageSrcSet: '/images/hero-service-apartment-mobile.webp 828w, /images/hero-service-apartment.webp 1280w',
+    imageSizes: '100vw',
+  });
   return (
     <div className="flex flex-col min-h-screen bg-[#FAFAF8] overflow-x-hidden">
       <HeroSection />
