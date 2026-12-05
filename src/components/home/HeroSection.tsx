@@ -11,6 +11,8 @@ export function HeroSection() {
       <div className="relative w-full sm:min-h-[540px] lg:min-h-[600px] overflow-hidden">
           <img
             src="/images/hero-service-apartment.webp"
+            srcSet="/images/hero-service-apartment-mobile.webp 640w, /images/hero-service-apartment.webp 1280w"
+            sizes="100vw"
             alt="Premium service apartment living room with city view"
             width={1280}
             height={720}

@@ -284,7 +284,7 @@ export function Footer() {
             const isActive = t.key === tab;
             const rows = t.groups;
             return (
-              <nav
+              <div
                 key={t.key}
                 id={`panel-${t.key}`}
                 role="tabpanel"
@@ -340,7 +340,7 @@ export function Footer() {
                     })}
                   </ul>
                 }
-              </nav>
+              </div>
             );
           })}
         </div>
