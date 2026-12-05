@@ -49,10 +49,10 @@ export function Header({ onOpenBookingModal }: HeaderProps) {
           {/* Logo Left */}
           <Link href="/" className="flex items-center gap-3 focus-visible:ring-2 focus-visible:ring-[#F59A16] rounded-lg shrink-0">
             <img
-              src="https://dcdza1qr0mu11.cloudfront.net/uploads/wp/2024/11/pajasa_apartments.webp.webp"
+              src="/images/logo-80.webp"
               alt="PAJASA Service Apartments"
-              width={100}
-              height={100}
+              width={51}
+              height={80}
               className="h-9 sm:h-10 w-auto object-contain"
             />
           </Link>

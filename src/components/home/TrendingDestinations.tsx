@@ -50,7 +50,11 @@ export function TrendingDestinations() {
 
               <div className="relative h-56 overflow-hidden">
                 <img loading="lazy" decoding="async"
-                  src={city.image}
+                  src={`/images/cities/${city.slug}-700.webp`}
+                  srcSet={`/images/cities/${city.slug}-400.webp 400w, /images/cities/${city.slug}-700.webp 700w`}
+                  sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                  width={700}
+                  height={551}
                   alt={city.name}
                   className="w-full h-full object-cover img-zoom"
                 />
