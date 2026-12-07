@@ -349,7 +349,7 @@ export function Footer() {
       {/* ============ 2. Corporate identity + direct desk ============ */}
       <div className="bg-[#121212] py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[4fr_2.15fr_5.85fr] gap-x-9 lg:gap-x-11 gap-y-10 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[3.8fr_2.1fr_6.1fr] gap-x-9 lg:gap-x-11 gap-y-10 items-start">
             {/* Column 1: Brand + socials */}
             <div>
               <Link href="/" aria-label="PAJASA Stay Solutions home" className="inline-block">
@@ -415,7 +415,7 @@ export function Footer() {
               >
                 Contact PAJASA
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-[1.05fr_1fr] gap-x-8 gap-y-6 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-[1.15fr_0.95fr] gap-x-8 gap-y-6 items-start">
                 {/* Corporate locations */}
                 <div>
                   <h3 className="font-display text-[11px] font-semibold uppercase tracking-[0.07em] text-[#9CA3AF] mb-3.5">
@@ -425,17 +425,20 @@ export function Footer() {
                     <p>
                       <strong className="text-[13px] font-semibold text-[#E4E4E7]">Mumbai HQ:</strong> PAJASA Stay
                       Solutions Pvt. Ltd., HD 183, C20, WeWork Enam Sambhav, G Block Road,
-                      Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, 400051
+                      Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, 400051<br />
+                      GSTIN: 27AAHCP7561R1ZH
                     </p>
                     <p>
                       <strong className="text-[13px] font-semibold text-[#E4E4E7]">Hyderabad Hub:</strong> 3rd Floor,
                       1-60/8, Co-Working Spaces, KNR Square Building, Gachibowli,
-                      Serilingampally, Hyderabad, Telangana, 500023
+                      Serilingampally, Hyderabad, Telangana, 500023<br />
+                      GSTIN: 36AAHCP7561R1ZI
                     </p>
                     <p>
                       <strong className="text-[13px] font-semibold text-[#E4E4E7]">Gurugram Office:</strong> 5th Floor,
                       DLF Two Horizon Centre, WeWork Two Horizon Centre, Golf Course Road,
-                      Sector 43, Gurugram, Haryana, 122002
+                      Sector 43, Gurugram, Haryana, 122002<br />
+                      GSTIN: 06AAHCP7561R1ZL
                     </p>
                   </address>
                 </div>
