@@ -1,7 +1,6 @@
 import { preload } from 'react-dom';
 import { HeroSection } from '@/components/home/HeroSection';
 import { AmenitiesStrip } from '@/components/home/AmenitiesStrip';
-import { FeaturedProperties } from '@/components/home/FeaturedProperties';
 import { WhyChooseAndCalc } from '@/components/home/WhyChooseAndCalc';
 import { TrendingDestinations } from '@/components/home/TrendingDestinations';
 import { ExploreTopCities } from '@/components/home/ExploreTopCities';
@@ -25,7 +24,6 @@ export default function HomePage() {
       <WhyEnterprisesChooseUs />
       <TrendingDestinations />
       <ExploreTopCities />
-      <FeaturedProperties />
       <WhyChooseAndCalc />
       <AmenitiesStrip />
       <ClientLogos />
