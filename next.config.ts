@@ -68,7 +68,9 @@ const nextConfig: NextConfig = {
     return [{ source: '/properties', destination: '/', permanent: true }];
   },
   images: {
-    unoptimized: true,
+    unoptimized: false,
+    deviceSizes: [640, 828, 1080, 1600],
+    imageSizes: [384],
     remotePatterns,
   },
 };

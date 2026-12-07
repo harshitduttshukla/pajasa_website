@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { LocationListing } from '@/components/property/LocationListing';
 import { PropertyDetail } from '@/components/property/PropertyDetail';
@@ -6,6 +7,7 @@ import { PER_PAGE } from '@/components/property/CityContent';
 import { fetchCityByUri, fetchProperties, fetchPropertyByUri, transformBackendProperty } from '@/lib/api';
 import { SourceCanonical, sourceMetadata } from '@/lib/seo';
 import { CityLanding } from '@/components/city/CityLanding';
+import { CityLandingHero } from '@/components/city/CityLandingHero';
 import { buildCityLandingHtml } from '@/components/city/cityLandingData';
 import { MUMBAI_LANDING_HTML } from '@/components/city/mumbaiLandingHtml';
 import { PUNE_LANDING_HTML } from '@/components/city/puneLandingHtml';
@@ -20,6 +22,29 @@ const CUSTOM_CITY_LANDINGS: Record<string, { name: string; html: string }> = {
   'in/mumbai': { name: 'Mumbai', html: MUMBAI_LANDING_HTML },
   'in/pune': { name: 'Pune', html: PUNE_LANDING_HTML },
 };
+
+function ListingLoading() {
+  return (
+    <div className="bg-slate-50 px-4 py-14" aria-label="Loading properties">
+      <div className="max-w-7xl mx-auto grid gap-6 md:grid-cols-3">
+        {[1, 2, 3].map((item) => <div key={item} className="h-72 rounded-2xl bg-slate-200 animate-pulse" />)}
+      </div>
+    </div>
+  );
+}
+
+async function CustomCityListings({ cityId, city, template, page, basePath }: {
+  cityId: number;
+  city: string;
+  template: string;
+  page: number;
+  basePath: string;
+}) {
+  const res = await fetchProperties({ city_id: cityId, page, limit: PER_PAGE, sort_by: 'source_order', include_children: true, revalidateSeconds: 60 });
+  if (page > Math.max(1, Math.ceil(res.total / PER_PAGE))) notFound();
+  const content = template.replace(/^\s*<section id="home"[\s\S]*?<\/section>/, '');
+  return <CityLanding html={buildCityLandingHtml(content, city, res.items, page, basePath, cityId, res.total, true)} />;
+}
 
 interface LocationPageProps {
   params: Promise<{
@@ -74,19 +99,22 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
 
   if (r.kind === 'city') {
     const landing = CUSTOM_CITY_LANDINGS[r.uri];
-    const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true, revalidateSeconds: 60 });
     if (landing) {
-      if (r.page > Math.max(1, Math.ceil(res.items.length / PER_PAGE))) notFound();
+      if (r.page > Math.max(1, Math.ceil(r.city.count / PER_PAGE))) notFound();
       // Yoast: paginated archives canonicalise to themselves
       const landingCanonical = r.page > 1 && r.city.seo?.source_url ? `${r.city.seo.source_url}page/${r.page}/` : undefined;
       const basePath = `/${r.city.custom_uri || r.uri}/`.replace(/\/+/g, '/');
       return (
         <>
           <SourceCanonical seo={r.city.seo} href={landingCanonical} />
-          <CityLanding html={buildCityLandingHtml(landing.html, landing.name, res.items, r.page, basePath)} />
+          <CityLandingHero city={landing.name} />
+          <Suspense fallback={<ListingLoading />}>
+            <CustomCityListings cityId={r.city.id} city={landing.name} template={landing.html} page={r.page} basePath={basePath} />
+          </Suspense>
         </>
       );
     }
+    const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true, revalidateSeconds: 60 });
     const properties = res.items.map(transformBackendProperty);
     if (r.page > Math.max(1, Math.ceil(properties.length / PER_PAGE))) notFound();
     // Yoast: paginated archives canonicalise to themselves

@@ -2,6 +2,7 @@
 // property cards, the "Search by area" options, the apartment-type checkboxes
 // and the "Showing N Properties" count. Card markup follows the approved design.
 import type { BackendProperty } from '@/lib/api';
+import { getImageProps } from 'next/image';
 import { getImageUrl, transformBackendProperty } from '@/lib/api';
 import { PER_PAGE } from '@/components/property/CityContent';
 import { cityPagerHtml } from '@/components/city/cityPager';
@@ -90,14 +91,8 @@ function linkOfficePills(template: string, city: string): string {
   return template.slice(0, start) + section + template.slice(end);
 }
 
-/** Area label: the listing's neighbourhood (minus a trailing city name), else the area part of its URL. */
-export function buildCityLandingHtml(
-  template: string,
-  city: string,
-  items: BackendProperty[],
-  page = 1,
-  basePath = '/',
-): string {
+/** Render only the requested page on initial load; filters can request all cards later. */
+export function renderCityCards(items: BackendProperty[], city: string, page?: number): string {
   // Group spelling variants ("Kalyani Nagar" / "Kalyaninagar") under the most common label
   const raw = items.map((p) => propertyArea(p, city));
   const key = (a: string) => a.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -109,28 +104,38 @@ export function buildCityLandingHtml(
   });
   const label = (a: string) => [...counts.get(key(a))!.entries()].sort((x, y) => y[1] - x[1])[0][0];
 
-  // Only the current page's cards are visible; the rest stay in the page for the filters
-  const onPage = (i: number) => i >= (page - 1) * PER_PAGE && i < page * PER_PAGE;
-  const totalPages = Math.ceil(items.length / PER_PAGE);
+  // Filter the initial HTML down to the visible page.
+  const onPage = (i: number) => page === undefined || (i >= (page - 1) * PER_PAGE && i < page * PER_PAGE);
 
-  const cards = items.map((bp, i) => {
+  const cards = items.flatMap((bp, i) => {
+    if (!onPage(i)) return [];
     const p = transformBackendProperty(bp);
     const area = label(raw[i]);
     const linkedArea = areaSlug(area) === areaSlug(city)
       ? esc(area)
       : `<a href="${esc(areaPath(city.toLowerCase(), area))}" class="hover:underline">${esc(area)}</a>`;
     const href = esc(p.href || `/properties/${p.slug}`);
-    const img = esc(getImageUrl(p.images?.[0]));
     const alt = esc(p.imageAlts?.[p.images?.[0]] ?? p.title);
+    const imageProps = getImageProps({
+      src: getImageUrl(p.images?.[0]),
+      alt,
+      width: 640,
+      height: 400,
+      sizes: '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw',
+      loading: 'lazy',
+    }).props;
+    const img = esc(imageProps.src);
+    const srcSet = esc(imageProps.srcSet || '');
+    const sizes = esc(imageProps.sizes || '');
     const title = esc(p.title);
     const price = p.pricePerNight
       ? `<span class="font-display font-extrabold text-xl text-[#3F3F3F]">${esc(formatCurrency(p.pricePerNight))}</span><span class="text-xs font-medium text-slate-500"> / per night</span>`
       : `<span class="font-display font-bold text-base text-[#3F3F3F]">Price on request</span>`;
-    return `
-            <article data-area="${esc(area)}" data-type="${esc(apartmentTypeBucket(p))}" class="property-card ${onPage(i) ? '' : 'hidden '}bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+    return [`
+            <article data-area="${esc(area)}" data-type="${esc(apartmentTypeBucket(p))}" class="property-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
               <div>
                 <a href="${href}" class="block relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-[#EFECE4] to-[#E8E8E8]">
-                  <img src="${img}" loading="lazy" decoding="async" alt="${alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src="${img}" srcset="${srcSet}" sizes="${sizes}" width="640" height="400" loading="lazy" decoding="async" alt="${alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div class="absolute top-3 left-3 flex items-center gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-[#F59A16] text-[#1f1f1f] text-xs font-bold">${esc(apartmentType(p))}</span>
                   </div>
@@ -152,24 +157,40 @@ export function buildCityLandingHtml(
                 <span class="flex items-center justify-center gap-1.5 whitespace-nowrap px-2">${icon(BATH)}${plural(p.bathrooms || 1, 'Bath')}</span>
                 <span class="flex items-center justify-center gap-1.5 whitespace-nowrap pl-2">${icon(USERS)}${plural(p.maxGuests || 2, 'Guest')}</span>
               </div>
-            </article>`;
+            </article>`];
   });
 
+  return cards.join('\n');
+}
+
+/** Area label: the listing's neighbourhood (minus a trailing city name), else the area part of its URL. */
+export function buildCityLandingHtml(
+  template: string,
+  city: string,
+  items: BackendProperty[],
+  page = 1,
+  basePath = '/',
+  cityId?: number,
+  totalCount = items.length,
+  itemsArePage = false,
+): string {
+  const cards = renderCityCards(items, city, itemsArePage ? undefined : page);
+  const totalPages = Math.ceil(totalCount / PER_PAGE);
+
   const areas = propertyAreas(items, city);
-  const types = new Set(items.map((bp) => apartmentTypeBucket(transformBackendProperty(bp))));
-  const typeBoxes = APARTMENT_TYPES.filter((t) => types.has(t)).map(
+  const typeBoxes = APARTMENT_TYPES.map(
     (t) => `
                 <label class="flex items-center gap-2.5 cursor-pointer hover:text-[#3F3F3F]">
                   <input type="checkbox" value="${esc(t)}" class="apt-type-checkbox w-4 h-4 rounded border-slate-300 text-[#F59A16] focus:ring-[#F59A16]" />
                   <span>${esc(t)}</span>
                 </label>`,
   );
-  const n = items.length;
+  const n = totalCount;
 
   return linkOfficePills(linkAreaCardHeadings(linkAreaPills(template, city), city), city)
     .replace(
       '<!--CITY_CARDS-->',
-      cards.join('\n') + `\n          </div>\n          <div id="cityPagination" data-base="${esc(basePath)}" data-page="${page}" class="mt-8">${cityPagerHtml(basePath, page, totalPages)}`,
+      cards + `\n          </div>\n          <div id="cityPagination" data-base="${esc(basePath)}" data-page="${page}" data-total="${n}" data-city-id="${cityId ?? ''}" class="mt-8">${cityPagerHtml(basePath, page, totalPages)}`,
     )
     .replaceAll('<!--CITY_AREAS-->', areas.map((a) => `\n                <option value="${esc(a)}">${esc(a)}</option>`).join(''))
     .replace('<!--CITY_TYPES-->', typeBoxes.join('') + '\n              ')

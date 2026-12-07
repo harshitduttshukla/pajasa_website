@@ -1,12 +1,11 @@
 'use client';
 
-import { memo, useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { memo, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { SearchCard } from '@/components/home/SearchCard';
 import { PER_PAGE } from '@/components/property/CityContent';
 import { cityPagerHtml } from '@/components/city/cityPager';
 import { areaPath } from '@/lib/areaLinks';
+import type { BackendProperty } from '@/lib/api';
 
 type W = Window & Record<string, unknown>;
 
@@ -14,12 +13,11 @@ type W = Window & Record<string, unknown>;
 // (filters, FAQ accordion, enquiry modal) exactly as the original page did.
 const norm = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 
-// Kept in its own memoised component so CityLanding's state updates never re-apply the HTML
-// (re-applying it would replace #heroSearchMount and orphan the search card portal).
+// Keep the listing HTML stable while its filters update individual cards.
 const LandingHtml = memo(function LandingHtml({ html }: { html: string }) {
   return (
     <div
-      className="city-landing pt-20 bg-slate-50 text-slate-800 antialiased"
+      className="city-landing bg-slate-50 text-slate-800 antialiased"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
@@ -28,27 +26,6 @@ const LandingHtml = memo(function LandingHtml({ html }: { html: string }) {
 export function CityLanding({ html }: { html: string }) {
   const router = useRouter();
   const queryString = useSearchParams().toString();
-  const [hero, setHero] = useState<{ el: HTMLElement; city: string; areas: string[] } | null>(null);
-
-  // Hero search card: city pre-selected, areas from this page's listings.
-  // The landing HTML can be swapped for a fresh copy after hydration, which would leave
-  // the card attached to a detached node, so re-attach whenever the mount point changes.
-  useEffect(() => {
-    let current: HTMLElement | null = null;
-    const attach = () => {
-      const el = document.getElementById('heroSearchMount');
-      if (!el || el === current) return;
-      current = el;
-      const sel = document.getElementById('areaFilter') as HTMLSelectElement | null;
-      const areas = sel ? Array.from(sel.options).map((o) => o.value).filter((v) => v !== 'ALL') : [];
-      setHero({ el, city: el.dataset.city || '', areas });
-    };
-    attach();
-    const obs = new MutationObserver(attach);
-    obs.observe(document.body, { childList: true, subtree: true });
-    return () => obs.disconnect();
-  }, [html]);
-
   useEffect(() => {
     const $ = (id: string) => document.getElementById(id);
     const areaFilter = $('areaFilter') as HTMLSelectElement | null;
@@ -57,7 +34,7 @@ export function CityLanding({ html }: { html: string }) {
     const grid = $('propertyGrid');
     const badge = $('propertyCountBadge');
     const empty = $('emptyState');
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.property-card'));
+    let cards = Array.from(document.querySelectorAll<HTMLElement>('.property-card'));
     const modal = $('enquireModal');
     const modalTitle = $('modalTitle');
     const summary = $('modalPropertySummary');
@@ -68,22 +45,64 @@ export function CityLanding({ html }: { html: string }) {
     const pager = $('cityPagination');
     const basePath = pager?.dataset.base || '/';
     const routePage = Number(pager?.dataset.page) || 1;
+    const totalCount = Number(pager?.dataset.total) || cards.length;
+    const cityId = Number(pager?.dataset.cityId);
+    const cityName = (basePath.split('/')[2] || '').replace(/^./, (letter) => letter.toUpperCase());
     let filtered = false;
+    let allCardsLoaded = false;
+    let loadPromise: Promise<void> | null = null;
+    let filterRequest = 0;
+
+    const ensureAllCards = () => {
+      if (allCardsLoaded || !cityId) return Promise.resolve();
+      loadPromise ??= Promise.all([
+        fetch(`/api/location-data?city_id=${cityId}&view=cards`).then(async (response) => {
+          if (!response.ok) throw new Error('Failed to load location properties');
+          return response.json() as Promise<{ items: BackendProperty[]; total: number }>;
+        }),
+        import('@/components/city/cityLandingData'),
+        import('@/lib/propertyAreas'),
+      ]).then(([result, { renderCityCards }, { propertyAreas }]) => {
+        grid.innerHTML = renderCityCards(result.items, cityName);
+        cards = Array.from(grid.querySelectorAll<HTMLElement>('.property-card'));
+        const existingAreas = new Set(Array.from(areaFilter.options, (option) => option.value));
+        for (const area of propertyAreas(result.items, cityName)) {
+          if (!existingAreas.has(area)) areaFilter.add(new Option(area, area));
+        }
+        allCardsLoaded = true;
+      }).catch((error) => {
+        loadPromise = null;
+        throw error;
+      });
+      return loadPromise;
+    };
 
     // Show one page of the matching cards and redraw the page links
-    const applyFilters = (page?: number) => {
+    const applyFilters = async (page?: number) => {
+      const request = ++filterRequest;
       const area = areaFilter.value;
       const types = typeBoxes.filter((c) => c.checked).map((c) => c.value);
       filtered = area !== 'ALL' || types.length > 0;
+      if (filtered && !allCardsLoaded) {
+        try {
+          await ensureAllCards();
+        } catch {
+          badge.textContent = 'Unable to load filtered properties. Please try again.';
+          return;
+        }
+        if (request !== filterRequest) return;
+      }
       const matches = cards.filter(
         (card) =>
           (area === 'ALL' || card.dataset.area === area) &&
           (types.length === 0 || types.includes(card.dataset.type || '')),
       );
-      const n = matches.length;
+      const n = filtered ? matches.length : totalCount;
       const totalPages = Math.max(1, Math.ceil(n / PER_PAGE));
       const current = Math.min(page ?? (filtered ? 1 : routePage), totalPages);
-      const shown = new Set(matches.slice((current - 1) * PER_PAGE, current * PER_PAGE));
+      const shown = new Set(!filtered && !allCardsLoaded
+        ? matches
+        : matches.slice((current - 1) * PER_PAGE, current * PER_PAGE));
       cards.forEach((card) => card.classList.toggle('hidden', !shown.has(card)));
       badge.textContent = `Showing ${n} ${n === 1 ? 'Property' : 'Properties'}`;
       grid.classList.toggle('hidden', n === 0);
@@ -113,14 +132,16 @@ export function CityLanding({ html }: { html: string }) {
 
     const w = window as unknown as W;
     const globals: Record<string, unknown> = {
-      quickFilterArea: (a: string, scroll = false) => {
+      quickFilterArea: async (a: string, scroll = false) => {
+        await ensureAllCards().catch(() => undefined);
         areaFilter.value = a;
         applyFilters();
         if (scroll) document.getElementById('properties-section')?.scrollIntoView({ behavior: 'smooth' });
       },
       resetAllFilters,
       // Hero search: area + apartment type, then jump to the listings
-      heroSearch: (area: string, type: string, scroll = true) => {
+      heroSearch: async (area: string, type: string, scroll = true) => {
+        if (area) await ensureAllCards().catch(() => undefined);
         const opt = Array.from(areaFilter.options).find((o) => o.value !== 'ALL' && norm(o.value) === norm(area));
         areaFilter.value = opt ? opt.value : 'ALL';
         typeBoxes.forEach((c) => (c.checked = !!type && c.value === type));
@@ -188,17 +209,5 @@ export function CityLanding({ html }: { html: string }) {
     };
   }, [html, queryString, router]);
 
-  return (
-    <>
-      <LandingHtml html={html} />
-      {hero &&
-        createPortal(
-          <SearchCard
-            city={hero.city}
-            areas={hero.areas}
-          />,
-          hero.el,
-        )}
-    </>
-  );
+  return <LandingHtml html={html} />;
 }

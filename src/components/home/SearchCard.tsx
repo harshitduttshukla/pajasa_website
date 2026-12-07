@@ -4,8 +4,6 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BedDouble, Building2, Check, MapPin, Search, X } from 'lucide-react';
 import { CITIES_DATA } from '@/data/mockData';
-import { fetchCityByUri, fetchProperties } from '@/lib/api';
-import { propertyAreas } from '@/lib/propertyAreas';
 import { areaPath } from '@/lib/areaLinks';
 
 type Option = { value: string; label: string };
@@ -19,6 +17,7 @@ export function SearchableDropdown({
   onChange,
   disabled,
   loading,
+  onFocus,
 }: {
   label: string;
   placeholder: string;
@@ -28,6 +27,7 @@ export function SearchableDropdown({
   onChange: (v: string) => void;
   disabled?: boolean;
   loading?: boolean;
+  onFocus?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -76,7 +76,7 @@ export function SearchableDropdown({
           disabled={disabled}
           value={open ? query : selected ? selected.label : ''}
           placeholder={open ? searchPlaceholder : placeholder}
-          onFocus={() => setOpen(true)}
+          onFocus={() => { setOpen(true); onFocus?.(); }}
           onClick={() => setOpen(true)}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -179,19 +179,23 @@ export function SearchCard({
   const [aptType, setAptType] = useState('');
   const [cityAreas, setCityAreas] = useState<string[]>([]);
   const [areasLoading, setAreasLoading] = useState(false);
+  const [loadAreas, setLoadAreas] = useState(false);
 
   useEffect(() => {
-    if (!citySlug || (citySlug === city && areas)) return;
+    if (!loadAreas || !citySlug || (citySlug === city && areas)) return;
     let cancelled = false;
-    fetchCityByUri(`in/${citySlug}`)
-      .then((backendCity) => backendCity ? fetchProperties({ city_id: backendCity.id, limit: 1000, include_children: true }) : null)
+    fetch(`/api/location-data?city=${encodeURIComponent(citySlug)}&view=areas`)
+      .then((response) => {
+        if (!response.ok) throw new Error('Failed to load areas');
+        return response.json() as Promise<{ areas: string[] }>;
+      })
       .then((result) => {
-        if (!cancelled) setCityAreas(result ? propertyAreas(result.items, CITIES_DATA.find((c) => c.slug === citySlug)?.name || citySlug) : []);
+        if (!cancelled) setCityAreas(result.areas);
       })
       .catch(() => { if (!cancelled) setCityAreas([]); })
       .finally(() => { if (!cancelled) setAreasLoading(false); });
     return () => { cancelled = true; };
-  }, [citySlug, city, areas]);
+  }, [citySlug, city, areas, loadAreas]);
 
   const localities = citySlug === city && areas ? areas : cityAreas;
 
@@ -221,7 +225,8 @@ export function SearchCard({
             setCitySlug(v);
             setLocation('');
             setCityAreas([]);
-            setAreasLoading(Boolean(v && !(v === city && areas)));
+            setLoadAreas(false);
+            setAreasLoading(false);
           }}
         />
       </div>
@@ -237,6 +242,12 @@ export function SearchCard({
           onChange={setLocation}
           disabled={!citySlug}
           loading={areasLoading}
+          onFocus={() => {
+            if (citySlug && !cityAreas.length && !(citySlug === city && areas)) {
+              setAreasLoading(true);
+              setLoadAreas(true);
+            }
+          }}
         />
       </div>
 
