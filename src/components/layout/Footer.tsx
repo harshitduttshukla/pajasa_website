@@ -424,15 +424,18 @@ export function Footer() {
                   <address className="not-italic text-[12.5px] leading-relaxed text-[#9CA3AF] space-y-3.5">
                     <p>
                       <strong className="text-[13px] font-semibold text-[#E4E4E7]">Mumbai HQ:</strong> PAJASA Stay
-                      Solutions Pvt. Ltd., Mumbai, Maharashtra, India
+                      Solutions Pvt. Ltd., HD 183, C20, WeWork Enam Sambhav, G Block Road,
+                      Bandra Kurla Complex, Bandra East, Mumbai, Maharashtra, 400051
                     </p>
                     <p>
-                      <strong className="text-[13px] font-semibold text-[#E4E4E7]">Hyderabad Hub:</strong> Kondapur &amp;
-                      Hitech City Corridor, Hyderabad
+                      <strong className="text-[13px] font-semibold text-[#E4E4E7]">Hyderabad Hub:</strong> 3rd Floor,
+                      1-60/8, Co-Working Spaces, KNR Square Building, Gachibowli,
+                      Serilingampally, Hyderabad, Telangana, 500023
                     </p>
                     <p>
-                      <strong className="text-[13px] font-semibold text-[#E4E4E7]">Gurugram Office:</strong> DLF Cyber
-                      City &amp; Golf Course Road, Gurugram
+                      <strong className="text-[13px] font-semibold text-[#E4E4E7]">Gurugram Office:</strong> 5th Floor,
+                      DLF Two Horizon Centre, WeWork Two Horizon Centre, Golf Course Road,
+                      Sector 43, Gurugram, Haryana, 122002
                     </p>
                   </address>
                 </div>
