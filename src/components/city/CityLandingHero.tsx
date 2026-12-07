@@ -1,19 +1,28 @@
 import { SearchCard } from '@/components/home/SearchCard';
 
-export function CityLandingHero({ city }: { city: string }) {
+export function CityLandingHero({ city, area, citySlug, areaHref, countryCode = 'in' }: {
+  city: string;
+  area?: string;
+  citySlug?: string;
+  areaHref?: string;
+  countryCode?: string;
+}) {
+  const location = area
+    ? (area.toLowerCase().includes(city.toLowerCase()) ? area : `${area}, ${city}`)
+    : city;
   return (
     <section className="city-landing pt-20 bg-[#1E1B4B] text-white">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[540px] lg:min-h-[600px] px-4 sm:px-10 lg:px-8 py-8 sm:py-16">
         <div className="max-w-xl space-y-3 sm:space-y-5">
           <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
-            <span className="text-[#F59A16]">PREMIUM</span> Service Apartments in <span className="text-[#F59A16]">{city}</span>
+            <span className="text-[#F59A16]">PREMIUM</span> Service Apartments in <span className="text-[#F59A16]">{location}</span>
           </h1>
           <p className="text-sm sm:text-lg text-white/90 font-medium leading-relaxed">
-            {`Fully Furnished Service Apartments in ${city} for Business Stays, Relocations & Extended Stays.`}
+            {`Fully Furnished Service Apartments in ${location} for Business Stays, Relocations & Extended Stays.`}
           </p>
         </div>
         <div className="w-full sm:max-w-sm lg:w-[380px] shrink-0 mx-auto lg:mx-0">
-          <SearchCard city={city.toLowerCase()} />
+          <SearchCard city={citySlug || city.toLowerCase().replace(/\s+/g, '-')} cityLabel={city} countryCode={countryCode} initialArea={area} initialAreaHref={areaHref} />
         </div>
       </div>
     </section>

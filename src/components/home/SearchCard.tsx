@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BedDouble, Building2, Check, MapPin, Search, X } from 'lucide-react';
 import { CITIES_DATA } from '@/data/mockData';
-import { areaPath } from '@/lib/areaLinks';
+import { areaPath, areaSlug } from '@/lib/areaLinks';
 
 type Option = { value: string; label: string };
 
@@ -169,13 +169,22 @@ function FieldLabel({ icon: Icon, children }: { icon: React.ElementType; childre
 export function SearchCard({
   city = '',
   areas,
+  initialArea = '',
+  initialAreaHref,
+  cityLabel,
+  countryCode = 'in',
 }: {
   city?: string;
   areas?: string[];
+  initialArea?: string;
+  initialAreaHref?: string;
+  cityLabel?: string;
+  countryCode?: string;
 }) {
   const router = useRouter();
   const [citySlug, setCitySlug] = useState(city);
-  const [location, setLocation] = useState('');
+  const [selectedCountryCode, setSelectedCountryCode] = useState(countryCode);
+  const [location, setLocation] = useState(initialArea);
   const [aptType, setAptType] = useState('');
   const [cityAreas, setCityAreas] = useState<string[]>([]);
   const [areasLoading, setAreasLoading] = useState(false);
@@ -184,7 +193,7 @@ export function SearchCard({
   useEffect(() => {
     if (!loadAreas || !citySlug || (citySlug === city && areas)) return;
     let cancelled = false;
-    fetch(`/api/location-data?city=${encodeURIComponent(citySlug)}&view=areas`)
+    fetch(`/api/location-data?country=${encodeURIComponent(selectedCountryCode)}&city=${encodeURIComponent(citySlug)}&view=areas`)
       .then((response) => {
         if (!response.ok) throw new Error('Failed to load areas');
         return response.json() as Promise<{ areas: string[] }>;
@@ -195,9 +204,11 @@ export function SearchCard({
       .catch(() => { if (!cancelled) setCityAreas([]); })
       .finally(() => { if (!cancelled) setAreasLoading(false); });
     return () => { cancelled = true; };
-  }, [citySlug, city, areas, loadAreas]);
+  }, [citySlug, selectedCountryCode, city, areas, loadAreas]);
 
-  const localities = citySlug === city && areas ? areas : cityAreas;
+  const localities = citySlug === city && areas
+    ? areas
+    : cityAreas.length ? cityAreas : citySlug === city && initialArea ? [initialArea] : [];
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -205,7 +216,11 @@ export function SearchCard({
     const q = new URLSearchParams();
     if (aptType) q.set('type', aptType);
     const qs = q.toString() ? `?${q}` : '';
-    router.push(`${location ? areaPath(citySlug, location) : `/in/${citySlug}/`}${qs}`);
+    const target = location
+      ? (citySlug === city && location === initialArea && initialAreaHref)
+        || (selectedCountryCode === 'in' ? areaPath(citySlug, location) : `/${selectedCountryCode}/${citySlug}/${areaSlug(location)}/`)
+      : `/${selectedCountryCode}/${citySlug}/`;
+    router.push(`${target}${qs}`);
   };
 
   return (
@@ -220,9 +235,15 @@ export function SearchCard({
           placeholder="Search city"
           searchPlaceholder="Type a city name"
           value={citySlug}
-          options={CITIES_DATA.map((c) => ({ value: c.slug, label: c.name }))}
+          options={[
+            ...CITIES_DATA.map((c) => ({ value: c.slug, label: c.name })),
+            ...(citySlug && cityLabel && !CITIES_DATA.some((c) => c.slug === citySlug)
+              ? [{ value: citySlug, label: cityLabel }]
+              : []),
+          ]}
           onChange={(v) => {
             setCitySlug(v);
+            setSelectedCountryCode(v === city ? countryCode : 'in');
             setLocation('');
             setCityAreas([]);
             setLoadAreas(false);

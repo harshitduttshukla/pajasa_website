@@ -23,9 +23,10 @@ interface LocationListingProps {
   page?: number;
   initialType?: string;
   fallbackArea?: boolean;
+  heroProvided?: boolean;
 }
 
-export function LocationListing({ countryCode: rawCountryCode, slug, city, initialProperties, page = 1, initialType = '', fallbackArea = false }: LocationListingProps) {
+export function LocationListing({ countryCode: rawCountryCode, slug, city, initialProperties, page = 1, initialType = '', fallbackArea = false, heroProvided = false }: LocationListingProps) {
   const router = useRouter();
   const countryCode = rawCountryCode?.toLowerCase() || 'in';
   const slugArray = slug || [];
@@ -162,10 +163,10 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
   };
 
   return (
-    <div className={`pt-36 ${city ? '' : 'pb-20'} bg-[#FAFAF8] text-[#3F3F3F] min-h-screen`}>
+    <div className={`${heroProvided ? 'pt-12' : 'pt-36'} ${city ? '' : 'pb-20'} bg-[#FAFAF8] text-[#3F3F3F] min-h-screen`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Banner */}
-        {city ? (
+        {!heroProvided && (city ? (
           <div className="mb-8 rounded-2xl bg-[#1E1B4B] px-6 py-10 sm:px-10 sm:py-14">
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Luxury Service Apartments in {city.name}
@@ -184,7 +185,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
             Explore verified corporate housing and executive stays in {locationName}. Fully furnished residences with 24/7 caretaker, high-speed Wi-Fi, and GST tax credit invoices.
           </p>
         </div>
-        )}
+        ))}
 
         {/* Layout: Sidebar + Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

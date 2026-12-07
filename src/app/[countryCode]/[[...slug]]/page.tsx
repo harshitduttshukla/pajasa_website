@@ -119,9 +119,12 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
     if (r.page > Math.max(1, Math.ceil(properties.length / PER_PAGE))) notFound();
     // Yoast: paginated archives canonicalise to themselves
     const pagedCanonical = r.page > 1 && r.city.seo?.source_url ? `${r.city.seo.source_url}page/${r.page}/` : undefined;
+    const isArea = r.uri.split('/').length === 3;
+    const parentName = r.city.parent_name || r.uri.split('/')[1].replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
     return (
       <>
       <SourceCanonical seo={r.city.seo} href={pagedCanonical} />
+      {isArea && <CityLandingHero city={parentName} citySlug={r.uri.split('/')[1]} area={r.city.name} areaHref={`/${r.uri}/`} countryCode={r.countryCode} />}
       <LocationListing
         key={`${r.uri}:${selectedType}`}
         countryCode={r.countryCode}
@@ -130,6 +133,7 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
         initialProperties={properties}
         page={r.page}
         initialType={selectedType}
+        heroProvided={isArea}
       />
       </>
     );
@@ -145,16 +149,20 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
       const items = res.items.filter((item) => areaSlug(propertyArea(item, parent.name)) === r.parts[2]);
       if (r.page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
       return (
-        <LocationListing
-          key={`${r.uri}:${selectedType}`}
-          countryCode={r.countryCode}
-          slug={r.slug}
-          city={{ ...parent, name, custom_uri: r.parts.join('/'), description: '', seo: null }}
-          initialProperties={items.map(transformBackendProperty)}
-          page={r.page}
-          initialType={selectedType}
-          fallbackArea
-        />
+        <>
+          <CityLandingHero city={parent.name} citySlug={r.parts[1]} area={name} areaHref={`/${r.parts.join('/')}/`} countryCode={r.countryCode} />
+          <LocationListing
+            key={`${r.parts.join('/')}:${selectedType}`}
+            countryCode={r.countryCode}
+            slug={r.slug}
+            city={{ ...parent, name, custom_uri: r.parts.join('/'), description: '', seo: null }}
+            initialProperties={items.map(transformBackendProperty)}
+            page={r.page}
+            initialType={selectedType}
+            fallbackArea
+            heroProvided
+          />
+        </>
       );
     }
   }
