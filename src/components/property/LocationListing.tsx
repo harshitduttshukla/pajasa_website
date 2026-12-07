@@ -167,21 +167,21 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Banner */}
         {!heroProvided && (city ? (
-          <div className="mb-8 rounded-2xl bg-[#1E1B4B] px-6 py-10 sm:px-10 sm:py-14">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <div className="mb-8 rounded-2xl bg-[#F5F1E8] px-6 py-10 sm:px-10 sm:py-14">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#29264E] tracking-tight">
               Luxury Service Apartments in {city.name}
             </h1>
           </div>
         ) : (
-        <div className="mb-8 space-y-2 rounded-2xl bg-[#1E1B4B] px-6 py-10 sm:px-10 sm:py-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#F59A16] text-xs font-extrabold uppercase tracking-wider">
-            <MapPin className="w-4 h-4 text-[#F59A16]" />
+        <div className="mb-8 space-y-2 rounded-2xl bg-[#F5F1E8] px-6 py-10 sm:px-10 sm:py-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/60 border border-[#29264E]/10 text-[#9A4D00] text-xs font-extrabold uppercase tracking-wider">
+            <MapPin className="w-4 h-4 text-[#9A4D00]" />
             <span>PAJASA Location Directory</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-            Service Apartments in <span className="text-[#F59A16] capitalize">{locationName}</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#29264E] tracking-tight">
+            Service Apartments in <span className="text-[#9A4D00] capitalize">{locationName}</span>
           </h1>
-          <p className="text-xs sm:text-sm text-white/85 max-w-2xl font-normal">
+          <p className="text-xs sm:text-sm text-[#3F3F3F] max-w-2xl font-normal">
             Explore verified corporate housing and executive stays in {locationName}. Fully furnished residences with 24/7 caretaker, high-speed Wi-Fi, and GST tax credit invoices.
           </p>
         </div>
