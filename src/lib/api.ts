@@ -284,6 +284,7 @@ export async function fetchProperties(params?: {
   order?: string;
   include_children?: boolean;
   uri_prefix?: string;
+  revalidateSeconds?: number;
 }): Promise<PaginatedResponse<BackendProperty>> {
   const queryParams = new URLSearchParams();
   if (params?.page) queryParams.set('page', params.page.toString());
@@ -300,7 +301,9 @@ export async function fetchProperties(params?: {
 
   const baseUrl = getApiBaseUrl();
   const res = await fetch(`${baseUrl}/api/properties?${queryParams.toString()}`, {
-    cache: 'no-store',
+    ...(typeof window === 'undefined' && params?.revalidateSeconds
+      ? { next: { revalidate: params.revalidateSeconds } }
+      : { cache: 'no-store' as const }),
   });
 
   if (!res.ok) {
@@ -339,9 +342,11 @@ export async function fetchPropertyByUri(uri: string): Promise<BackendProperty |
 
 // ---------------- CITY API ----------------
 
-export async function fetchCityByUri(uri: string): Promise<BackendCity | null> {
+export async function fetchCityByUri(uri: string, revalidateSeconds?: number): Promise<BackendCity | null> {
   const res = await fetch(`${getApiBaseUrl()}/api/cities/uri?path=${encodeURIComponent(uri)}`, {
-    cache: 'no-store',
+    ...(typeof window === 'undefined' && revalidateSeconds
+      ? { next: { revalidate: revalidateSeconds } }
+      : { cache: 'no-store' as const }),
   });
   return res.ok ? res.json() : null;
 }

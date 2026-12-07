@@ -3,12 +3,8 @@
 // minus its own header and footer, recoloured to the PAJASA light theme.
 // Behaviour (filters, FAQ, enquiry pop-up) lives in CityLanding.tsx.
 export const PUNE_LANDING_HTML = `
-<section id="home" class="relative overflow-hidden">
+<section id="home" class="relative overflow-hidden bg-[#1E1B4B]">
     <div class="relative w-full sm:min-h-[540px] lg:min-h-[600px]">
-      <img src="/images/hero-service-apartment.webp" fetchpriority="high" width="1280" height="720"
-        alt="Premium furnished service apartment living room in Pune"
-        class="absolute inset-0 w-full h-full object-cover object-center" />
-      <div class="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-[#0d2b4e]/90 via-[#0d2b4e]/60 to-[#0d2b4e]/30 sm:from-[#0d2b4e] sm:via-[#0d2b4e]/80 sm:to-transparent lg:via-[#0d2b4e]/60 pointer-events-none"></div>
       <div class="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[540px] lg:min-h-[600px] px-4 sm:px-10 lg:px-8 py-8 sm:py-16">
         <div class="max-w-xl space-y-3 sm:space-y-5">
           <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">

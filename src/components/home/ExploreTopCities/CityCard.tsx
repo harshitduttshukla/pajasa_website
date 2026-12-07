@@ -32,6 +32,7 @@ export function CityCard({ city }: CityCardProps) {
   return (
     <Link
       href={targetHref}
+      prefetch={targetHref === '/in/mumbai/' ? true : undefined}
       className="group relative flex flex-col w-full h-full rounded-2xl overflow-hidden bg-white border border-[#E8E8E8] shadow-[0_4px_16px_rgba(0,0,0,0.08)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300 select-none"
       aria-label={`Service apartments in ${city.name}`}
     >

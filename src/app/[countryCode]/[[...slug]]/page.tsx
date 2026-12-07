@@ -40,7 +40,7 @@ async function resolve(params: LocationPageProps['params']) {
   }
   const uri = parts.join('/');
 
-  const city = await fetchCityByUri(uri).catch(() => null);
+  const city = await fetchCityByUri(uri, 60).catch(() => null);
   if (city) return { kind: 'city' as const, countryCode, slug, city, page, uri };
   if (page === 1 && parts.length > 2) {
     const property = await fetchPropertyByUri(uri).catch(() => null);
@@ -52,8 +52,7 @@ async function resolve(params: LocationPageProps['params']) {
 export async function generateMetadata({ params }: LocationPageProps): Promise<Metadata> {
   const r = await resolve(params);
   if (r.kind === 'city' && r.city.seo) {
-    const { total } = await fetchProperties({ city_id: r.city.id, limit: 1, include_children: true }).catch(() => ({ total: 0 }));
-    return sourceMetadata(r.city.seo, { kind: 'term', name: r.city.name, page: r.page, totalPages: Math.ceil(total / PER_PAGE) });
+    return sourceMetadata(r.city.seo, { kind: 'term', name: r.city.name, page: r.page, totalPages: Math.ceil(r.city.count / PER_PAGE) });
   }
   if (r.kind === 'property' && r.property.seo) return sourceMetadata(r.property.seo, { kind: 'post', name: r.property.title });
   return {};
@@ -75,7 +74,7 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
 
   if (r.kind === 'city') {
     const landing = CUSTOM_CITY_LANDINGS[r.uri];
-    const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true });
+    const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true, revalidateSeconds: 60 });
     if (landing) {
       if (r.page > Math.max(1, Math.ceil(res.items.length / PER_PAGE))) notFound();
       // Yoast: paginated archives canonicalise to themselves

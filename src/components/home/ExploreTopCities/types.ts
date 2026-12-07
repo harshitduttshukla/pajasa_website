@@ -2,7 +2,6 @@ export interface CityAccommodation {
   id: string;
   name: string;
   image: string;
-  propertyCount: number;
   slug: string;
   countryCode: string;
   state?: string;

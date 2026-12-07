@@ -3,6 +3,7 @@ import { Mail, Phone } from 'lucide-react';
 import { BackendCity } from '@/lib/api';
 import { parseCityContent, pickLayout, Block, Section, Group } from '@/lib/cityContent';
 import { CityEnquiryForm } from '@/components/property/CityEnquiryForm';
+import { visiblePageNumbers } from '@/components/city/cityPager';
 
 // WP Rentals option wp_estate_prop_no
 export const PER_PAGE = 12;
@@ -12,7 +13,7 @@ export function Pagination({ basePath, page, totalPages }: { basePath: string; p
   return (
     <nav aria-label="Pagination" className="flex items-center justify-center gap-2 pt-2">
       {page > 1 && <Link href={href(page - 1)} rel="prev" className="px-3 py-1.5 rounded-lg border border-[#E8E8E8] bg-white text-xs font-bold hover:text-[#F59A16]">«</Link>}
-      {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+      {visiblePageNumbers(page, totalPages).map((n) => (
         <Link
           key={n}
           href={href(n)}
