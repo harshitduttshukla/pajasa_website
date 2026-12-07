@@ -12,7 +12,7 @@ export function CityLandingHero({ city, area, citySlug, areaHref, countryCode = 
     : city;
   return (
     <section className="city-landing pt-20 bg-[#F5F1E8] text-[#29264E]">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[540px] lg:min-h-[600px] px-4 sm:px-10 lg:px-8 py-8 sm:py-16">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 justify-center sm:min-h-[440px] lg:min-h-[460px] px-4 sm:px-10 lg:px-8 py-6 sm:py-10">
         <div className="max-w-xl space-y-3 sm:space-y-5">
           <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
             <span className="text-[#F59A16]">PREMIUM</span> Service Apartments in <span className="text-[#F59A16]">{location}</span>
