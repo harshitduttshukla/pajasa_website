@@ -168,39 +168,39 @@ export const PUNE_LANDING_HTML = `
       </div>
 
       <!-- SECTION B: Service apartments in Pune by length of stay -->
-      <div>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] tracking-tight">
-          Service apartments in Pune by length of stay
+      <div class="font-serif">
+        <h2 class="font-bold text-2xl sm:text-3xl text-[#292929] tracking-tight">
+          Service Apartments in Pune by Length of Stay
         </h2>
-        <p class="mt-3 text-sm sm:text-base text-[#4B5563] max-w-3xl leading-relaxed">
-          Whether you need a few nights, a monthly rental or a two-month assignment, the longer you stay the lower your effective nightly cost.
+        <p class="mt-3 text-sm sm:text-base text-[#555555] max-w-[800px] leading-relaxed">
+          Whether you need a few nights, a monthly rental or a two-month assignment, the longer you stay in a serviced apartment in Pune, the lower your effective nightly cost.
         </p>
 
         <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">1–6 nights</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Business trips</span>
-            <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Nightly rates on studios and 1 BHKs, for client meetings and short visits.</p>
+          <div class="border-t-2 border-[#DDA13A] pt-4">
+            <h3 class="font-bold text-lg text-[#292929]">1–6 nights</h3>
+            <span class="block text-sm font-bold text-[#C98B28] mt-1">Service apartments in Pune for daily rent</span>
+            <p class="mt-3 text-sm text-[#555555] leading-relaxed">Furnished studios and 1 BHKs at nightly rates, a comfortable base for client meetings and short business trips.</p>
           </div>
-          <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">1–3 weeks</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Projects and training</span>
-            <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Weekly stays for audits, site visits and induction programmes.</p>
+          <div class="border-t-2 border-[#DDA13A] pt-4">
+            <h3 class="font-bold text-lg text-[#292929]">1–3 weeks</h3>
+            <span class="block text-sm font-bold text-[#C98B28] mt-1">Service apartments in Pune for a week or more</span>
+            <p class="mt-3 text-sm text-[#555555] leading-relaxed">Stay a week or longer for audits, site visits and training programmes, with the space and comfort of a furnished home.</p>
           </div>
-          <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">1 month</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Monthly service apartments</span>
-            <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Monthly rentals bring the nightly cost down, with utilities included.</p>
+          <div class="border-t-2 border-[#DDA13A] pt-4">
+            <h3 class="font-bold text-lg text-[#292929]">1 month</h3>
+            <span class="block text-sm font-bold text-[#C98B28] mt-1">Service apartments in Pune on monthly rent</span>
+            <p class="mt-3 text-sm text-[#555555] leading-relaxed">Rent by the month and your nightly cost drops, with utilities included.</p>
           </div>
-          <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">2 months</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Assignments</span>
-            <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Service apartments in Pune for 2 months suit project phases and house-hunting during a move.</p>
+          <div class="border-t-2 border-[#DDA13A] pt-4">
+            <h3 class="font-bold text-lg text-[#292929]">2 months</h3>
+            <span class="block text-sm font-bold text-[#C98B28] mt-1">Service apartments in Pune on monthly basis</span>
+            <p class="mt-3 text-sm text-[#555555] leading-relaxed">A good fit when a project runs in phases, or when you need a home while house-hunting during a move.</p>
           </div>
-          <div class="border-t-2 border-[#F59A16] pt-4">
-            <h3 class="font-display font-bold text-base text-[#3F3F3F]">3 months or more</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Long-term corporate lease</span>
-            <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Extended stay rentals with monthly consolidated GST invoicing.</p>
+          <div class="border-t-2 border-[#DDA13A] pt-4">
+            <h3 class="font-bold text-lg text-[#292929]">3 months or more</h3>
+            <span class="block text-sm font-bold text-[#C98B28] mt-1">Service apartments in Pune for long stay</span>
+            <p class="mt-3 text-sm text-[#555555] leading-relaxed">Settle in for the long term with extended stay rentals and one consolidated GST invoice each month for your team.</p>
           </div>
         </div>
       </div>

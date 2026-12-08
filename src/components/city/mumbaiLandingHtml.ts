@@ -312,58 +312,82 @@ export const MUMBAI_LANDING_HTML = `
       </div>
 
       <!-- SECTION D: Which Mumbai area is right for you? -->
-      <div>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] tracking-tight">
+      <div class="max-w-[1020px] mx-auto">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#292929] tracking-tight">
           Which Mumbai area is right for you?
         </h2>
-        <p class="mt-3 text-sm sm:text-base text-[#4B5563] max-w-3xl leading-relaxed">
+        <p class="mt-2 text-sm sm:text-base text-[#666666] max-w-[600px] leading-relaxed">
           Mumbai is long and narrow, and traffic decides your day. Choose the area closest to your office rather than the cheapest rate.
         </p>
 
-        <h3 class="mt-6 font-display font-bold text-sm text-[#3F3F3F]">Mumbai areas compared</h3>
-        <div class="mt-3 bg-white rounded-xl border border-[#E6E1D6] overflow-x-auto shadow-2xs">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <div class="hidden sm:block mt-6 bg-white rounded-xl border border-[#E6E1D6] overflow-hidden shadow-2xs">
+          <h3 class="px-5 py-3 font-display font-bold text-sm text-[#3F3F3F]">Mumbai areas compared by who they suit, nearby offices and landmarks</h3>
+          <div class="hidden sm:block overflow-x-auto">
+          <table class="w-full min-w-[700px] text-left border-collapse text-xs sm:text-sm">
+            <colgroup>
+              <col class="w-[22%]" />
+              <col class="w-[38%]" />
+              <col class="w-[40%]" />
+            </colgroup>
             <thead>
               <tr class="border-b-2 border-[#F59A16] bg-[#EFECE4] text-[#3F3F3F]">
-                <th class="py-3.5 px-4 font-bold">Area</th>
-                <th class="py-3.5 px-4 font-bold">Best for</th>
-                <th class="py-3.5 px-4 font-bold">Nearby offices and landmarks</th>
-                <th class="py-3.5 px-4 font-bold">Listing rates <span class="font-normal">(approx)</span></th>
+                <th class="py-4 px-5 font-bold">Area</th>
+                <th class="py-4 px-5 font-bold">Best for</th>
+                <th class="py-4 px-5 font-bold">Nearby offices and landmarks</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[#E6E1D6] text-[#4B5563]">
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Powai</td>
-                <td class="py-3.5 px-4">IT, engineering and Japanese-expat professionals</td>
-                <td class="py-3.5 px-4">SEEPZ, MIDC, IIT Bombay, L&amp;T, Hiranandani Gardens</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500–12,500</td>
+                <td class="py-4 px-5 font-bold text-[#3F3F3F]">Powai</td>
+                <td class="py-4 px-5">IT, engineering and Japanese-expat professionals</td>
+                <td class="py-4 px-5">SEEPZ, MIDC, IIT Bombay, L&amp;T, Hiranandani Gardens</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">BKC (Bandra East)</td>
-                <td class="py-3.5 px-4">Banking, consulting and global firms</td>
-                <td class="py-3.5 px-4">Bandra Kurla Complex</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500</td>
+                <td class="py-4 px-5 font-bold text-[#3F3F3F]">BKC (Bandra East)</td>
+                <td class="py-4 px-5">Banking, consulting and global firms</td>
+                <td class="py-4 px-5">Bandra Kurla Complex</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Lower Parel and Parel</td>
-                <td class="py-3.5 px-4">Executives, media and corporate offices</td>
-                <td class="py-3.5 px-4">Kamala Mills, Parel business district</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹11,250–11,500</td>
+                <td class="py-4 px-5 font-bold text-[#3F3F3F]">Lower Parel and Parel</td>
+                <td class="py-4 px-5">Executives, media and corporate offices</td>
+                <td class="py-4 px-5">Kamala Mills, Parel business district</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Andheri, Kalina and Juhu</td>
-                <td class="py-3.5 px-4">Airport access and short trips</td>
-                <td class="py-3.5 px-4">MIDC, Andheri East offices, Juhu beach</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000–11,500</td>
+                <td class="py-4 px-5 font-bold text-[#3F3F3F]">Andheri, Kalina and Juhu</td>
+                <td class="py-4 px-5">Airport access and short trips</td>
+                <td class="py-4 px-5">MIDC, Andheri East offices, Juhu beach</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Goregaon and Malad</td>
-                <td class="py-3.5 px-4">IT teams and exhibitions</td>
-                <td class="py-3.5 px-4">Bombay Exhibition Centre, Mindspace Malad</td>
-                <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹12,500</td>
+                <td class="py-4 px-5 font-bold text-[#3F3F3F]">Goregaon and Malad</td>
+                <td class="py-4 px-5">IT teams and exhibitions</td>
+                <td class="py-4 px-5">Bombay Exhibition Centre, Mindspace Malad</td>
               </tr>
             </tbody>
           </table>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-3 sm:hidden">
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5">
+            <h3 class="font-display font-bold text-base text-[#292929]">Powai</h3>
+            <dl class="mt-3 grid grid-cols-[116px_1fr] gap-y-3 text-sm"><dt class="font-semibold text-[#3F3F3F]">Best for</dt><dd class="text-[#666666]">IT, engineering and Japanese-expat professionals</dd><dt class="font-semibold text-[#3F3F3F]">Nearby</dt><dd class="text-[#666666]">SEEPZ, MIDC, IIT Bombay, L&amp;T, Hiranandani Gardens</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5">
+            <h3 class="font-display font-bold text-base text-[#292929]">BKC (Bandra East)</h3>
+            <dl class="mt-3 grid grid-cols-[116px_1fr] gap-y-3 text-sm"><dt class="font-semibold text-[#3F3F3F]">Best for</dt><dd class="text-[#666666]">Banking, consulting and global firms</dd><dt class="font-semibold text-[#3F3F3F]">Nearby</dt><dd class="text-[#666666]">Bandra Kurla Complex</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5">
+            <h3 class="font-display font-bold text-base text-[#292929]">Lower Parel and Parel</h3>
+            <dl class="mt-3 grid grid-cols-[116px_1fr] gap-y-3 text-sm"><dt class="font-semibold text-[#3F3F3F]">Best for</dt><dd class="text-[#666666]">Executives, media and corporate offices</dd><dt class="font-semibold text-[#3F3F3F]">Nearby</dt><dd class="text-[#666666]">Kamala Mills, Parel business district</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5">
+            <h3 class="font-display font-bold text-base text-[#292929]">Andheri, Kalina and Juhu</h3>
+            <dl class="mt-3 grid grid-cols-[116px_1fr] gap-y-3 text-sm"><dt class="font-semibold text-[#3F3F3F]">Best for</dt><dd class="text-[#666666]">Airport access and short trips</dd><dt class="font-semibold text-[#3F3F3F]">Nearby</dt><dd class="text-[#666666]">MIDC, Andheri East offices, Juhu beach</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5">
+            <h3 class="font-display font-bold text-base text-[#292929]">Goregaon and Malad</h3>
+            <dl class="mt-3 grid grid-cols-[116px_1fr] gap-y-3 text-sm"><dt class="font-semibold text-[#3F3F3F]">Best for</dt><dd class="text-[#666666]">IT teams and exhibitions</dd><dt class="font-semibold text-[#3F3F3F]">Nearby</dt><dd class="text-[#666666]">Bombay Exhibition Centre, Mindspace Malad</dd></dl>
+          </article>
         </div>
 
         <!-- Business parks and offices near our Mumbai apartments -->
@@ -393,61 +417,52 @@ export const MUMBAI_LANDING_HTML = `
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SECTION E: APARTMENT TYPES AND WHAT THEY COST (White Contrast Band)   -->
-  <!-- ===================================================================== -->
-  <section class="py-16 lg:py-20 bg-white border-t border-b border-[#E6E1D6]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] tracking-tight">
-        Apartment types and what they cost
+  <!-- SECTION E: APARTMENT TYPES AND WHAT THEY COST -->
+  <section class="py-16 lg:py-20 bg-[#F8F7F4] border-t border-b border-[#E6E1D6]">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#292929]">
+        Serviced Apartment Types and Nightly Rates in Mumbai
       </h2>
-      <p class="mt-3 text-sm sm:text-base text-[#4B5563] max-w-3xl leading-relaxed">
+      <p class="mt-4 font-serif text-sm sm:text-base text-[#555555] max-w-[800px] leading-relaxed">
         Rates below are taken from our current Mumbai listings. Monthly and long-stay corporate rates are lower: email your requirement for a quote.
       </p>
 
-      <h3 class="mt-8 font-display font-bold text-sm text-[#3F3F3F]">Nightly rates by apartment type in Mumbai</h3>
-      <div class="mt-3 overflow-x-auto rounded-xl border border-[#E6E1D6]">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b-2 border-[#F59A16] bg-[#F7F4EE] text-[#3F3F3F]">
-              <th class="py-3.5 px-4 font-bold">Type</th>
-              <th class="py-3.5 px-4 font-bold">Best for</th>
-              <th class="py-3.5 px-4 font-bold">Example areas</th>
-              <th class="py-3.5 px-4 font-bold">Nightly rate <span class="font-normal">(approx)</span></th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[#E6E1D6] text-[#4B5563]">
-            <tr>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Private room in 4 BHK</td>
-              <td class="py-3.5 px-4">A solo traveller who wants a shared home</td>
-              <td class="py-3.5 px-4">BKC</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹6,500</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">1 BHK</td>
-              <td class="py-3.5 px-4">Professionals and couples</td>
-              <td class="py-3.5 px-4">Hiranandani Gardens, Powai</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹8,500</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">Studio</td>
-              <td class="py-3.5 px-4">Short trips and solo stays</td>
-              <td class="py-3.5 px-4">Juhu</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹9,000</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">2 BHK</td>
-              <td class="py-3.5 px-4">Two colleagues, families, extended stays</td>
-              <td class="py-3.5 px-4">Powai, Lower Parel, Kalina, Goregaon</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,000–12,500</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F]">3 BHK</td>
-              <td class="py-3.5 px-4">Teams and group bookings</td>
-              <td class="py-3.5 px-4">Powai, Hiranandani</td>
-              <td class="py-3.5 px-4 font-bold text-[#3F3F3F] whitespace-nowrap">₹10,500–12,500</td>
-            </tr>
+      <div class="mt-6 rounded-xl border border-[#E6E1D6] bg-white overflow-hidden">
+        <h3 class="px-4 py-4 font-serif font-bold text-sm text-[#292929]">Nightly rates by apartment type in Mumbai</h3>
+        <table class="hidden sm:table w-full text-left border-collapse font-serif text-sm">
+          <thead><tr class="border-b-2 border-[#E4A51B] bg-[#EFECE4] text-[#292929]">
+            <th class="py-5 px-4 font-bold w-[30%]">Type</th><th class="py-5 px-4 font-bold w-[28%]">Best for</th><th class="py-5 px-4 font-bold w-[26%]">Example areas</th><th class="py-5 px-4 font-bold">Nightly rate <span class="font-normal">(approx)</span></th>
+          </tr></thead>
+          <tbody class="divide-y divide-[#E6E1D6] text-[#555555]">
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">Private Room in 4 BHK Shared Apartment</td><td class="py-5 px-4">A solo traveller who wants a shared home</td><td class="py-5 px-4">BKC</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹6,000–7,000</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">1 BHK Serviced Apartment</td><td class="py-5 px-4">Professionals and couples</td><td class="py-5 px-4">Hiranandani Gardens, Powai</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹8,000–9,000</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">Studio Serviced Apartment</td><td class="py-5 px-4">Short trips and solo stays</td><td class="py-5 px-4">Juhu</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹8,500–9,500</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">2 BHK Serviced Apartment</td><td class="py-5 px-4">Two colleagues, families, extended stays</td><td class="py-5 px-4">Powai, Lower Parel, Kalina, Goregaon</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹10,000–12,500</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">3 BHK Serviced Apartment</td><td class="py-5 px-4">Teams and group bookings</td><td class="py-5 px-4">Powai, Hiranandani</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹10,500–12,500</td></tr>
           </tbody>
         </table>
+        <div class="space-y-3 px-1 pb-1 sm:hidden">
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 font-serif text-sm">
+            <h4 class="font-bold text-base text-[#292929]">Private Room in 4 BHK Shared Apartment</h4>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">A solo traveller who wants a shared home</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">BKC</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹6,000–7,000</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 font-serif text-sm">
+            <h4 class="font-bold text-base text-[#292929]">1 BHK Serviced Apartment</h4>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Professionals and couples</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Hiranandani Gardens, Powai</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹8,000–9,000</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 font-serif text-sm">
+            <h4 class="font-bold text-base text-[#292929]">Studio Serviced Apartment</h4>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Short trips and solo stays</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Juhu</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹8,500–9,500</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 font-serif text-sm">
+            <h4 class="font-bold text-base text-[#292929]">2 BHK Serviced Apartment</h4>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Two colleagues, families, extended stays</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Powai, Lower Parel, Kalina, Goregaon</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹10,000–12,500</dd></dl>
+          </article>
+          <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 font-serif text-sm">
+            <h4 class="font-bold text-base text-[#292929]">3 BHK Serviced Apartment</h4>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Teams and group bookings</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Powai, Hiranandani</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹10,500–12,500</dd></dl>
+          </article>
+        </div>
       </div>
 
       <!-- Side-by-Side Comparison Below -->

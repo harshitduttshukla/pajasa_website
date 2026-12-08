@@ -17,15 +17,8 @@ export function cityPagerHtml(basePath: string, page: number, totalPages: number
   const link = (n: number, label: string, extra = '') =>
     `<a href="${pageHref(basePath, n)}" data-page="${n}"${extra}>${label}</a>`;
   const parts: string[] = [];
-  const dis = `${btn} bg-white border-slate-200 text-slate-300 cursor-not-allowed`;
-  parts.push(page > 1
-    ? link(page - 1, '‹ Prev', ` rel="prev" aria-label="Previous page" class="${idle}"`)
-    : `<span aria-disabled="true" class="${dis}">‹ Prev</span>`);
   for (const n of visiblePageNumbers(page, totalPages)) {
     parts.push(link(n, String(n), n === page ? ` aria-current="page" class="${active}"` : ` class="${idle}"`));
   }
-  parts.push(page < totalPages
-    ? link(page + 1, 'Next ›', ` rel="next" aria-label="Next page" class="${idle}"`)
-    : `<span aria-disabled="true" class="${dis}">Next ›</span>`);
   return `<nav aria-label="Pagination" class="flex flex-nowrap items-center justify-center gap-2">${parts.join('')}</nav>`;
 }
