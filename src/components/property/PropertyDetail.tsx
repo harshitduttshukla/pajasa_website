@@ -208,7 +208,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
         {/* 5. Two-Column Body Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* LEFT MAIN COLUMN */}
-          <div className="lg:col-span-7 space-y-10">
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-10">
             <div className="space-y-6">
             {/* 4. Quick-Facts Strip */}
             <div className={`grid grid-cols-2 sm:grid-cols-3 ${property.isSource ? (property.sqft > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3') : (property.sqft > 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-5')} gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] text-center shadow-xs`}>
@@ -385,7 +385,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
           </div>
 
           {/* RIGHT SIDEBAR (~30%) */}
-          <div id="booking-form" className="lg:col-span-5">
+          <div id="booking-form" className="self-start lg:col-span-5 lg:col-start-8 lg:row-start-1">
             <StickyBookingCard property={property} />
             <div className="mt-6">
               <h2 className="mb-3 text-base font-extrabold text-[#3F3F3F]">Search Other Properties</h2>
