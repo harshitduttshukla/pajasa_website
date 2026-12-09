@@ -10,7 +10,6 @@ import { BookingModal } from '@/components/ui/BookingModal';
 import { Building2, MapPin, Search } from 'lucide-react';
 import { fetchProperties, fetchCities, transformBackendProperty, BackendCity } from '@/lib/api';
 import { APARTMENT_TYPES, apartmentTypeBucket } from '@/lib/utils';
-import { CITIES_DATA } from '@/data/mockData';
 import { CityContent, PER_PAGE, Pagination } from '@/components/property/CityContent';
 import { areaPath } from '@/lib/areaLinks';
 
@@ -102,7 +101,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
 
   // Area dropdown: areas within the city (case variants merged), or the city list.
   const areaOptions = useMemo(() => {
-    if (!city) return (cities.length > 0 ? cities : CITIES_DATA).map((c) => c.name);
+    if (!city) return cities.filter((c) => c.taxonomy === 'listing-city').map((c) => c.name);
     const byKey = new Map<string, Map<string, number>>();
     for (const p of properties) {
       const name = areaOf(p);

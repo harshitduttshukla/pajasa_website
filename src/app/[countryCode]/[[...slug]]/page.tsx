@@ -13,6 +13,8 @@ import { MUMBAI_LANDING_HTML } from '@/components/city/mumbaiLandingHtml';
 import { PUNE_LANDING_HTML } from '@/components/city/puneLandingHtml';
 import { areaSlug } from '@/lib/areaLinks';
 import { propertyArea } from '@/lib/propertyAreas';
+import { listingsInLocation } from '@/lib/locationListings';
+import type { BackendCity } from '@/lib/api';
 
 // City pages that show a hand-designed landing instead of the database listing.
 // The old listing (LocationListing + the city's database content) is untouched:
@@ -33,17 +35,18 @@ function ListingLoading() {
   );
 }
 
-async function CustomCityListings({ cityId, city, template, page, basePath }: {
-  cityId: number;
+async function CustomCityListings({ location, city, template, page, basePath }: {
+  location: BackendCity;
   city: string;
   template: string;
   page: number;
   basePath: string;
 }) {
-  const res = await fetchProperties({ city_id: cityId, page, limit: PER_PAGE, sort_by: 'source_order', include_children: true, revalidateSeconds: 60 });
-  if (page > Math.max(1, Math.ceil(res.total / PER_PAGE))) notFound();
+  const res = await fetchProperties({ city_id: location.id, limit: 1000, sort_by: 'source_order', include_children: true });
+  const items = listingsInLocation(res.items, location);
+  if (!items.length || page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
   const content = template.replace(/^\s*<section id="home"[\s\S]*?<\/section>/, '');
-  return <CityLanding html={buildCityLandingHtml(content, city, res.items, page, basePath, cityId, res.total, true)} />;
+  return <CityLanding html={buildCityLandingHtml(content, city, items.slice((page - 1) * PER_PAGE, page * PER_PAGE), page, basePath, location.id, items.length, true)} />;
 }
 
 interface LocationPageProps {
@@ -65,7 +68,7 @@ async function resolve(params: LocationPageProps['params']) {
   }
   const uri = parts.join('/');
 
-  const city = await fetchCityByUri(uri, 60).catch(() => null);
+  const city = await fetchCityByUri(uri).catch(() => null);
   if (city) return { kind: 'city' as const, countryCode, slug, city, page, uri };
   if (page === 1 && parts.length > 2) {
     const property = await fetchPropertyByUri(uri).catch(() => null);
@@ -100,7 +103,6 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
   if (r.kind === 'city') {
     const landing = CUSTOM_CITY_LANDINGS[r.uri];
     if (landing) {
-      if (r.page > Math.max(1, Math.ceil(r.city.count / PER_PAGE))) notFound();
       // Yoast: paginated archives canonicalise to themselves
       const landingCanonical = r.page > 1 && r.city.seo?.source_url ? `${r.city.seo.source_url}page/${r.page}/` : undefined;
       const basePath = `/${r.city.custom_uri || r.uri}/`.replace(/\/+/g, '/');
@@ -109,13 +111,14 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
           <SourceCanonical seo={r.city.seo} href={landingCanonical} />
           <CityLandingHero city={landing.name} />
           <Suspense fallback={<ListingLoading />}>
-            <CustomCityListings cityId={r.city.id} city={landing.name} template={landing.html} page={r.page} basePath={basePath} />
+            <CustomCityListings location={r.city} city={landing.name} template={landing.html} page={r.page} basePath={basePath} />
           </Suspense>
         </>
       );
     }
-    const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true, revalidateSeconds: 60 });
-    const properties = res.items.map(transformBackendProperty);
+    const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true });
+    const properties = listingsInLocation(res.items, r.city).map(transformBackendProperty);
+    if (!properties.length) notFound();
     if (r.page > Math.max(1, Math.ceil(properties.length / PER_PAGE))) notFound();
     // Yoast: paginated archives canonicalise to themselves
     const pagedCanonical = r.page > 1 && r.city.seo?.source_url ? `${r.city.seo.source_url}page/${r.page}/` : undefined;
@@ -147,7 +150,7 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
       const res = await fetchProperties({ city_id: parent.id, limit: 1000, include_children: true });
       const name = r.parts[2].replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
       const items = res.items.filter((item) => areaSlug(propertyArea(item, parent.name)) === r.parts[2]);
-      if (r.page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
+      if (!items.length || r.page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
       return (
         <>
           <CityLandingHero city={parent.name} citySlug={r.parts[1]} area={name} areaHref={`/${r.parts.join('/')}/`} countryCode={r.countryCode} />

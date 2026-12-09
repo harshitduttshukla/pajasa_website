@@ -1,5 +1,6 @@
-import { fetchCityByUri, fetchProperties } from '@/lib/api';
+import { fetchCityByUri, fetchCities, fetchProperties } from '@/lib/api';
 import { propertyAreas } from '@/lib/propertyAreas';
+import { listingsInLocation } from '@/lib/locationListings';
 
 export async function GET(request: Request) {
   const search = new URL(request.url).searchParams;
@@ -9,14 +10,18 @@ export async function GET(request: Request) {
 
   try {
     if (citySlug && /^[a-z0-9-]+$/.test(citySlug) && /^[a-z]{2}$/.test(country) && search.get('view') === 'areas') {
-      const city = await fetchCityByUri(`${country}/${citySlug}`, 60);
+      const city = await fetchCityByUri(`${country}/${citySlug}`);
       if (!city) return Response.json({ areas: [] }, { status: 404 });
-      const properties = await fetchProperties({ city_id: city.id, limit: 1000, include_children: true, revalidateSeconds: 60 });
-      return Response.json({ areas: propertyAreas(properties.items, city.name) });
+      const properties = await fetchProperties({ city_id: city.id, limit: 1000, include_children: true });
+      return Response.json({ areas: propertyAreas(listingsInLocation(properties.items, city), city.name) });
     }
     if (Number.isSafeInteger(cityId) && cityId > 0 && search.get('view') === 'cards') {
-      const properties = await fetchProperties({ city_id: cityId, limit: 1000, sort_by: 'source_order', include_children: true, revalidateSeconds: 60 });
-      return Response.json({ items: properties.items, total: properties.total });
+      const cities = await fetchCities({ limit: 2000 });
+      const city = cities.items.find((item) => item.id === cityId);
+      if (!city) return Response.json({ items: [], total: 0 }, { status: 404 });
+      const properties = await fetchProperties({ city_id: cityId, limit: 1000, sort_by: 'source_order', include_children: true });
+      const items = listingsInLocation(properties.items, city);
+      return Response.json({ items, total: items.length });
     }
     return Response.json({ error: 'Invalid location query' }, { status: 400 });
   } catch {

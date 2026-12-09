@@ -47,10 +47,10 @@ export function PropertyCard({ property, badgeText, onBookNow }: PropertyCardPro
 
         {/* Body */}
         <div className="p-5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#E08905] mb-1">
+          {(property.locality || property.city) && <div className="flex items-center gap-1.5 text-xs font-semibold text-[#E08905] mb-1">
             <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
             <span className="truncate">{property.locality || property.city}</span>
-          </div>
+          </div>}
 
           <Link href={href} className="block after:absolute after:inset-0">
             <h3 className="text-lg font-bold text-[#1f2937] group-hover:text-[#F59A16] transition-colors line-clamp-1">

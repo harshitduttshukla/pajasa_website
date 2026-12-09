@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { PropertyGallery } from '@/components/property/PropertyGallery';
 import { StickyBookingCard } from '@/components/property/StickyBookingCard';
+import { SearchCard } from '@/components/home/SearchCard';
 import { PropertyMap } from '@/components/property/PropertyMap';
 import { ReviewsSection } from '@/components/property/ReviewsSection';
 import { PropertyCard } from '@/components/property/PropertyCard';
@@ -36,14 +37,14 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
         setError(null);
         const propData = initial || (await fetchPropertyBySlug(slug));
         const relatedRes = await fetchProperties(
-          initial?.city_id ? { limit: 4, city_id: initial.city_id, sort_by: 'source_order' } : { limit: 4 }
+          initial?.city_id ? { limit: 10, city_id: initial.city_id, sort_by: 'source_order' } : { limit: 10 }
         ).catch(() => ({ items: [] }));
         if (isMounted) {
           const currentProp = transformBackendProperty(propData);
           setProperty(currentProp);
           const related = relatedRes.items
             .filter((item: any) => String(item.id) !== String(propData.id) && item.slug !== propData.slug)
-            .slice(0, 2)
+            .slice(0, 3)
             .map(transformBackendProperty);
           setRelatedProperties(related);
         }
@@ -110,8 +111,8 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
         {/* 1. Breadcrumb Trail */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#666666] font-semibold pt-2">
           <Link href="/" className="hover:text-[#F59A16] transition-colors">Home</Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-          {property.isSource ? (
+          {property.city && <ChevronRight className="w-3.5 h-3.5 text-slate-500" />}
+          {property.city && (property.isSource ? (
             <Link href={(property.href || '').split('/').slice(0, 3).join('/') + '/'} className="hover:text-[#F59A16] transition-colors">
               {property.city}
             </Link>
@@ -123,7 +124,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
             {property.city}
           </Link>
             </>
-          )}
+          ))}
           <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
           <span className="text-[#3F3F3F] truncate font-extrabold">{property.seo?.breadcrumb_title || property.title}</span>
         </nav>
@@ -204,7 +205,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
         <PropertyGallery images={property.images} title={property.title} alts={property.imageAlts} />
 
         {/* 4. Quick-Facts Strip (Full Width) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] text-center shadow-xs">
+        <div className={`grid grid-cols-2 sm:grid-cols-3 ${property.isSource ? (property.sqft > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3') : (property.sqft > 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-5')} gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] text-center shadow-xs`}>
           <div className="space-y-1">
             <Bed className="w-6 h-6 text-[#F59A16] mx-auto" />
             <div className="text-base font-extrabold text-[#3F3F3F]">{property.bedrooms} BHK</div>
@@ -305,8 +306,8 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
                   <div className="p-4 space-y-3">
                     <div className="flex justify-between"><span className="text-slate-500">Property ID</span><span className="font-bold text-[#3F3F3F]">PAJASA-{property.id.toUpperCase()}</span></div>
                     <div className="flex justify-between"><span className="text-slate-500">Property Type</span><span className="font-bold text-[#3F3F3F]">{property.isSource ? property.category || '' : 'Serviced Apartment'}</span></div>
-                    <div className="flex justify-between"><span className="text-slate-500">City Hub</span><span className="font-bold text-[#3F3F3F]">{property.city}</span></div>
-                    <div className="flex justify-between"><span className="text-slate-500">Locality</span><span className="font-bold text-[#3F3F3F]">{property.locality}</span></div>
+                    {property.city && <div className="flex justify-between"><span className="text-slate-500">City Hub</span><span className="font-bold text-[#3F3F3F]">{property.city}</span></div>}
+                    {property.locality && <div className="flex justify-between"><span className="text-slate-500">Locality</span><span className="font-bold text-[#3F3F3F]">{property.locality}</span></div>}
                     {property.sqft > 0 && <div className="flex justify-between"><span className="text-slate-500">Total Area</span><span className="font-bold text-[#3F3F3F]">{property.sqft} Sq.Ft</span></div>}
                   </div>
 
@@ -374,6 +375,10 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
           {/* RIGHT STICKY SIDEBAR (~30%) */}
           <div id="booking-form" className="lg:col-span-5">
             <StickyBookingCard property={property} />
+            <div className="mt-5 rounded-2xl border border-[#E8E8E8] bg-white p-4 shadow-xs">
+              <h2 className="mb-3 text-base font-extrabold text-[#3F3F3F]">Search Other Properties</h2>
+              <SearchCard showApartmentType={false} areaLabel="Address / Area" />
+            </div>
           </div>
 
         </div>
@@ -389,7 +394,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {relatedProperties.map((prop) => (
               <PropertyCard key={prop.id} property={prop} />
             ))}

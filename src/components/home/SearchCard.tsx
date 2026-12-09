@@ -3,7 +3,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { BedDouble, Building2, Check, MapPin, Search, X } from 'lucide-react';
-import { CITIES_DATA } from '@/data/mockData';
+import { fetchCities, type BackendCity } from '@/lib/api';
 import { areaPath, areaSlug } from '@/lib/areaLinks';
 
 type Option = { value: string; label: string };
@@ -173,6 +173,8 @@ export function SearchCard({
   initialAreaHref,
   cityLabel,
   countryCode = 'in',
+  showApartmentType = true,
+  areaLabel = 'Area',
 }: {
   city?: string;
   areas?: string[];
@@ -180,6 +182,8 @@ export function SearchCard({
   initialAreaHref?: string;
   cityLabel?: string;
   countryCode?: string;
+  showApartmentType?: boolean;
+  areaLabel?: string;
 }) {
   const router = useRouter();
   const [citySlug, setCitySlug] = useState(city);
@@ -187,8 +191,17 @@ export function SearchCard({
   const [location, setLocation] = useState(initialArea);
   const [aptType, setAptType] = useState('');
   const [cityAreas, setCityAreas] = useState<string[]>([]);
+  const [availableCities, setAvailableCities] = useState<BackendCity[]>([]);
   const [areasLoading, setAreasLoading] = useState(false);
   const [loadAreas, setLoadAreas] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchCities({ limit: 2000 })
+      .then((result) => { if (!cancelled) setAvailableCities(result.items.filter((item) => item.taxonomy === 'listing-city')); })
+      .catch(() => { if (!cancelled) setAvailableCities([]); });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     if (!loadAreas || !citySlug || (citySlug === city && areas)) return;
@@ -205,6 +218,11 @@ export function SearchCard({
       .finally(() => { if (!cancelled) setAreasLoading(false); });
     return () => { cancelled = true; };
   }, [citySlug, selectedCountryCode, city, areas, loadAreas]);
+
+  const cityOptions = availableCities.map((item) => {
+    const parts = (item.custom_uri || '').split('/');
+    return { value: parts[1] || item.slug, label: item.name, country: parts[0] || 'in' };
+  });
 
   const localities = citySlug === city && areas
     ? areas
@@ -235,15 +253,10 @@ export function SearchCard({
           placeholder="Search city"
           searchPlaceholder="Type a city name"
           value={citySlug}
-          options={[
-            ...CITIES_DATA.map((c) => ({ value: c.slug, label: c.name })),
-            ...(citySlug && cityLabel && !CITIES_DATA.some((c) => c.slug === citySlug)
-              ? [{ value: citySlug, label: cityLabel }]
-              : []),
-          ]}
+          options={cityOptions}
           onChange={(v) => {
             setCitySlug(v);
-            setSelectedCountryCode(v === city ? countryCode : 'in');
+            setSelectedCountryCode(cityOptions.find((option) => option.value === v)?.country || 'in');
             setLocation('');
             setCityAreas([]);
             setLoadAreas(false);
@@ -253,7 +266,7 @@ export function SearchCard({
       </div>
 
       <div>
-        <FieldLabel icon={Building2}>Area</FieldLabel>
+        <FieldLabel icon={Building2}>{areaLabel}</FieldLabel>
         <SearchableDropdown
           label="Select Area"
           placeholder={citySlug ? 'All Areas' : 'Select Area'}
@@ -272,7 +285,7 @@ export function SearchCard({
         />
       </div>
 
-      <div>
+      {showApartmentType && <div>
         <FieldLabel icon={BedDouble}>Apartment Type</FieldLabel>
         <div className="flex flex-wrap gap-1.5 sm:gap-2">
           {APT_TYPES.map((t) => {
@@ -294,7 +307,7 @@ export function SearchCard({
             );
           })}
         </div>
-      </div>
+      </div>}
 
       <button
         type="submit"

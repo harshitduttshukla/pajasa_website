@@ -123,6 +123,7 @@ export interface BackendCity {
   id: number;
   name: string;
   slug: string;
+  taxonomy?: 'listing-city' | 'listing-area';
   parent_id?: number | null;
   description?: string | null;
   page_id?: string | null;
@@ -194,8 +195,8 @@ export function transformBackendProperty(p: BackendProperty): Property {
     p.pets_allowed ? 'Pet friendly accommodation' : 'No pets permitted without prior approval',
   ];
 
-  const city = p.city_name || (p.state ? p.state : 'India');
-  const locality = p.neighborhood || p.address || city;
+  const city = p.city_name || '';
+  const locality = p.neighborhood || '';
 
   if (p.wp_id) {
     // Migrated WordPress listing: use source values only, nothing generated

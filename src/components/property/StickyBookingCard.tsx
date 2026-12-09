@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Property } from '@/types';
 import { formatCurrency } from '@/lib/utils';
-import { Calendar, CheckCircle2, MessageSquare, Phone, ShieldCheck, Sparkles, Star, UserCheck } from 'lucide-react';
+import { Calendar, Check, CheckCircle2, MessageSquare, Phone, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { propertyBookingSchema, PropertyBookingFormValues } from '@/lib/schemas';
@@ -15,9 +15,12 @@ interface StickyBookingCardProps {
 export function StickyBookingCard({ property }: StickyBookingCardProps) {
   const [submitted, setSubmitted] = useState(false);
   const [isCorporate, setIsCorporate] = useState(true);
+  const checkInRef = useRef<HTMLInputElement | null>(null);
+  const checkOutRef = useRef<HTMLInputElement | null>(null);
 
   const {
     register,
+    setValue,
     handleSubmit,
     watch,
     formState: { errors },
@@ -32,6 +35,13 @@ export function StickyBookingCard({ property }: StickyBookingCardProps) {
 
   const watchCheckIn = watch('checkIn');
   const watchCheckOut = watch('checkOut');
+  const checkInField = register('checkIn');
+  const checkOutField = register('checkOut');
+  const openCalendar = (input: HTMLInputElement | null) => {
+    if (!input) return;
+    if (typeof input.showPicker === 'function') input.showPicker();
+    else input.focus();
+  };
 
   const calculateNights = () => {
     if (!watchCheckIn || !watchCheckOut) return 5;
@@ -69,7 +79,6 @@ export function StickyBookingCard({ property }: StickyBookingCardProps) {
             <div>
               <h4 className="text-xs font-extrabold text-[#3F3F3F]">PAJASA Travel Desk</h4>
               <p className="text-[11px] text-[#F59A16] font-extrabold">Dedicated Concierge Manager</p>
-              <p className="text-[10px] text-slate-500">Response time: &lt; 15 mins</p>
             </div>
           </div>
           <a
@@ -89,14 +98,6 @@ export function StickyBookingCard({ property }: StickyBookingCardProps) {
               <span className="text-2xl font-extrabold text-[#F59A16]">{formatCurrency(property.pricePerNight)}</span>
               <span className="text-xs text-[#666666] font-medium"> / night</span>
             </div>
-            <p className="text-[11px] text-emerald-700 font-extrabold">
-              Monthly Rate: {formatCurrency(property.pricePerMonth)}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-slate-50 border border-[#E8E8E8] text-xs font-extrabold text-[#3F3F3F]">
-            <Star className="w-3.5 h-3.5 fill-[#F59A16] text-[#F59A16]" />
-            <span>{property.rating.toFixed(2)}</span>
           </div>
         </div>
 
@@ -118,13 +119,16 @@ export function StickyBookingCard({ property }: StickyBookingCardProps) {
                 <Sparkles className="w-4 h-4 text-[#F59A16]" />
                 <label htmlFor="booking-gst" className="font-extrabold text-[#3F3F3F] cursor-pointer">100% GST Tax Credit</label>
               </div>
-              <input
-                id="booking-gst"
-                type="checkbox"
-                checked={isCorporate}
-                onChange={(e) => setIsCorporate(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#F59A16] cursor-pointer"
-              />
+              <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
+                <input
+                  id="booking-gst"
+                  type="checkbox"
+                  checked={isCorporate}
+                  onChange={(e) => setIsCorporate(e.target.checked)}
+                  className="h-4 w-4 cursor-pointer appearance-none rounded border border-[#B8B8B8] bg-white checked:border-[#F59A16] checked:bg-[#F59A16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59A16]"
+                />
+                {isCorporate && <Check className="pointer-events-none absolute h-3 w-3 text-[#3F3F3F]" strokeWidth={3} />}
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -133,7 +137,18 @@ export function StickyBookingCard({ property }: StickyBookingCardProps) {
                 <input
                   id="booking-check-in"
                   type="date"
-                  {...register('checkIn')}
+                  {...checkInField}
+                  ref={(element) => { checkInField.ref(element); checkInRef.current = element; }}
+                  min={new Date().toLocaleDateString('en-CA')}
+                  onChange={(event) => {
+                    checkInField.onChange(event);
+                    if (watchCheckOut && event.target.value >= watchCheckOut) {
+                      const next = new Date(`${event.target.value}T12:00:00`);
+                      next.setDate(next.getDate() + 1);
+                      setValue('checkOut', next.toLocaleDateString('en-CA'));
+                    }
+                  }}
+                  onClick={() => openCalendar(checkInRef.current)}
                   className="w-full py-2 px-3 rounded-xl bg-slate-50 border border-[#E8E8E8] text-[#3F3F3F] focus:outline-none focus:border-[#F59A16] cursor-pointer"
                 />
               </div>
@@ -142,7 +157,10 @@ export function StickyBookingCard({ property }: StickyBookingCardProps) {
                 <input
                   id="booking-check-out"
                   type="date"
-                  {...register('checkOut')}
+                  {...checkOutField}
+                  ref={(element) => { checkOutField.ref(element); checkOutRef.current = element; }}
+                  min={watchCheckIn || new Date().toLocaleDateString('en-CA')}
+                  onClick={() => openCalendar(checkOutRef.current)}
                   className="w-full py-2 px-3 rounded-xl bg-slate-50 border border-[#E8E8E8] text-[#3F3F3F] focus:outline-none focus:border-[#F59A16] cursor-pointer"
                 />
               </div>
