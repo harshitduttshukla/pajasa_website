@@ -28,6 +28,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
   const [error, setError] = useState<string | null>(null);
   const [isSaved, setIsSaved] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [activeSection, setActiveSection] = useState('overview');
 
   useEffect(() => {
     let isMounted = true;
@@ -204,65 +205,76 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
         {/* 3. Real-Estate Image Gallery */}
         <PropertyGallery images={property.images} title={property.title} alts={property.imageAlts} />
 
-        {/* 4. Quick-Facts Strip (Full Width) */}
-        <div className={`grid grid-cols-2 sm:grid-cols-3 ${property.isSource ? (property.sqft > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3') : (property.sqft > 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-5')} gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] text-center shadow-xs`}>
-          <div className="space-y-1">
-            <Bed className="w-6 h-6 text-[#F59A16] mx-auto" />
-            <div className="text-base font-extrabold text-[#3F3F3F]">{property.bedrooms} BHK</div>
-            <div className="text-[11px] text-[#666666] font-semibold">Bedrooms</div>
-          </div>
-
-          <div className="space-y-1">
-            <Bath className="w-6 h-6 text-[#F59A16] mx-auto" />
-            <div className="text-base font-extrabold text-[#3F3F3F]">{property.bathrooms} Baths</div>
-            <div className="text-[11px] text-[#666666] font-semibold">Bathrooms</div>
-          </div>
-
-          {property.sqft > 0 && <div className="space-y-1">
-            <Maximize className="w-6 h-6 text-[#F59A16] mx-auto" />
-            <div className="text-base font-extrabold text-[#3F3F3F]">{property.sqft} Sq.Ft</div>
-            <div className="text-[11px] text-[#666666] font-semibold">Living Area</div>
-          </div>}
-
-          <div className="space-y-1">
-            <Users className="w-6 h-6 text-[#F59A16] mx-auto" />
-            <div className="text-base font-extrabold text-[#3F3F3F]">{property.maxGuests} Guests</div>
-            <div className="text-[11px] text-[#666666] font-semibold">Max Capacity</div>
-          </div>
-
-          {!property.isSource && <>
-          <div className="space-y-1">
-            <UserCheck className="w-6 h-6 text-[#F59A16] mx-auto" />
-            <div className="text-base font-extrabold text-[#3F3F3F]">24/7 Caretaker</div>
-            <div className="text-[11px] text-[#666666] font-semibold">Dedicated Staff</div>
-          </div>
-
-          <div className="space-y-1">
-            <Wifi className="w-6 h-6 text-[#F59A16] mx-auto" />
-            <div className="text-base font-extrabold text-[#3F3F3F]">High-Speed</div>
-            <div className="text-[11px] text-[#666666] font-semibold">Free 24x7 Wi-Fi</div>
-          </div>
-          </>}
-        </div>
-
-        {/* In-Page Sticky Nav Bar */}
-        <div className="sticky top-28 z-30 bg-white/95 backdrop-blur-md border-b border-[#E8E8E8] py-3 overflow-x-auto">
-          <div className="flex items-center gap-6 text-xs font-bold text-[#3F3F3F] min-w-max">
-            <a href="#overview" className="hover:text-[#F59A16] transition-colors">Overview</a>
-            <a href="#details-table" className="hover:text-[#F59A16] transition-colors">Details Specs</a>
-            <a href="#amenities" className="hover:text-[#F59A16] transition-colors">Features & Amenities</a>
-            <a href="#location-map" className="hover:text-[#F59A16] transition-colors">Location & Transit</a>
-            {!property.isSource && <a href="#reviews" className="hover:text-[#F59A16] transition-colors">Reviews ({property.reviewCount})</a>}
-            <a href="#house-rules" className="hover:text-[#F59A16] transition-colors">House Rules</a>
-          </div>
-        </div>
-
-        {/* 5. Two-Column Body Layout (Main 70% + Sticky Sidebar 30%) */}
+        {/* 5. Two-Column Body Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* LEFT MAIN COLUMN (~70%) */}
+          {/* LEFT MAIN COLUMN */}
           <div className="lg:col-span-7 space-y-10">
-            
+            <div className="space-y-6">
+            {/* 4. Quick-Facts Strip */}
+            <div className={`grid grid-cols-2 sm:grid-cols-3 ${property.isSource ? (property.sqft > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3') : (property.sqft > 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-5')} gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] text-center shadow-xs`}>
+              <div className="space-y-1">
+                <Bed className="w-6 h-6 text-[#F59A16] mx-auto" />
+                <div className="text-base font-extrabold text-[#3F3F3F]">{property.bedrooms} BHK</div>
+                <div className="text-[11px] text-[#666666] font-semibold">Bedrooms</div>
+              </div>
+
+              <div className="space-y-1">
+                <Bath className="w-6 h-6 text-[#F59A16] mx-auto" />
+                <div className="text-base font-extrabold text-[#3F3F3F]">{property.bathrooms} Baths</div>
+                <div className="text-[11px] text-[#666666] font-semibold">Bathrooms</div>
+              </div>
+
+              {property.sqft > 0 && <div className="space-y-1">
+                <Maximize className="w-6 h-6 text-[#F59A16] mx-auto" />
+                <div className="text-base font-extrabold text-[#3F3F3F]">{property.sqft} Sq.Ft</div>
+                <div className="text-[11px] text-[#666666] font-semibold">Living Area</div>
+              </div>}
+
+              <div className="space-y-1">
+                <Users className="w-6 h-6 text-[#F59A16] mx-auto" />
+                <div className="text-base font-extrabold text-[#3F3F3F]">{property.maxGuests} Guests</div>
+                <div className="text-[11px] text-[#666666] font-semibold">Max Capacity</div>
+              </div>
+
+              {!property.isSource && <>
+              <div className="space-y-1">
+                <UserCheck className="w-6 h-6 text-[#F59A16] mx-auto" />
+                <div className="text-base font-extrabold text-[#3F3F3F]">24/7 Caretaker</div>
+                <div className="text-[11px] text-[#666666] font-semibold">Dedicated Staff</div>
+              </div>
+
+              <div className="space-y-1">
+                <Wifi className="w-6 h-6 text-[#F59A16] mx-auto" />
+                <div className="text-base font-extrabold text-[#3F3F3F]">High-Speed</div>
+                <div className="text-[11px] text-[#666666] font-semibold">Free 24x7 Wi-Fi</div>
+              </div>
+              </>}
+            </div>
+
+            {/* In-Page Section Tabs */}
+            <nav aria-label="Property sections" className="sticky top-28 z-30 flex gap-2 overflow-x-auto bg-[#FAFAF8]/95 py-3 backdrop-blur-md">
+              {[
+                { id: 'overview', icon: '🏠', label: 'Overview' },
+                { id: 'details-table', icon: '📋', label: 'Details Specs' },
+                { id: 'amenities', icon: '✨', label: 'Features & Amenities' },
+                { id: 'location-map', icon: '📍', label: 'Location & Transit' },
+                ...(!property.isSource ? [{ id: 'reviews', icon: '⭐', label: `Reviews (${property.reviewCount})` }] : []),
+                { id: 'house-rules', icon: '📜', label: 'House Rules' },
+              ].map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => setActiveSection(item.id)}
+                  aria-current={activeSection === item.id ? 'location' : undefined}
+                  className={`shrink-0 rounded-xl border px-3 py-2 text-xs font-bold shadow-xs transition-colors ${activeSection === item.id ? 'border-[#F59A16] bg-[#F59A16] text-[#1f1f1f]' : 'border-[#E8E8E8] bg-white text-[#3F3F3F] hover:border-[#F59A16]'}`}
+                >
+                  <span aria-hidden="true" className="mr-1.5">{item.icon}</span>{item.label}
+                </a>
+              ))}
+            </nav>
+
+            </div>
+
             {/* Overview */}
             <section id="overview" className="space-y-4 scroll-mt-28">
               <h2 className="text-xl font-extrabold text-[#3F3F3F]">
@@ -372,10 +384,10 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
 
           </div>
 
-          {/* RIGHT STICKY SIDEBAR (~30%) */}
+          {/* RIGHT SIDEBAR (~30%) */}
           <div id="booking-form" className="lg:col-span-5">
             <StickyBookingCard property={property} />
-            <div className="mt-5 rounded-2xl border border-[#E8E8E8] bg-white p-4 shadow-xs">
+            <div className="mt-6">
               <h2 className="mb-3 text-base font-extrabold text-[#3F3F3F]">Search Other Properties</h2>
               <SearchCard showApartmentType={false} areaLabel="Address / Area" />
             </div>

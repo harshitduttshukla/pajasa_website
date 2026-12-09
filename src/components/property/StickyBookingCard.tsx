@@ -68,7 +68,7 @@ export function StickyBookingCard({ property }: StickyBookingCardProps) {
   return (
     <>
       {/* Desktop Sticky Sidebar Card */}
-      <div className="sticky top-36 bg-white border border-[#E8E8E8] rounded-2xl p-6 shadow-xs space-y-6 text-[#3F3F3F]">
+      <div className="bg-white border border-[#E8E8E8] rounded-2xl p-6 shadow-xs space-y-6 text-[#3F3F3F]">
         
         {/* Concierge / Agent Profile Block */}
         <div className="p-4 rounded-xl bg-orange-50/60 border border-orange-100 flex items-center justify-between">
