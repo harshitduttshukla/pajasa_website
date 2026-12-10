@@ -12,8 +12,18 @@ export async function GET(request: Request) {
     if (citySlug && /^[a-z0-9-]+$/.test(citySlug) && /^[a-z]{2}$/.test(country) && search.get('view') === 'areas') {
       const city = await fetchCityByUri(`${country}/${citySlug}`);
       if (!city) return Response.json({ areas: [] }, { status: 404 });
-      const properties = await fetchProperties({ city_id: city.id, limit: 1000, include_children: true });
-      return Response.json({ areas: propertyAreas(listingsInLocation(properties.items, city), city.name) });
+      const [cityProperties, uriProperties, terms] = await Promise.all([
+        fetchProperties({ city_id: city.id, limit: 1000, include_children: true }),
+        fetchProperties({ uri_prefix: `${country}/${citySlug}`, limit: 1000 }),
+        fetchCities({ limit: 2000 }),
+      ]);
+      const areaTerms = terms.items
+        .filter((term) => term.taxonomy === 'listing-area' && (
+          term.parent_id === city.id || term.custom_uri?.startsWith(`${country}/${citySlug}/`)
+        ))
+        .map((term) => term.name);
+      const names = [...propertyAreas([...cityProperties.items, ...uriProperties.items], city.name), ...areaTerms];
+      return Response.json({ areas: [...new Map(names.map((name) => [name.trim().toLowerCase(), name.trim()])).values()].sort((a, b) => a.localeCompare(b)) });
     }
     if (Number.isSafeInteger(cityId) && cityId > 0 && search.get('view') === 'cards') {
       const cities = await fetchCities({ limit: 2000 });

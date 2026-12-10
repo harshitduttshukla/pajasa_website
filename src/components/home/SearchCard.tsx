@@ -6,7 +6,7 @@ import { BedDouble, Building2, Check, MapPin, Search, X } from 'lucide-react';
 import { fetchCities, type BackendCity } from '@/lib/api';
 import { areaPath, areaSlug } from '@/lib/areaLinks';
 
-type Option = { value: string; label: string };
+type Option = { value: string; label: string; keywords?: string[] };
 
 export function SearchableDropdown({
   label,
@@ -48,7 +48,9 @@ export function SearchableDropdown({
 
   const selected = options.find((o) => o.value === value);
   const q = query.trim().toLowerCase();
-  const list = q ? options.filter((o) => o.label.toLowerCase().includes(q)) : [];
+  const list = q ? options.filter((o) =>
+    o.label.toLowerCase().includes(q) || o.keywords?.some((keyword) => keyword.includes(q))
+  ) : [];
   const showSuggestions = open && q.length > 0;
 
   const pick = (v: string) => {
@@ -152,6 +154,14 @@ export function SearchableDropdown({
 }
 
 const APT_TYPES = ['1 BHK', '2 BHK', '3 BHK', 'Studio'];
+
+const RELATED_AREA_SEARCHES: Record<string, Record<string, string[]>> = {
+  mumbai: {
+    'hiranandani gardens': ['powai'],
+    'hiranandani hospital': ['powai'],
+    chandivali: ['powai'],
+  },
+};
 
 function FieldLabel({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) {
   return (
@@ -272,7 +282,11 @@ export function SearchCard({
           placeholder={citySlug ? 'All Areas' : 'Select Area'}
           searchPlaceholder="Type an area name"
           value={location}
-          options={localities.map((l) => ({ value: l, label: l }))}
+          options={localities.map((l) => ({
+            value: l,
+            label: l,
+            keywords: RELATED_AREA_SEARCHES[citySlug]?.[l.toLowerCase()],
+          }))}
           onChange={setLocation}
           disabled={!citySlug}
           loading={areasLoading}

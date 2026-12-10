@@ -418,7 +418,7 @@ export const MUMBAI_LANDING_HTML = `
   <!-- ===================================================================== -->
   <!-- SECTION E: APARTMENT TYPES AND WHAT THEY COST -->
   <section class="pt-8 pb-16 lg:pt-8 lg:pb-20 bg-[#F8F7F4] border-t border-b border-[#E6E1D6]">
-    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#292929]">
         Serviced Apartment Types and Nightly Rates in Mumbai
       </h2>
