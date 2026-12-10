@@ -65,6 +65,8 @@ export interface BackendProperty {
   category?: string | null;
   rent_type?: string | null;
   city_id?: number | null;
+  area_ids?: number[];
+  city_ids?: number[];
   neighborhood?: string | null;
   address?: string | null;
   state?: string | null;
