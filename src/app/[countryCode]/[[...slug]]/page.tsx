@@ -11,7 +11,7 @@ import { CityLandingHero } from '@/components/city/CityLandingHero';
 import { buildCityLandingHtml } from '@/components/city/cityLandingData';
 import { MUMBAI_LANDING_HTML } from '@/components/city/mumbaiLandingHtml';
 import { PUNE_LANDING_HTML } from '@/components/city/puneLandingHtml';
-import { areaSlug } from '@/lib/areaLinks';
+import { areaPath, areaSlug } from '@/lib/areaLinks';
 import { propertyArea } from '@/lib/propertyAreas';
 import { listingsInLocation } from '@/lib/locationListings';
 import type { BackendCity } from '@/lib/api';
@@ -147,9 +147,13 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
   if (r.parts.length === 3) {
     const parent = await fetchCityByUri(r.parts.slice(0, 2).join('/')).catch(() => null);
     if (parent) {
-      const res = await fetchProperties({ city_id: parent.id, limit: 1000, include_children: true });
+      const res = await fetchProperties({ uri_prefix: r.parts.slice(0, 2).join('/'), limit: 1000, sort_by: 'source_order' });
       const name = r.parts[2].replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
-      const items = res.items.filter((item) => areaSlug(propertyArea(item, parent.name)) === r.parts[2]);
+      const areaUrl = `/${r.parts.join('/')}/`;
+      const items = res.items.filter((item) => {
+        const area = propertyArea(item, parent.name);
+        return area && (areaSlug(area) === r.parts[2] || areaPath(r.parts[1], area) === areaUrl);
+      });
       if (!items.length || r.page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
       return (
         <>

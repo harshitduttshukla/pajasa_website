@@ -104,7 +104,7 @@ export const MUMBAI_LANDING_HTML = `
   <!-- 4. WARM CREAM EDITORIAL & COMPARISON SECTIONS (Sections A - D)        -->
   <!-- ===================================================================== -->
   <section id="about-pajasa" class="pt-16 pb-0 lg:pt-24 lg:pb-0 bg-[#F7F4EE] border-t border-[#E6E1D6]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 
       <div>
         <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] tracking-tight">
@@ -191,27 +191,27 @@ export const MUMBAI_LANDING_HTML = `
         <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">1–6 nights</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Business trips</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">short term rental apartments in mumbai</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Nightly rates on studios and 1 BHKS, for client meetings and short visits.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">1–3 weeks</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Projects and training</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">Weekly Service Apartments in Mumbai</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Weekly stays for audits, site visits and induction programmes.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">1 month</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Monthly service apartments</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">service apartments in mumbai for 1 month</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Monthly rentals bring the nightly cost down, with utilities included.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">2 months</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Assignments</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">service apartments in mumbai for 2 months or more</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Service apartments in Mumbai for 2 months suit project phases and house-hunting during a move.</p>
           </div>
           <div class="border-t-2 border-[#F59A16] pt-4">
             <h3 class="font-display font-bold text-base text-[#3F3F3F]">3 months or more</h3>
-            <span class="block text-xs font-bold text-[#F59A16] mt-1">Long-term corporate lease</span>
+            <span class="block text-xs font-bold text-[#F59A16] mt-1">service apartments in mumbai monthly basis</span>
             <p class="mt-2.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">Extended stay rentals with monthly consolidated GST invoicing.</p>
           </div>
         </div>
@@ -312,7 +312,7 @@ export const MUMBAI_LANDING_HTML = `
       </div>
 
       <!-- SECTION D: Which Mumbai area is right for you? -->
-      <div class="max-w-[1020px] mx-auto">
+      <div>
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#292929] tracking-tight">
           Which Mumbai area is right for you?
         </h2>
@@ -432,33 +432,33 @@ export const MUMBAI_LANDING_HTML = `
             <th class="py-5 px-4 font-bold w-[30%]">Type</th><th class="py-5 px-4 font-bold w-[28%]">Best for</th><th class="py-5 px-4 font-bold w-[26%]">Example areas</th><th class="py-5 px-4 font-bold">Nightly rate <span class="font-normal">(approx)</span></th>
           </tr></thead>
           <tbody class="divide-y divide-[#E6E1D6] text-[#555555]">
-            <tr><td class="py-5 px-4 font-bold text-[#292929]">Private Room in 4 BHK Shared Apartment</td><td class="py-5 px-4">A solo traveller who wants a shared home</td><td class="py-5 px-4">BKC</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹6,000–7,000</td></tr>
-            <tr><td class="py-5 px-4 font-bold text-[#292929]">1 BHK Serviced Apartment</td><td class="py-5 px-4">Professionals and couples</td><td class="py-5 px-4">Hiranandani Gardens, Powai</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹8,000–9,000</td></tr>
-            <tr><td class="py-5 px-4 font-bold text-[#292929]">Studio Serviced Apartment</td><td class="py-5 px-4">Short trips and solo stays</td><td class="py-5 px-4">Juhu</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹8,500–9,500</td></tr>
-            <tr><td class="py-5 px-4 font-bold text-[#292929]">2 BHK Serviced Apartment</td><td class="py-5 px-4">Two colleagues, families, extended stays</td><td class="py-5 px-4">Powai, Lower Parel, Kalina, Goregaon</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹10,000–12,500</td></tr>
-            <tr><td class="py-5 px-4 font-bold text-[#292929]">3 BHK Serviced Apartment</td><td class="py-5 px-4">Teams and group bookings</td><td class="py-5 px-4">Powai, Hiranandani</td><td class="py-5 px-4 font-bold text-[#292929] whitespace-nowrap">₹10,500–12,500</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">Private Room in 4 BHK Shared Apartment</td><td class="py-5 px-4">A solo traveller who wants a shared home</td><td class="py-5 px-4">BKC</td><td class="py-5 px-4 font-normal text-[#292929] whitespace-nowrap">₹6,000–7,000</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">1 BHK Serviced Apartment</td><td class="py-5 px-4">Professionals and couples</td><td class="py-5 px-4">Hiranandani Gardens, Powai</td><td class="py-5 px-4 font-normal text-[#292929] whitespace-nowrap">₹8,000–9,000</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">Studio Serviced Apartment</td><td class="py-5 px-4">Short trips and solo stays</td><td class="py-5 px-4">Juhu</td><td class="py-5 px-4 font-normal text-[#292929] whitespace-nowrap">₹8,500–9,500</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">2 BHK Serviced Apartment</td><td class="py-5 px-4">Two colleagues, families, extended stays</td><td class="py-5 px-4">Powai, Lower Parel, Kalina, Goregaon</td><td class="py-5 px-4 font-normal text-[#292929] whitespace-nowrap">₹10,000–12,500</td></tr>
+            <tr><td class="py-5 px-4 font-bold text-[#292929]">3 BHK Serviced Apartment</td><td class="py-5 px-4">Teams and group bookings</td><td class="py-5 px-4">Powai, Hiranandani</td><td class="py-5 px-4 font-normal text-[#292929] whitespace-nowrap">₹10,500–12,500</td></tr>
           </tbody>
         </table>
         <div class="space-y-3 px-1 pb-1 sm:hidden">
           <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 text-sm">
             <h4 class="font-bold text-base text-[#292929]">Private Room in 4 BHK Shared Apartment</h4>
-            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">A solo traveller who wants a shared home</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">BKC</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹6,000–7,000</dd></dl>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">A solo traveller who wants a shared home</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">BKC</dd><dt class="font-bold">Nightly rate</dt><dd class="font-normal text-[#292929]">₹6,000–7,000</dd></dl>
           </article>
           <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 text-sm">
             <h4 class="font-bold text-base text-[#292929]">1 BHK Serviced Apartment</h4>
-            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Professionals and couples</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Hiranandani Gardens, Powai</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹8,000–9,000</dd></dl>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Professionals and couples</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Hiranandani Gardens, Powai</dd><dt class="font-bold">Nightly rate</dt><dd class="font-normal text-[#292929]">₹8,000–9,000</dd></dl>
           </article>
           <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 text-sm">
             <h4 class="font-bold text-base text-[#292929]">Studio Serviced Apartment</h4>
-            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Short trips and solo stays</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Juhu</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹8,500–9,500</dd></dl>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Short trips and solo stays</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Juhu</dd><dt class="font-bold">Nightly rate</dt><dd class="font-normal text-[#292929]">₹8,500–9,500</dd></dl>
           </article>
           <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 text-sm">
             <h4 class="font-bold text-base text-[#292929]">2 BHK Serviced Apartment</h4>
-            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Two colleagues, families, extended stays</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Powai, Lower Parel, Kalina, Goregaon</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹10,000–12,500</dd></dl>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Two colleagues, families, extended stays</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Powai, Lower Parel, Kalina, Goregaon</dd><dt class="font-bold">Nightly rate</dt><dd class="font-normal text-[#292929]">₹10,000–12,500</dd></dl>
           </article>
           <article class="rounded-xl border border-[#E6E1D6] border-l-4 border-l-[#E4A51B] bg-white px-4 py-5 text-sm">
             <h4 class="font-bold text-base text-[#292929]">3 BHK Serviced Apartment</h4>
-            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Teams and group bookings</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Powai, Hiranandani</dd><dt class="font-bold">Nightly rate</dt><dd class="font-bold text-[#292929]">₹10,500–12,500</dd></dl>
+            <dl class="mt-4 grid grid-cols-[108px_1fr] gap-y-3"><dt class="font-bold">Best for</dt><dd class="text-[#555555]">Teams and group bookings</dd><dt class="font-bold">Example areas</dt><dd class="text-[#555555]">Powai, Hiranandani</dd><dt class="font-bold">Nightly rate</dt><dd class="font-normal text-[#292929]">₹10,500–12,500</dd></dl>
           </article>
         </div>
       </div>
@@ -666,12 +666,12 @@ export const MUMBAI_LANDING_HTML = `
   <!-- ===================================================================== -->
   <section class="pt-8 pb-16 lg:pt-12 lg:pb-20 bg-[#F7F4EE] text-[#3F3F3F]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="text-center max-w-6xl mx-auto mb-14">
         <span class="text-xs font-bold uppercase tracking-widest text-[#F59A16]">SIMPLE 6-STEP PROCESS</span>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] mt-2">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#3F3F3F] mt-2 lg:whitespace-nowrap">
           How to book Service Apartments in Mumbai Monthly Basis
         </h2>
-        <p class="text-sm sm:text-base text-[#666666] mt-3">
+        <p class="text-sm sm:text-base text-[#666666] mt-3 max-w-3xl mx-auto">
           A transparent, zero-brokerage workflow tailored for monthly corporate bookings and executive relocations.
         </p>
       </div>

@@ -9,6 +9,9 @@ interface PropertyMapProps {
 }
 
 export function PropertyMap({ property }: PropertyMapProps) {
+  const { lat, lng } = property.locationCoords;
+  const hasCoordinates = Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && lng !== 0;
+  const mapQuery = hasCoordinates ? `${lat},${lng}` : [property.address, property.locality, property.city].filter(Boolean).join(', ') || property.title;
   const getIconForType = (type: string) => {
     switch (type) {
       case 'metro': return <Train className="w-4 h-4 text-sky-400" />;
@@ -54,7 +57,7 @@ export function PropertyMap({ property }: PropertyMapProps) {
 
         {/* Map Watermark CTA */}
         <a
-          href={`https://maps.google.com/?q=${property.locationCoords.lat},${property.locationCoords.lng}`}
+          href={`https://maps.google.com/?q=${encodeURIComponent(mapQuery)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="absolute bottom-4 right-4 z-10 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-lg"

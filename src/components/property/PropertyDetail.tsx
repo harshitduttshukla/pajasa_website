@@ -256,7 +256,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
               {[
                 { id: 'overview', icon: '🏠', label: 'Overview' },
                 { id: 'details-table', icon: '📋', label: 'Details Specs' },
-                { id: 'amenities', icon: '✨', label: 'Features & Amenities' },
+                ...(property.amenities.length > 0 ? [{ id: 'amenities', icon: '✨', label: 'Features & Amenities' }] : []),
                 { id: 'location-map', icon: '📍', label: 'Location & Transit' },
                 ...(!property.isSource ? [{ id: 'reviews', icon: '⭐', label: `Reviews (${property.reviewCount})` }] : []),
                 { id: 'house-rules', icon: '📜', label: 'House Rules' },
@@ -337,7 +337,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
             </section>
 
             {/* Features & Amenities Tag Grid */}
-            <section id="amenities" className="space-y-4 scroll-mt-28">
+            {property.amenities.length > 0 && <section id="amenities" className="space-y-4 scroll-mt-28">
               <h2 className="text-xl font-extrabold text-[#3F3F3F]">
                 Features & Included Amenities
               </h2>
@@ -355,7 +355,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
                   </div>
                 ))}
               </div>
-            </section>
+            </section>}
 
             {/* Location & Transit Map */}
             <section id="location-map" className="scroll-mt-28">

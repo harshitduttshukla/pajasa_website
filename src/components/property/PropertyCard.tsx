@@ -53,13 +53,13 @@ export function PropertyCard({ property, badgeText, onBookNow }: PropertyCardPro
           </div>}
 
           <Link href={href} className="block after:absolute after:inset-0">
-            <h3 className="text-lg font-bold text-[#1f2937] group-hover:text-[#F59A16] transition-colors line-clamp-1">
+            <h3 className="text-lg font-bold text-[#1f2937] group-hover:text-[#F59A16] transition-colors break-words">
               {property.title}
             </h3>
           </Link>
 
-          <div className="mt-3 flex items-baseline justify-between gap-3">
-            <div className="whitespace-nowrap">
+          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+            <div>
               <span className="text-xl font-extrabold text-[#1f2937]">{formatCurrency(property.pricePerNight)}</span>
               <span className="text-xs font-medium text-[#666666]"> / per night</span>
             </div>

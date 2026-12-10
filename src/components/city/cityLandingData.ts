@@ -145,9 +145,9 @@ export function renderCityCards(items: BackendProperty[], city: string, page?: n
                     ${PIN}
                     <span class="truncate">${linkedArea}</span>
                   </div>
-                  <h3 class="font-display font-bold text-lg text-[#3F3F3F] group-hover:text-[#e08a0b] transition-colors line-clamp-1"><a href="${href}">${title}</a></h3>
-                  <div class="mt-3 flex items-baseline justify-between gap-3">
-                    <div class="whitespace-nowrap">${price}</div>
+                  <h3 class="font-display font-bold text-lg text-[#3F3F3F] group-hover:text-[#e08a0b] transition-colors break-words"><a href="${href}">${title}</a></h3>
+                  <div class="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+                    <div>${price}</div>
                     <a href="${href}" class="text-xs font-bold text-[#F59A16] hover:text-[#e08a0b] underline whitespace-nowrap">View Property →</a>
                   </div>
                 </div>
