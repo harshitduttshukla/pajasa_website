@@ -200,43 +200,36 @@ export function SearchCard({
   const [selectedCountryCode, setSelectedCountryCode] = useState(countryCode);
   const [location, setLocation] = useState(initialArea);
   const [aptType, setAptType] = useState('');
-  const [cityAreas, setCityAreas] = useState<string[]>([]);
   const [availableCities, setAvailableCities] = useState<BackendCity[]>([]);
-  const [areasLoading, setAreasLoading] = useState(false);
-  const [loadAreas, setLoadAreas] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     fetchCities({ limit: 2000 })
-      .then((result) => { if (!cancelled) setAvailableCities(result.items.filter((item) => item.taxonomy === 'listing-city')); })
+      .then((result) => { if (!cancelled) setAvailableCities(result.items); })
       .catch(() => { if (!cancelled) setAvailableCities([]); });
     return () => { cancelled = true; };
   }, []);
 
-  useEffect(() => {
-    if (!loadAreas || !citySlug || (citySlug === city && areas)) return;
-    let cancelled = false;
-    fetch(`/api/location-data?country=${encodeURIComponent(selectedCountryCode)}&city=${encodeURIComponent(citySlug)}&view=areas`)
-      .then((response) => {
-        if (!response.ok) throw new Error('Failed to load areas');
-        return response.json() as Promise<{ areas: string[] }>;
-      })
-      .then((result) => {
-        if (!cancelled) setCityAreas(result.areas);
-      })
-      .catch(() => { if (!cancelled) setCityAreas([]); })
-      .finally(() => { if (!cancelled) setAreasLoading(false); });
-    return () => { cancelled = true; };
-  }, [citySlug, selectedCountryCode, city, areas, loadAreas]);
-
-  const cityOptions = availableCities.map((item) => {
+  const cityOptions = availableCities.filter((item) => item.taxonomy === 'listing-city').map((item) => {
     const parts = (item.custom_uri || '').split('/');
     return { value: parts[1] || item.slug, label: item.name, country: parts[0] || 'in' };
   });
 
-  const localities = citySlug === city && areas
-    ? areas
-    : cityAreas.length ? cityAreas : citySlug === city && initialArea ? [initialArea] : [];
+  const selectedCity = availableCities.find((item) =>
+    item.taxonomy === 'listing-city' &&
+    (item.custom_uri || '').replace(/^\/+|\/+$/g, '') === `${selectedCountryCode}/${citySlug}`
+  );
+  const termAreas = availableCities
+    .filter((item) => item.taxonomy === 'listing-area' && (
+      item.parent_id === selectedCity?.id ||
+      item.custom_uri?.startsWith(`${selectedCountryCode}/${citySlug}/`)
+    ))
+    .map((item) => item.name);
+  const localities = [...new Set([
+    ...(citySlug === city ? areas || [] : []),
+    ...termAreas,
+    ...(citySlug === city && initialArea ? [initialArea] : []),
+  ])].sort((a, b) => a.localeCompare(b));
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -268,9 +261,6 @@ export function SearchCard({
             setCitySlug(v);
             setSelectedCountryCode(cityOptions.find((option) => option.value === v)?.country || 'in');
             setLocation('');
-            setCityAreas([]);
-            setLoadAreas(false);
-            setAreasLoading(false);
           }}
         />
       </div>
@@ -289,13 +279,6 @@ export function SearchCard({
           }))}
           onChange={setLocation}
           disabled={!citySlug}
-          loading={areasLoading}
-          onFocus={() => {
-            if (citySlug && !cityAreas.length && !(citySlug === city && areas)) {
-              setAreasLoading(true);
-              setLoadAreas(true);
-            }
-          }}
         />
       </div>
 
