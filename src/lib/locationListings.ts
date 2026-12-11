@@ -4,7 +4,10 @@ import type { BackendCity, BackendProperty } from '@/lib/api';
 // Check the location actually assigned to each listing before rendering it.
 export function listingsInLocation(items: BackendProperty[], location: BackendCity): BackendProperty[] {
   if (location.taxonomy === 'listing-area' || location.custom_uri?.split('/').filter(Boolean).length === 3) {
-    return items.filter((item) => item.area_ids?.includes(location.id) ?? item.city_id === location.id);
+    const uriPrefix = `${location.custom_uri?.replace(/^\/+|\/+$/g, '').toLowerCase()}/`;
+    return items.filter((item) => item.area_ids?.includes(location.id) ?? (
+      item.city_id === location.id || Boolean(location.custom_uri && item.source_uri?.toLowerCase().startsWith(uriPrefix))
+    ));
   }
   if (items.some((item) => item.city_ids)) {
     return items.filter((item) => item.city_ids?.includes(location.id) ?? item.city_id === location.id);

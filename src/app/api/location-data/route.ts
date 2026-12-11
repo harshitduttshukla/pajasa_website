@@ -1,5 +1,5 @@
 import { fetchCityByUri, fetchCities, fetchProperties } from '@/lib/api';
-import { propertyAreas } from '@/lib/propertyAreas';
+import { areaDisplayName, propertyAreas } from '@/lib/propertyAreas';
 import { listingsInLocation } from '@/lib/locationListings';
 
 export async function GET(request: Request) {
@@ -9,6 +9,10 @@ export async function GET(request: Request) {
   const cityId = Number(search.get('city_id'));
 
   try {
+    if (search.get('view') === 'cities') {
+      const cities = await fetchCities({ limit: 2000 });
+      return Response.json({ items: cities.items });
+    }
     if (citySlug && /^[a-z0-9-]+$/.test(citySlug) && /^[a-z]{2}$/.test(country) && search.get('view') === 'areas') {
       const city = await fetchCityByUri(`${country}/${citySlug}`);
       if (!city) return Response.json({ areas: [] }, { status: 404 });
@@ -21,7 +25,7 @@ export async function GET(request: Request) {
         .filter((term) => term.taxonomy === 'listing-area' && (
           term.parent_id === city.id || term.custom_uri?.startsWith(`${country}/${citySlug}/`)
         ))
-        .map((term) => term.name);
+        .map((term) => areaDisplayName(term.name, city.name));
       const names = [...propertyAreas([...cityProperties.items, ...uriProperties.items], city.name), ...areaTerms];
       return Response.json({ areas: [...new Map(names.map((name) => [name.trim().toLowerCase(), name.trim()])).values()].sort((a, b) => a.localeCompare(b)) });
     }

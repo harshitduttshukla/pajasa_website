@@ -2,9 +2,11 @@
 
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { BedDouble, Building2, Check, MapPin, Search, X } from 'lucide-react';
-import { fetchCities, type BackendCity } from '@/lib/api';
+import { BedDouble, Building2, Check, Globe, MapPin, Search, X } from 'lucide-react';
+import type { BackendCity } from '@/lib/api';
 import { areaPath, areaSlug } from '@/lib/areaLinks';
+import { areaDisplayName } from '@/lib/propertyAreas';
+import { LOCATIONS_DATA } from '@/config/locationsData';
 
 type Option = { value: string; label: string; keywords?: string[] };
 
@@ -155,6 +157,16 @@ export function SearchableDropdown({
 
 const APT_TYPES = ['1 BHK', '2 BHK', '3 BHK', 'Studio'];
 
+const COUNTRY_FLAGS: Record<string, string> = {
+  in: '🇮🇳', uk: '🇬🇧', sg: '🇸🇬', ae: '🇦🇪', us: '🇺🇸',
+};
+
+const COUNTRY_OPTIONS = LOCATIONS_DATA.map((c) => ({
+  value: c.code,
+  label: c.country,
+  flag: COUNTRY_FLAGS[c.code] || '🌍',
+}));
+
 const RELATED_AREA_SEARCHES: Record<string, Record<string, string[]>> = {
   mumbai: {
     'hiranandani gardens': ['powai'],
@@ -204,16 +216,21 @@ export function SearchCard({
 
   useEffect(() => {
     let cancelled = false;
-    fetchCities({ limit: 2000 })
+    fetch('/api/location-data?view=cities')
+      .then((response) => {
+        if (!response.ok) throw new Error('Failed to load cities');
+        return response.json() as Promise<{ items: BackendCity[] }>;
+      })
       .then((result) => { if (!cancelled) setAvailableCities(result.items); })
       .catch(() => { if (!cancelled) setAvailableCities([]); });
     return () => { cancelled = true; };
   }, []);
 
-  const cityOptions = availableCities.filter((item) => item.taxonomy === 'listing-city').map((item) => {
+  const allCityOptions = availableCities.filter((item) => item.taxonomy === 'listing-city').map((item) => {
     const parts = (item.custom_uri || '').split('/');
     return { value: parts[1] || item.slug, label: item.name, country: parts[0] || 'in' };
   });
+  const cityOptions = allCityOptions.filter((item) => item.country === selectedCountryCode);
 
   const selectedCity = availableCities.find((item) =>
     item.taxonomy === 'listing-city' &&
@@ -224,7 +241,7 @@ export function SearchCard({
       item.parent_id === selectedCity?.id ||
       item.custom_uri?.startsWith(`${selectedCountryCode}/${citySlug}/`)
     ))
-    .map((item) => item.name);
+    .map((item) => areaDisplayName(item.name, selectedCity?.name || ''));
   const localities = [...new Set([
     ...(citySlug === city ? areas || [] : []),
     ...termAreas,
@@ -250,6 +267,24 @@ export function SearchCard({
       className="w-full bg-white rounded-3xl p-4 sm:p-6 shadow-2xl text-[#3F3F3F] space-y-3 sm:space-y-5"
     >
       <div>
+        <FieldLabel icon={Globe}>Select Country</FieldLabel>
+        <select
+          value={selectedCountryCode}
+          onChange={(e) => {
+            setSelectedCountryCode(e.target.value);
+            setCitySlug('');
+            setLocation('');
+          }}
+          className="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-[#E0E0E0] bg-white text-sm font-medium text-[#3F3F3F] outline-none appearance-none cursor-pointer"
+          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")", backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
+        >
+          {COUNTRY_OPTIONS.map((c) => (
+            <option key={c.value} value={c.value}>{c.flag}  {c.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
         <FieldLabel icon={MapPin}>City</FieldLabel>
         <SearchableDropdown
           label="Select City"
@@ -259,7 +294,6 @@ export function SearchCard({
           options={cityOptions}
           onChange={(v) => {
             setCitySlug(v);
-            setSelectedCountryCode(cityOptions.find((option) => option.value === v)?.country || 'in');
             setLocation('');
           }}
         />

@@ -1,8 +1,13 @@
 import type { BackendProperty } from '@/lib/api';
 
-export function propertyArea(property: BackendProperty, city: string): string {
+export function areaDisplayName(area: string, city: string): string {
+  if (!city) return area.trim();
   const cityRe = new RegExp(`[,\\s]+${city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
-  const neighborhood = (property.neighborhood || '').trim().replace(cityRe, '').trim();
+  return area.trim().replace(cityRe, '').trim();
+}
+
+export function propertyArea(property: BackendProperty, city: string): string {
+  const neighborhood = areaDisplayName(property.neighborhood || '', city);
   if (neighborhood) return neighborhood;
   return '';
 }

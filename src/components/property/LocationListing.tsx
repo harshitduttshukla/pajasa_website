@@ -12,6 +12,7 @@ import { fetchProperties, fetchCities, transformBackendProperty, BackendCity } f
 import { APARTMENT_TYPES, apartmentTypeBucket } from '@/lib/utils';
 import { CityContent, PER_PAGE, Pagination } from '@/components/property/CityContent';
 import { areaPath } from '@/lib/areaLinks';
+import { areaDisplayName } from '@/lib/propertyAreas';
 
 interface LocationListingProps {
   countryCode: string;
@@ -36,7 +37,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
 
   // Determine location query name based on slug or countryCode
   const locationName = useMemo(() => {
-    if (city) return city.name;
+    if (city) return city.parent_name ? areaDisplayName(city.name, city.parent_name) : city.name;
     if (slugArray.length > 1) {
       // e.g. /in/mumbai/powai -> Powai
       const rawLocality = slugArray[1].replace(/-/g, ' ');
@@ -57,7 +58,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
   }, [city, countryCode, slugArray]);
 
   // City pages filter by area (locality) within the city; other pages by city.
-  const defaultArea = city ? '' : locationName;
+  const defaultArea = city || slugArray.length === 0 ? '' : locationName;
   const [selectedArea, setSelectedArea] = useState(defaultArea);
   const [selectedTypes, setSelectedTypes] = useState<string[]>(APARTMENT_TYPES.some((type) => type === initialType) ? [initialType] : []);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
@@ -93,7 +94,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
   // Area of a listing within the city. Listings without a neighbourhood fall back to
   // their address ("Behind SM Shetty school, Powai, Mumbai"): use its last part before the city.
   const areaOf = useCallback((p: Property) => {
-    const skip = new Set([city?.name.toLowerCase(), 'india', 'maharashtra']);
+    const skip = new Set([city?.name.toLowerCase(), city?.parent_name?.toLowerCase(), 'india', 'maharashtra']);
     const parts = (p.locality || '').split(',').map((x) => x.trim()).filter((x) => x && !skip.has(x.toLowerCase()) && !/^\d+$/.test(x));
     const area = parts[parts.length - 1] ?? '';
     return area.length <= 30 ? area : '';
@@ -131,12 +132,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
         const query = selectedArea.toLowerCase();
         const matchesCity = property.city.toLowerCase().includes(query);
         const matchesLocality = property.locality.toLowerCase().includes(query);
-        const matchesDesc = property.description.toLowerCase().includes(query);
-        if (!matchesCity && !matchesLocality && !matchesDesc) {
-          if (properties.some(p => p.city.toLowerCase().includes(query))) {
-            return false;
-          }
-        }
+        if (!matchesCity && !matchesLocality) return false;
       }
       if (selectedTypes.length > 0 && !selectedTypes.includes(apartmentTypeBucket(property))) return false;
       return true;
@@ -168,7 +164,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
         {!heroProvided && (city ? (
           <div className="mb-8 rounded-2xl bg-[#F5F1E8] px-6 py-10 sm:px-10 sm:py-14">
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[#29264E] tracking-tight">
-              Luxury Service Apartments in {city.name}
+              Luxury Service Apartments in {locationName}
             </h1>
           </div>
         ) : (
@@ -192,7 +188,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
           <div className="lg:col-span-3 lg:sticky lg:top-36">
             <PropertyFilters
               areaLabel={city ? 'Search by Area' : 'Search by City'}
-              allAreasLabel={city ? `All Areas in ${city.name}` : 'All Cities'}
+              allAreasLabel={city ? `All Areas in ${locationName}` : 'All Cities'}
               areas={areaOptions}
               selectedArea={selectedArea}
               setSelectedArea={(area) => {

@@ -1,4 +1,5 @@
 import { SearchCard } from '@/components/home/SearchCard';
+import { areaDisplayName } from '@/lib/propertyAreas';
 
 export function CityLandingHero({ city, area, citySlug, areaHref, countryCode = 'in' }: {
   city: string;
@@ -7,9 +8,7 @@ export function CityLandingHero({ city, area, citySlug, areaHref, countryCode = 
   areaHref?: string;
   countryCode?: string;
 }) {
-  const location = area
-    ? (area.toLowerCase().includes(city.toLowerCase()) ? area : `${area}, ${city}`)
-    : city;
+  const location = area ? areaDisplayName(area, city) : city;
   return (
     <section className="city-landing relative overflow-hidden pt-20 bg-[#F5F1E8] text-[#29264E]">
       {/* Decorative grid behind the hero; fades out toward the edges */}
@@ -34,7 +33,7 @@ export function CityLandingHero({ city, area, citySlug, areaHref, countryCode = 
           </p>
         </div>
         <div className="w-full sm:max-w-sm lg:w-[380px] shrink-0 mx-auto lg:mx-0">
-          <SearchCard city={citySlug || city.toLowerCase().replace(/\s+/g, '-')} cityLabel={city} countryCode={countryCode} initialArea={area} initialAreaHref={areaHref} />
+          <SearchCard city={citySlug || city.toLowerCase().replace(/\s+/g, '-')} cityLabel={city} countryCode={countryCode} initialArea={area ? location : undefined} initialAreaHref={areaHref} />
         </div>
       </div>
     </section>

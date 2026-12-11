@@ -70,7 +70,7 @@ async function resolve(params: LocationPageProps['params']) {
 
   const city = await fetchCityByUri(uri).catch(() => null);
   if (city) return { kind: 'city' as const, countryCode, slug, city, page, uri };
-  if (page === 1 && parts.length > 2) {
+  if (page === 1 && parts.length >= 2) {
     const property = await fetchPropertyByUri(uri).catch(() => null);
     if (property) return { kind: 'property' as const, property };
   }
@@ -190,5 +190,5 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
     }
   }
 
-  return <LocationListing countryCode={r.countryCode} slug={r.slug} />;
+  notFound();
 }
