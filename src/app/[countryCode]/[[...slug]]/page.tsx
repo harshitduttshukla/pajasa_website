@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { LocationListing } from '@/components/property/LocationListing';
 import { PropertyDetail } from '@/components/property/PropertyDetail';
-import { PER_PAGE } from '@/components/property/CityContent';
+import { CityContent, CityEnquiry, CityGuide, getCityStats, PER_PAGE } from '@/components/property/CityContent';
 import { fetchCityByUri, fetchProperties, fetchPropertyByUri, transformBackendProperty } from '@/lib/api';
 import { SourceCanonical, sourceMetadata } from '@/lib/seo';
 import { CityLanding } from '@/components/city/CityLanding';
@@ -46,7 +46,13 @@ async function CustomCityListings({ location, city, template, page, basePath }: 
   const items = listingsInLocation(res.items, location);
   if (!items.length || page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
   const content = template.replace(/^\s*<section id="home"[\s\S]*?<\/section>/, '');
-  return <CityLanding html={buildCityLandingHtml(content, city, items.slice((page - 1) * PER_PAGE, page * PER_PAGE), page, basePath, location.id, items.length, true)} />;
+  const html = buildCityLandingHtml(content, city, items.slice((page - 1) * PER_PAGE, page * PER_PAGE), page, basePath, location.id, items.length, true);
+  return (
+    <>
+      <CityLanding html={html} guide={<CityGuide city={location} countryCode="in" stats={getCityStats(items)} />} />
+      <CityEnquiry cityName={location.name} />
+    </>
+  );
 }
 
 interface LocationPageProps {
@@ -117,17 +123,20 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
       );
     }
     const res = await fetchProperties({ city_id: r.city.id, limit: 1000, sort_by: 'source_order', include_children: true });
-    const properties = listingsInLocation(res.items, r.city).map(transformBackendProperty);
+    const items = listingsInLocation(res.items, r.city);
+    const properties = items.map(transformBackendProperty);
     if (!properties.length) notFound();
     if (r.page > Math.max(1, Math.ceil(properties.length / PER_PAGE))) notFound();
     // Yoast: paginated archives canonicalise to themselves
     const pagedCanonical = r.page > 1 && r.city.seo?.source_url ? `${r.city.seo.source_url}page/${r.page}/` : undefined;
     const isArea = r.uri.split('/').length === 3;
-    const parentName = r.city.parent_name || r.uri.split('/')[1].replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+    const parentName = isArea
+      ? r.city.parent_name || r.uri.split('/')[1].replace(/-/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+      : r.city.parent_name || undefined;
     return (
       <>
       <SourceCanonical seo={r.city.seo} href={pagedCanonical} />
-      {isArea && <CityLandingHero city={parentName} citySlug={r.uri.split('/')[1]} area={r.city.name} areaHref={`/${r.uri}/`} countryCode={r.countryCode} />}
+      {isArea && parentName && <CityLandingHero city={parentName} citySlug={r.uri.split('/')[1]} area={r.city.name} areaHref={`/${r.uri}/`} countryCode={r.countryCode} />}
       <LocationListing
         key={`${r.uri}:${selectedType}`}
         countryCode={r.countryCode}
@@ -137,7 +146,9 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
         page={r.page}
         initialType={selectedType}
         heroProvided={isArea}
-      />
+      >
+        <CityContent city={r.city} countryCode={r.countryCode} stats={getCityStats(items)} parentName={isArea || r.city.taxonomy === 'listing-area' ? parentName : undefined} />
+      </LocationListing>
       </>
     );
   }
@@ -155,6 +166,16 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
         return area && (areaSlug(area) === r.parts[2] || areaPath(r.parts[1], area) === areaUrl);
       });
       if (!items.length || r.page > Math.max(1, Math.ceil(items.length / PER_PAGE))) notFound();
+      const area: BackendCity = {
+        ...parent,
+        name,
+        taxonomy: 'listing-area',
+        parent_name: parent.name,
+        custom_uri: r.parts.join('/'),
+        count: items.length,
+        description: '',
+        seo: null,
+      };
       return (
         <>
           <CityLandingHero city={parent.name} citySlug={r.parts[1]} area={name} areaHref={`/${r.parts.join('/')}/`} countryCode={r.countryCode} />
@@ -162,13 +183,14 @@ export default async function LocationPropertiesPage({ params, searchParams }: L
             key={`${r.parts.join('/')}:${selectedType}`}
             countryCode={r.countryCode}
             slug={r.slug}
-            city={{ ...parent, name, custom_uri: r.parts.join('/'), description: '', seo: null }}
+            city={area}
             initialProperties={items.map(transformBackendProperty)}
             page={r.page}
             initialType={selectedType}
-            fallbackArea
             heroProvided
-          />
+          >
+            <CityContent city={area} countryCode={r.countryCode} stats={getCityStats(items)} parentName={parent.name} guideOnly />
+          </LocationListing>
         </>
       );
     }

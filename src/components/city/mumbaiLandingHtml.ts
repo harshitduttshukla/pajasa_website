@@ -103,6 +103,7 @@ export const MUMBAI_LANDING_HTML = `
   <!-- ===================================================================== -->
   <!-- 4. WARM CREAM EDITORIAL & COMPARISON SECTIONS (Sections A - D)        -->
   <!-- ===================================================================== -->
+  <!--CITY_GUIDE-->
   <section id="about-pajasa" class="pt-16 pb-0 lg:pt-24 lg:pb-0 bg-[#F7F4EE] border-t border-[#E6E1D6]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 

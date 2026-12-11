@@ -103,6 +103,7 @@ export const PUNE_LANDING_HTML = `
   <!-- ===================================================================== -->
   <!-- 4. WARM-CREAM (#F7F4EE) EDITORIAL, AMENITIES & COMPARISON SECTIONS    -->
   <!-- ===================================================================== -->
+  <!--CITY_GUIDE-->
   <section id="about-pajasa" class="py-16 lg:py-24 bg-[#F7F4EE] border-t border-[#E6E1D6]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 

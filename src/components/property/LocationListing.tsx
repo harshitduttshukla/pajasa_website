@@ -10,7 +10,7 @@ import { BookingModal } from '@/components/ui/BookingModal';
 import { Building2, MapPin, Search } from 'lucide-react';
 import { fetchProperties, fetchCities, transformBackendProperty, BackendCity } from '@/lib/api';
 import { APARTMENT_TYPES, apartmentTypeBucket } from '@/lib/utils';
-import { CityContent, PER_PAGE, Pagination } from '@/components/property/CityContent';
+import { PER_PAGE, Pagination } from '@/components/property/CityContent';
 import { areaPath } from '@/lib/areaLinks';
 import { areaDisplayName } from '@/lib/propertyAreas';
 
@@ -22,11 +22,11 @@ interface LocationListingProps {
   initialProperties?: Property[];
   page?: number;
   initialType?: string;
-  fallbackArea?: boolean;
+  children?: React.ReactNode;
   heroProvided?: boolean;
 }
 
-export function LocationListing({ countryCode: rawCountryCode, slug, city, initialProperties, page = 1, initialType = '', fallbackArea = false, heroProvided = false }: LocationListingProps) {
+export function LocationListing({ countryCode: rawCountryCode, slug, city, initialProperties, page = 1, initialType = '', children, heroProvided = false }: LocationListingProps) {
   const router = useRouter();
   const countryCode = rawCountryCode?.toLowerCase() || 'in';
   const slugArray = slug || [];
@@ -272,15 +272,7 @@ export function LocationListing({ countryCode: rawCountryCode, slug, city, initi
         </div>
       </div>
 
-      {city && !fallbackArea && (
-        <CityContent
-          city={city}
-          stats={initialProperties ? {
-            count: initialProperties.length,
-            minPrice: Math.min(...initialProperties.map((p) => p.pricePerNight).filter((n) => n > 0)) || undefined,
-          } : undefined}
-        />
-      )}
+      {children}
 
       <BookingModal
         isOpen={bookingModalOpen}

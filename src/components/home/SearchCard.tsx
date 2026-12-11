@@ -2,11 +2,10 @@
 
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { BedDouble, Building2, Check, Globe, MapPin, Search, X } from 'lucide-react';
+import { BedDouble, Building2, Check, MapPin, Search, X } from 'lucide-react';
 import type { BackendCity } from '@/lib/api';
 import { areaPath, areaSlug } from '@/lib/areaLinks';
 import { areaDisplayName } from '@/lib/propertyAreas';
-import { LOCATIONS_DATA } from '@/config/locationsData';
 
 type Option = { value: string; label: string; keywords?: string[] };
 
@@ -157,18 +156,8 @@ export function SearchableDropdown({
 
 const APT_TYPES = ['1 BHK', '2 BHK', '3 BHK', 'Studio'];
 
-const COUNTRY_FLAGS: Record<string, string> = {
-  in: '🇮🇳', uk: '🇬🇧', sg: '🇸🇬', ae: '🇦🇪', us: '🇺🇸',
-};
-
-const COUNTRY_OPTIONS = LOCATIONS_DATA.map((c) => ({
-  value: c.code,
-  label: c.country,
-  flag: COUNTRY_FLAGS[c.code] || '🌍',
-}));
-
 const RELATED_AREA_SEARCHES: Record<string, Record<string, string[]>> = {
-  mumbai: {
+  'in/mumbai': {
     'hiranandani gardens': ['powai'],
     'hiranandani hospital': ['powai'],
     chandivali: ['powai'],
@@ -208,8 +197,8 @@ export function SearchCard({
   areaLabel?: string;
 }) {
   const router = useRouter();
-  const [citySlug, setCitySlug] = useState(city);
-  const [selectedCountryCode, setSelectedCountryCode] = useState(countryCode);
+  const initialCityUri = city ? `${countryCode}/${city}` : '';
+  const [cityUri, setCityUri] = useState(initialCityUri);
   const [location, setLocation] = useState(initialArea);
   const [aptType, setAptType] = useState('');
   const [availableCities, setAvailableCities] = useState<BackendCity[]>([]);
@@ -226,38 +215,44 @@ export function SearchCard({
     return () => { cancelled = true; };
   }, []);
 
-  const allCityOptions = availableCities.filter((item) => item.taxonomy === 'listing-city').map((item) => {
-    const parts = (item.custom_uri || '').split('/');
-    return { value: parts[1] || item.slug, label: item.name, country: parts[0] || 'in' };
-  });
-  const cityOptions = allCityOptions.filter((item) => item.country === selectedCountryCode);
+  const citiesByUri = new Map<string, BackendCity>();
+  for (const item of availableCities) {
+    if (item.taxonomy !== 'listing-city') continue;
+    const uri = item.custom_uri?.replace(/^\/+|\/+$/g, '');
+    if (uri && /^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(uri) && !citiesByUri.has(uri)) {
+      citiesByUri.set(uri, item);
+    }
+  }
+  const cityOptions = Array.from(citiesByUri, ([value, item]) => ({ value, label: item.name }));
+  if (initialCityUri && cityLabel && !citiesByUri.has(initialCityUri)) {
+    cityOptions.unshift({ value: initialCityUri, label: cityLabel });
+  }
 
-  const selectedCity = availableCities.find((item) =>
-    item.taxonomy === 'listing-city' &&
-    (item.custom_uri || '').replace(/^\/+|\/+$/g, '') === `${selectedCountryCode}/${citySlug}`
-  );
+  const selectedCity = citiesByUri.get(cityUri);
+  const [cityCountryCode, citySlug] = cityUri.split('/');
+  const isInitialCity = Boolean(initialCityUri) && cityUri === initialCityUri;
   const termAreas = availableCities
-    .filter((item) => item.taxonomy === 'listing-area' && (
-      item.parent_id === selectedCity?.id ||
-      item.custom_uri?.startsWith(`${selectedCountryCode}/${citySlug}/`)
+    .filter((item) => cityUri && item.taxonomy === 'listing-area' && (
+      (selectedCity && item.parent_id === selectedCity.id) ||
+      item.custom_uri?.startsWith(`${cityUri}/`)
     ))
     .map((item) => areaDisplayName(item.name, selectedCity?.name || ''));
   const localities = [...new Set([
-    ...(citySlug === city ? areas || [] : []),
+    ...(isInitialCity ? areas || [] : []),
     ...termAreas,
-    ...(citySlug === city && initialArea ? [initialArea] : []),
+    ...(isInitialCity && initialArea ? [initialArea] : []),
   ])].sort((a, b) => a.localeCompare(b));
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!citySlug) return router.push('/properties');
+    if (!cityUri) return router.push('/properties');
     const q = new URLSearchParams();
     if (aptType) q.set('type', aptType);
     const qs = q.toString() ? `?${q}` : '';
     const target = location
-      ? (citySlug === city && location === initialArea && initialAreaHref)
-        || (selectedCountryCode === 'in' ? areaPath(citySlug, location) : `/${selectedCountryCode}/${citySlug}/${areaSlug(location)}/`)
-      : `/${selectedCountryCode}/${citySlug}/`;
+      ? (isInitialCity && location === initialArea && initialAreaHref)
+        || (cityCountryCode === 'in' && citySlug ? areaPath(citySlug, location) : `/${cityUri}/${areaSlug(location)}/`)
+      : `/${cityUri}/`;
     router.push(`${target}${qs}`);
   };
 
@@ -267,33 +262,15 @@ export function SearchCard({
       className="w-full bg-white rounded-3xl p-4 sm:p-6 shadow-2xl text-[#3F3F3F] space-y-3 sm:space-y-5"
     >
       <div>
-        <FieldLabel icon={Globe}>Select Country</FieldLabel>
-        <select
-          value={selectedCountryCode}
-          onChange={(e) => {
-            setSelectedCountryCode(e.target.value);
-            setCitySlug('');
-            setLocation('');
-          }}
-          className="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-[#E0E0E0] bg-white text-sm font-medium text-[#3F3F3F] outline-none appearance-none cursor-pointer"
-          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")", backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }}
-        >
-          {COUNTRY_OPTIONS.map((c) => (
-            <option key={c.value} value={c.value}>{c.flag}  {c.label}</option>
-          ))}
-        </select>
-      </div>
-
-      <div>
         <FieldLabel icon={MapPin}>City</FieldLabel>
         <SearchableDropdown
           label="Select City"
           placeholder="Search city"
           searchPlaceholder="Type a city name"
-          value={citySlug}
+          value={cityUri}
           options={cityOptions}
-          onChange={(v) => {
-            setCitySlug(v);
+          onChange={(uri) => {
+            setCityUri(uri);
             setLocation('');
           }}
         />
@@ -303,16 +280,16 @@ export function SearchCard({
         <FieldLabel icon={Building2}>{areaLabel}</FieldLabel>
         <SearchableDropdown
           label="Select Area"
-          placeholder={citySlug ? 'All Areas' : 'Select Area'}
+          placeholder={cityUri ? 'All Areas' : 'Select Area'}
           searchPlaceholder="Type an area name"
           value={location}
           options={localities.map((l) => ({
             value: l,
             label: l,
-            keywords: RELATED_AREA_SEARCHES[citySlug]?.[l.toLowerCase()],
+            keywords: RELATED_AREA_SEARCHES[cityUri]?.[l.toLowerCase()],
           }))}
           onChange={setLocation}
-          disabled={!citySlug}
+          disabled={!cityUri}
         />
       </div>
 

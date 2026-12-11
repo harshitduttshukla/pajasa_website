@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { Mail, Phone } from 'lucide-react';
-import { BackendCity } from '@/lib/api';
+import type { BackendCity, BackendProperty } from '@/lib/api';
 import { parseCityContent, pickLayout, Block, Section, Group } from '@/lib/cityContent';
+import { areaDisplayName } from '@/lib/propertyAreas';
+import { formatCurrency } from '@/lib/utils';
 import { CityEnquiryForm } from '@/components/property/CityEnquiryForm';
 import { visiblePageNumbers } from '@/components/city/cityPager';
 
@@ -291,14 +293,128 @@ function PairedSections({ pair, white }: { pair: Section[]; white: boolean }) {
   );
 }
 
-export interface CityStats {
+interface CityStats {
   count: number;
   minPrice?: number;
 }
 
+export function getCityStats(properties: BackendProperty[]): CityStats {
+  let minPrice: number | undefined;
+  for (const { price, price_after_label } of properties) {
+    const unit = price_after_label?.replace(/^\//, '').trim().toLowerCase();
+    if (unit && !['night', 'nightly', 'per night'].includes(unit)) continue;
+    if (Number.isFinite(price) && price > 0 && (minPrice === undefined || price < minPrice)) {
+      minPrice = price;
+    }
+  }
+  return { count: properties.length, minPrice };
+}
+
+interface CityGuideProps {
+  city: BackendCity;
+  countryCode: string;
+  stats: CityStats;
+  parentName?: string;
+}
+
+export function CityGuide({
+  city,
+  countryCode,
+  stats,
+  parentName,
+  content = parseCityContent(city.description),
+  showDetails = false,
+}: CityGuideProps & { content?: ReturnType<typeof parseCityContent>; showDetails?: boolean }) {
+  const locationName = areaDisplayName(city.name, parentName || '');
+  const place = parentName ? `${locationName}, ${parentName}` : locationName;
+  const [first] = content.sections;
+  const intro = [...content.lead, ...(first?.intro ?? [])];
+  const tiles = [
+    [`Apartments in ${locationName}`, stats.count.toLocaleString('en-IN')],
+    ['Nightly rates from', stats.minPrice === undefined ? 'On request' : formatCurrency(stats.minPrice)],
+    ['Stay lengths', 'Daily to monthly'],
+    ['Invoicing', countryCode.toLowerCase() === 'in' ? 'GST-compliant' : 'On request'],
+  ];
+
+  return (
+    <div className="py-14 sm:py-16 border-t border-[#E8E8E8] bg-[#FAFAF8]">
+      <section id={first?.id} className={`${wrap} scroll-mt-32`}>
+        <div className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 items-start">
+          <div>
+            <p className="text-xs font-extrabold tracking-[0.2em] uppercase text-[#F59A16] mb-3">{locationName} guide</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#3F3F3F] tracking-tight leading-tight mb-5">
+              {first?.title || `Luxury Service Apartments in ${place}`}
+            </h2>
+            {intro.length > 0 ? <Blocks blocks={intro} /> : (
+              <p className={prose}>
+                Explore furnished serviced apartments in {place} for business trips, relocations and extended stays.
+                Compare the available apartments and request a corporate quote for your dates.
+              </p>
+            )}
+          </div>
+          <div className="space-y-3 lg:sticky lg:top-32">
+            <dl className="grid grid-cols-2 gap-3">
+              {tiles.map(([label, value]) => (
+                <div key={label} className="rounded-2xl border border-[#E8E8E8] bg-white p-4 sm:p-5">
+                  <dt className="text-xs text-[#3F3F3F]/60 mb-1">{label}</dt>
+                  <dd className="text-lg sm:text-xl font-extrabold text-[#3F3F3F]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href="#enquire" className="block text-center rounded-xl bg-[#F59A16] hover:bg-[#E08905] text-[#3F3F3F] font-bold py-3 transition">
+              Get a corporate quote
+            </a>
+          </div>
+        </div>
+        {showDetails && first && first.groups.length > 0 && (
+          <div className="mt-14">
+            <SectionContent s={first} />
+          </div>
+        )}
+        {showDetails && first && first.chips.length > 0 && (
+          <div className="mt-10">
+            <Chips items={first.chips} label="Popular searches" />
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
+export function CityEnquiry({ cityName, areaName }: { cityName: string; areaName?: string }) {
+  const location = areaName ? `${areaName}, ${cityName}` : cityName;
+
+  return (
+    <section id="enquire" aria-labelledby="quote-heading" className="scroll-mt-28 border-t border-[#E8E8E8] bg-[#F5F1E8] py-10 sm:py-14">
+      <div className={`${wrap} grid items-center gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16`}>
+        <div>
+          <h2 id="quote-heading" className="max-w-md text-2xl font-extrabold leading-tight text-[#3F3F3F] sm:text-3xl">
+            Request a corporate quote for {location}
+          </h2>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5F5F5F] sm:text-base">
+            Share your stay details and our team will help with available apartments and corporate rates.
+          </p>
+          <div className="mt-4 flex flex-col items-start gap-1 text-sm">
+            <a href="mailto:info@pajasaapartments.com" className="inline-flex min-h-10 max-w-full items-center gap-2.5 font-semibold text-[#3F3F3F] hover:underline">
+              <Mail aria-hidden="true" className="size-4 shrink-0 text-[#A15B00]" />
+              <span className="break-all sm:break-normal">info@pajasaapartments.com</span>
+            </a>
+            <a href="tel:+917738777602" className="inline-flex min-h-10 items-center gap-2.5 font-semibold text-[#3F3F3F] hover:underline">
+              <Phone aria-hidden="true" className="size-4 shrink-0 text-[#A15B00]" />
+              +91 77387 77602
+            </a>
+          </div>
+        </div>
+        <CityEnquiryForm key={location} cityName={cityName} areaName={areaName} />
+      </div>
+    </section>
+  );
+}
+
 // City description (from the dashboard) laid out section by section,
 // followed by the FAQ block from wprentals-child/taxonomy.php.
-export function CityContent({ city, stats }: { city: BackendCity; stats?: CityStats }) {
+export function CityContent({ guideOnly = false, ...guide }: CityGuideProps & { guideOnly?: boolean }) {
+  const { city, parentName } = guide;
   const t = city.slug.charAt(0).toUpperCase() + city.slug.slice(1);
   const faqs: [string, React.ReactNode][] = [
     [`Q1: What is a serviced apartment in ${t}?`, <>A serviced apartment is a fully furnished accommodation that offers hotel-like amenities such as housekeeping, Wi-Fi, security, and utilities. Unlike hotels, they come with a kitchen and more space, making them ideal for both short and long stays. {t}. Please mail from your corporate ID to <a href="mailto:info@pajasaapartments.com">info@pajasaapartments.com</a> for best discounts.</>],
@@ -310,14 +426,8 @@ export function CityContent({ city, stats }: { city: BackendCity; stats?: CitySt
     [`Q7: Is it okay to use a serviced apartment during medical treatment in ${t}?`, <>Yes. Serviced apartments are widely used by patients and families during medical treatments. They are affordable, homely, and located near leading hospitals in {t}, making them an excellent alternative to expensive hotel stays.</>],
   ];
 
-  const { lead, sections } = parseCityContent(city.description);
-  const [first, ...rest] = sections;
-  const tiles: [string, string][] = [
-    ...(stats?.count ? [[`Apartments in ${city.name}`, String(stats.count)] as [string, string]] : []),
-    ...(stats?.minPrice ? [['Nightly rates from', `₹${stats.minPrice.toLocaleString('en-IN')}`] as [string, string]] : []),
-    ['Stay lengths', 'Daily to monthly'],
-    ['Invoicing', 'GST-compliant'],
-  ];
+  const content = parseCityContent(city.description);
+  const rest = content.sections.slice(1);
 
   // Pair consecutive text-only sections into two-column bands.
   const bands: Section[][] = [];
@@ -330,43 +440,9 @@ export function CityContent({ city, stats }: { city: BackendCity; stats?: CitySt
 
   return (
     <div className="mt-16">
-      {/* Overview */}
-      {(first || lead.length > 0) && (
-        <div className="py-14 sm:py-16 border-t border-[#E8E8E8]">
-          <section id={first?.id} className={`${wrap} scroll-mt-32`}>
-            <div className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 items-start">
-              <div>
-                <p className="text-xs font-extrabold tracking-[0.2em] uppercase text-[#F59A16] mb-3">{city.name} guide</p>
-                {first && <h2 className="text-3xl sm:text-4xl font-extrabold text-[#3F3F3F] tracking-tight leading-tight mb-5">{first.title}</h2>}
-                <Blocks blocks={[...lead, ...(first?.intro ?? [])]} />
-              </div>
-              <div className="grid grid-cols-2 gap-3 lg:sticky lg:top-32">
-                {tiles.map(([k, v]) => (
-                  <div key={k} className="rounded-2xl border border-[#E8E8E8] bg-white p-5">
-                    <p className="text-xs text-[#3F3F3F]/60 mb-1">{k}</p>
-                    <p className="text-xl font-extrabold text-[#3F3F3F]">{v}</p>
-                  </div>
-                ))}
-                <a href="#enquire" className="col-span-2 text-center rounded-xl bg-[#F59A16] hover:bg-[#E08905] text-[#3F3F3F] font-bold py-3 transition">
-                  Get a corporate quote
-                </a>
-              </div>
-            </div>
-            {first && first.groups.length > 0 && (
-              <div className="mt-14">
-                <SectionContent s={first} />
-              </div>
-            )}
-            {first && first.chips.length > 0 && (
-              <div className="mt-10">
-                <Chips items={first.chips} label="Popular searches" />
-              </div>
-            )}
-          </section>
-        </div>
-      )}
+      <CityGuide {...guide} content={content} showDetails={!guideOnly} />
 
-      {bands.map((b, i) =>
+      {!guideOnly && bands.map((b, i) =>
         b.length === 2 ? (
           <PairedSections key={b[0].id} pair={b} white={i % 2 === 0} />
         ) : (
@@ -375,33 +451,16 @@ export function CityContent({ city, stats }: { city: BackendCity; stats?: CitySt
       )}
 
       {/* FAQ */}
-      <div className={`py-14 sm:py-16 border-t border-[#E8E8E8] ${bands.length % 2 === 0 ? 'bg-white' : ''}`}>
+      {!guideOnly && <div className={`py-14 sm:py-16 border-t border-[#E8E8E8] ${bands.length % 2 === 0 ? 'bg-white' : ''}`}>
         <section className={wrap}>
           <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-[#3F3F3F] tracking-tight leading-tight mb-6">FAQs About Serviced Apartments in {t}</h2>
             <Faq items={faqs} />
           </div>
         </section>
-      </div>
+      </div>}
 
-      {/* Enquiry */}
-      <div id="enquire" className="scroll-mt-32 bg-[#3F3F3F] text-white py-14 sm:py-16">
-        <section className={`${wrap} grid lg:grid-cols-2 gap-10 lg:gap-16 items-center`}>
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold mb-3">Tell us your dates and area in {city.name}</h2>
-            <p className="text-white/75 text-[15px] leading-relaxed max-w-lg">A relationship manager replies with options and a corporate quote. Mail from your corporate ID for the best rates.</p>
-            <div className="mt-6 flex flex-col gap-3 text-sm">
-              <a href="mailto:info@pajasaapartments.com" className="inline-flex items-center gap-2.5 font-semibold hover:text-[#F59A16] transition">
-                <Mail className="w-4 h-4 text-[#F59A16]" /> Email info@pajasaapartments.com
-              </a>
-              <a href="tel:+917738777602" className="inline-flex items-center gap-2.5 font-semibold hover:text-[#F59A16] transition">
-                <Phone className="w-4 h-4 text-[#F59A16]" /> Call +91 77387 77602
-              </a>
-            </div>
-          </div>
-          <CityEnquiryForm cityName={city.name} />
-        </section>
-      </div>
+      <CityEnquiry cityName={parentName || city.name} areaName={parentName ? areaDisplayName(city.name, parentName) : undefined} />
     </div>
   );
 }

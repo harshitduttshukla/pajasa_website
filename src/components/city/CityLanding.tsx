@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect } from 'react';
+import { memo, useEffect, type ReactNode } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { PER_PAGE } from '@/components/property/CityContent';
 import { cityPagerHtml } from '@/components/city/cityPager';
@@ -15,15 +15,10 @@ const norm = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a
 
 // Keep the listing HTML stable while its filters update individual cards.
 const LandingHtml = memo(function LandingHtml({ html }: { html: string }) {
-  return (
-    <div
-      className="city-landing bg-slate-50 text-slate-800 antialiased"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
 });
 
-export function CityLanding({ html }: { html: string }) {
+export function CityLanding({ html, guide }: { html: string; guide: ReactNode }) {
   const router = useRouter();
   const queryString = useSearchParams().toString();
   useEffect(() => {
@@ -209,5 +204,12 @@ export function CityLanding({ html }: { html: string }) {
     };
   }, [html, queryString, router]);
 
-  return <LandingHtml html={html} />;
+  const [listings, editorial] = html.split('<!--CITY_GUIDE-->', 2);
+  return (
+    <div className="city-landing bg-slate-50 text-slate-800 antialiased">
+      <LandingHtml html={listings} />
+      {guide}
+      {editorial && <LandingHtml html={editorial} />}
+    </div>
+  );
 }
