@@ -13,7 +13,7 @@ import { Property } from '@/types';
 import { cityUrl, formatCurrency } from '@/lib/utils';
 import { fetchPropertyBySlug, fetchProperties, transformBackendProperty, BackendProperty } from '@/lib/api';
 import { renderWpContent } from '@/lib/wpautop';
-import { Bath, Bed, CheckCircle2, ChevronRight, Heart, MapPin, Maximize, Share2, ShieldCheck, Sparkles, Star, UserCheck, Users, Wifi, AlertCircle } from 'lucide-react';
+import { Bath, Bed, CheckCircle2, ChevronRight, Heart, MapPin, Maximize, Share2, ShieldCheck, Sparkles, Star, Users, Wifi, AlertCircle } from 'lucide-react';
 
 interface PropertyDetailProps {
   slug: string;
@@ -211,7 +211,7 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
           <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1 space-y-10">
             <div className="space-y-6">
             {/* 4. Quick-Facts Strip */}
-            <div className={`grid grid-cols-2 sm:grid-cols-3 ${property.isSource ? (property.sqft > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3') : (property.sqft > 0 ? 'lg:grid-cols-6' : 'lg:grid-cols-5')} gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] text-center shadow-xs`}>
+            <div className={`grid grid-cols-2 ${property.sqft > 0 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'} gap-4 p-5 rounded-2xl bg-white border border-[#E8E8E8] text-center shadow-xs`}>
               <div className="space-y-1">
                 <Bed className="w-6 h-6 text-[#F59A16] mx-auto" />
                 <div className="text-base font-extrabold text-[#3F3F3F]">{property.bedrooms} BHK</div>
@@ -235,20 +235,6 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
                 <div className="text-base font-extrabold text-[#3F3F3F]">{property.maxGuests} Guests</div>
                 <div className="text-[11px] text-[#666666] font-semibold">Max Capacity</div>
               </div>
-
-              {!property.isSource && <>
-              <div className="space-y-1">
-                <UserCheck className="w-6 h-6 text-[#F59A16] mx-auto" />
-                <div className="text-base font-extrabold text-[#3F3F3F]">24/7 Caretaker</div>
-                <div className="text-[11px] text-[#666666] font-semibold">Dedicated Staff</div>
-              </div>
-
-              <div className="space-y-1">
-                <Wifi className="w-6 h-6 text-[#F59A16] mx-auto" />
-                <div className="text-base font-extrabold text-[#3F3F3F]">High-Speed</div>
-                <div className="text-[11px] text-[#666666] font-semibold">Free 24x7 Wi-Fi</div>
-              </div>
-              </>}
             </div>
 
             {/* In-Page Section Tabs */}
