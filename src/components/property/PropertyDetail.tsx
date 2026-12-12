@@ -280,10 +280,10 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
               <h2 className="text-xl font-extrabold text-[#3F3F3F]">
                 Residence Overview
               </h2>
-              {property.descriptionHtml ? (
+              {(property.descriptionHtml || /<\/?[a-z][^>]*>|&lt;\/?[a-z]/i.test(property.description || '')) ? (
                 <div
                   className="wp-content text-sm text-[#666666] leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: renderWpContent(property.description) }}
+                  dangerouslySetInnerHTML={{ __html: renderWpContent(decodeEscapedTags(property.description)) }}
                 />
               ) : (
               <p className="text-sm text-[#666666] leading-relaxed">
@@ -418,3 +418,10 @@ export function PropertyDetail({ slug, initial }: PropertyDetailProps) {
   );
 }
 
+
+function decodeEscapedTags(s: string): string {
+  // Editor sometimes saves tags escaped (&lt;p&gt;); turn them back into real HTML
+  return /&lt;\/?[a-z]/i.test(s)
+    ? s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+    : s;
+}
